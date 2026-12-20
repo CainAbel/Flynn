@@ -1,0 +1,11 @@
+.DS_Store
+.wrangler/
+node_modules/
+.env*
+.dev.vars*
+*.docx
+*.pdf
+*.zip
+*.log
+art/screen.json
+art/deck.png

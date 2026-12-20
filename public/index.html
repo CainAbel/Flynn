@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>左逸飞 Yifei Zuo — AI 产品与独立开发</title>
+    <meta
+      name="description"
+      content="左逸飞的产品与创作作品集。从销售 Agent、巴西 Pix 支付，到独立设计开发 Dealism Team、制作视频和运营个人账号。"
+    />
+    <meta name="theme-color" content="#f1f4fa" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./lake.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      width="0"
+      height="0"
+      style="position: absolute"
+    >
+      <defs>
+        <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></symbol>
+        <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4" /></symbol>
+        <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m6 4 13 8-13 8Z" /></symbol>
+      </defs>
+    </svg>
+    <div class="intro" id="home">
+      <header class="wrap">
+        <a class="brand" href="#home"><img src="./mark.svg" width="48" height="38" alt="" />Yifei Zuo</a>
+        <nav aria-label="主导航">
+          <a href="#projects">产品</a><a href="#channel">创作</a><a href="#journey">经历</a>
+        </nav>
+        <a class="available" href="#journey"><i></i>杭州 <span>，寻找新机会</span></a>
+      </header>
+      <main class="wrap hero">
+        <div class="lead">
+          <h1>左逸飞</h1>
+          <h2>AI 产品经理<span class="slash">/</span>独立开发者</h2>
+          <p>
+            我做销售 Agent 和出海支付，也独立设计开发了 Dealism
+            Team，帮营销团队看清哪条视频带来了客户。现在我还用代码做视频，在自己的账号上试选题、看反馈。
+          </p>
+          <div class="ctas">
+            <a class="solid" href="#projects">体验产品演示</a
+            ><a class="text" href="#channel"
+              ><svg><use href="#play" /></svg>看个人作品</a
+            >
+          </div>
+        </div>
+        <div class="device" aria-label="交互式播放器">
+          <div class="hardware" id="deck">
+            <img
+              src="./media/deck.png"
+              width="1500"
+              height="1250"
+              fetchpriority="high"
+              alt="一台蓝色的便携播放器，画面和机身按键可以互动"
+            />
+            <div class="screen" id="screen">
+              <canvas id="lake" aria-label="杭州的日落，代码绘制的像素动画"></canvas>
+              <video
+                id="preview"
+                src="./media/timeline.mp4"
+                poster="./media/timeline.jpg"
+                muted
+                loop
+                playsinline
+                preload="none"
+                hidden
+              ></video>
+              <div class="peek" hidden>
+                <div class="blip">D</div>
+                <b>Dealism Team</b><span>从内容看见客户意向</span>
+                <div class="pchart"></div>
+              </div>
+              <div class="glass"></div>
+              <button id="pressScreen" aria-label="暂停播放器"></button>
+              <span id="osd" hidden></span>
+            </div>
+            <div id="keys"></div>
+          </div>
+          <div class="remote">
+            <button aria-label="上一频道" data-switch="-1">
+              <svg class="flip"><use href="#arrow" /></svg>
+            </button>
+            <button class="status" id="status" aria-label="暂停动画">
+              <svg><use href="#pause" /></svg></button
+            ><span id="channelName" aria-live="polite">杭州日落 / 像素动画</span
+            ><button aria-label="下一频道" data-switch="1">
+              <svg><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+    <section class="wrap projects" id="projects" aria-labelledby="project-title">
+      <div class="title">
+        <h2 id="project-title">产品项目</h2>
+        <p>可交互的产品演示，均使用虚构案例。</p>
+      </div>
+      <div class="work">
+        <div id="cases" aria-label="选择项目"></div>
+        <div class="demo" id="demo"></div>
+      </div>
+    </section>
+    <section id="channel" class="channel">
+      <div class="wrap">
+        <div class="title">
+          <h2>我也自己做内容</h2>
+          <p>个人账号数据记录于 2026 年 12 月 21 日</p>
+        </div>
+        <div class="creator">
+          <div class="featured">
+            <div class="showreel">
+              <video
+                poster="./media/timeline.jpg"
+                preload="none"
+                muted
+                playsinline
+                loop
+                controls
+                aria-label="架空推演个人作品无声节选"
+              >
+                <source src="./media/timeline.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <h3>怎样把一个假设拍成一段历史？</h3>
+            <p>
+              先选一个能引发讨论的假设，把剧本拆成按年份推进的事件。再用代码同步地图、旁白和字幕。制作下一期时，保留时间轴和渲染程序，替换事件与素材。
+            </p>
+            <a
+              class="ext"
+              href="https://www.bilibili.com/video/BV1KkC9zxEcV/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >在 B 站看完整推演</a
+            >
+          </div>
+          <div class="accounts">
+            <a
+              class="profile"
+              href="https://space.bilibili.com/18729120"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><b>日常解剖室</b></a
+            >
+            <p>哔哩哔哩　41 条视频，244 位粉丝</p>
+            <div class="bars">
+              <h4>四条代表作的播放量</h4>
+              <a
+                href="https://www.bilibili.com/video/BV1KkC9zxEcV/"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><span>假如 1945 年日本拒绝投降</span><strong>6.4 万</strong><i style="--val: 100%"></i
+              ></a>
+              <a
+                href="https://www.bilibili.com/video/BV15wU7z1EGj/"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><span>假如龙族血脉每天强化 0.1%</span><strong>3.5 万</strong><i style="--val: 54.69%"></i
+              ></a>
+              <a
+                href="https://www.bilibili.com/video/BV1DWmQzeEKP/"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><span>假如社会主义阵营赢得冷战</span><strong>4,263</strong><i style="--val: 6.66%"></i
+              ></a>
+              <a
+                href="https://www.bilibili.com/video/BV1YbUTzjEVk/"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><span>假如 AI 接管所有工作</span><strong>1,943</strong><i style="--val: 3.04%"></i
+              ></a>
+            </div>
+            <div class="others">
+              <div>
+                <a
+                  class="profile"
+                  href="https://xhslink.com/o/AQJWA6J5LSS"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><b>小红看综艺</b></a
+                >
+                <p>小红书　4,214 次获赞与收藏</p>
+              </div>
+              <div>
+                <b>梦梦茶话会</b>
+                <p>微信视频号</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap journey" id="journey">
+      <div>
+        <h2>工作经历</h2>
+        <p>重庆邮电大学<br />信息管理与信息系统本科，2018 年毕业</p>
+      </div>
+      <div class="history">
+        <details open>
+          <summary><time>2025.07 至今</time><b>交易哲学</b></summary>
+          <p>
+            负责 Dealism 的对话 Agent、Inbox、Automation、商业化及支付设计。独立设计开发面向营销机构的
+            Team 版，随后开发内部 AIUGC 项目。目前独立负责 MakMok 的 Code to Video 样片与工作流。
+          </p>
+        </details>
+        <details>
+          <summary><time>2025.01 – 07</time><b>有赞 ZanAI</b></summary>
+          <p>
+            在企微助手中支持 AI 销售，为内部负责线索初筛的 SDR 团队提供自动接待 Agent。7
+            月项目独立，我加入交易哲学。
+          </p>
+        </details>
+        <details>
+          <summary><time>2023.10 – 2025.01</time><b>数字浙江</b></summary>
+          <p>
+            负责全域数字法治监督应用。把备案审查指引拆成规则，结合检索增强生成（RAG）和大模型，让审查人员可以复核系统标出的政策文件疑点。
+          </p>
+        </details>
+        <details>
+          <summary><time>2022.08 – 2023.09</time><b>工福科技</b></summary>
+          <p>为浙江省和鄂州市总工会设计组织、会员、权限及审批系统，负责上线交付和培训。</p>
+        </details>
+        <details>
+          <summary><time>2021.08 – 2022.04</time><b>有赞教育</b></summary>
+          <p>负责美育机构的教务 SaaS，跟踪商家从课程交易到线下履约的使用过程，针对阻塞点迭代产品。</p>
+        </details>
+        <details>
+          <summary><time>2019.08 – 2021.08</time><b>高途微师</b></summary>
+          <p>负责 B 端增长和内容风控，独立完成微师作业的首版产品设计与验证。</p>
+        </details>
+        <details>
+          <summary><time>2018.07 – 2019.08</time><b>科大讯飞</b></summary>
+          <p>从酷音彩铃开始做产品，用订购路径实验和个性化推荐改善用户转化。</p>
+        </details>
+      </div>
+    </section>
+    <footer>
+      <div class="wrap">
+        <a href="#home" class="brand"><img src="./mark.svg" alt="" width="44" height="35" />左逸飞</a
+        ><span
+          ><a href="https://github.com/CainAbel/Flynn" target="_blank" rel="noopener noreferrer"
+            >查看本站源码 ↗</a
+          ></span
+        ><a href="#home">回到顶部</a>
+      </div>
+    </footer>
+  </body>
+</html>
