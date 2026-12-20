@@ -4,25 +4,29 @@
 jobs = [
     ("dealism", "2025.07 – 至今", "交易哲学", "Dealism 产品经理", "负责 AI 销售产品，独立交付并推广 Team 版",
      "帮助海外商家把社交媒体上的询问变成可跟进的销售线索，也为同时服务多个品牌的营销机构开发团队工具。", [
-        ("inbox","销售 Agent · 多轮对话评测","为什么放弃平均分更高的客服方案？",
-         "我负责对话 Agent 和统一收件箱 Inbox 的产品设计。回看商家会话时，发现人工接管有两类代价。该转而没转，可能越权承诺。过早转接，销售又要重复回答已有答案的问题。",
-         "我按留资、预约、客服、商品推荐搭建多轮评测集，用同一批用例比较策略。积极转人工的方案平均分更高，却漏答了商品问题。改为有依据就回答、缺信息先追问、超权限再转接后，商品问答和整体通过率回升。我继续单独追踪漏转，防止平均分掩盖风险。",
-         [("#case6","体验三种转接判断"),("agent","销售 Agent"),("inbox","统一收件箱")]),
+        ("agent","01　销售 Agent ／ PC 与 App","商家怎样知道 AI 学会了自己的业务？",
+         "我把首次使用拆成创建、学习、试聊和连接渠道。PC 适合一边配置一边看对话，移动端优先让商家完成当前一步。设计中，商家先说清卖什么、希望顾客下一步做什么，就可以试问一个真实业务问题。",
+         "我梳理了从链接、文件和已授权历史对话学习知识的流程。试聊中暴露的报价缺口请商家补充，跨字段冲突则合并展示，便于一次检查整套销售策略。商家可以先验证，再决定何时接待真实客户。",
+         [("agent","销售 Agent"),("#case6","试试接待策略")]),
+        ("inbox","02　Inbox ／ Copilot 与 Autopilot","什么时候应该把对话交还给人？",
+         "Copilot 为销售拟稿，Autopilot 负责自动接待。我把顾客要求人工和销售主动插话分开设计。前者需要先告知顾客，再暂停自动回复。后者应把发送权交还给人，避免同一条咨询出现两个答案。",
+         "我用多轮对话对比策略。过早转接会漏答有依据的商品问题。调整为先核实信息和权限后，商品问答表现回升。对投诉等高风险场景，应单独检查漏转。",
+         [("#case6","体验三种转接判断"),("#module-inbox","切换接待模式"),("inbox","统一收件箱")]),
         ("evaluation","DealOnca · Agent 评测","怎样验收一个会替商家执行任务的 Agent？",
-         "商家要求每周汇总咨询，Agent 只要回复“已安排”，文字看起来就能过关。我负责定时任务功能设计，在接入 Harness 执行框架后，将任务设置、执行记录和实际产出纳入评测。",
+         "顾客侧 Agent 处理咨询，商家助手 SA 则帮助配置、分析和执行任务。参与 SA 改造时，我梳理了它可以读取和改变哪些设置。设计定时任务时，我让商家能从具体执行记录继续追问，减少多项任务混在一段对话里的歧义。",
          "为三类任务分别定义验收标准。定时任务检查时区、触发时间和报告，对话分析按客户去重并回查原文，老客跟进复核最近一次回复与拒收状态。专项复测中发现跟进对象误判等失败情形，保留失败样例复测。交互示例使用虚构会话。",
          [("#agent","运行老客跟进用例"),("#case4","查看三类失败样例"),("onca","DealOnca 产品页")]),
-        ("instagram", "Instagram Automation", "第一版为什么从开场模板做起？",
-         "商家希望把帖子下的问价转到私信，不希望每次都从头搭一套流程。我把第一版限定在开场环节，按渠道提供模板。商家填写关键词和首条私信，顾客点按钮后才继续回复，复杂咨询交给 Agent 或销售。",
+        ("instagram", "04　Instagram Automation", "第一版为什么从开场模板做起？",
+         "商家希望把帖子下的问价转到私信，不希望每次都从头搭一套流程。我把第一版限定在开场环节，按渠道提供模板。商家填写关键词和首条私信，顾客点按钮后才继续回复，复杂咨询交给 Agent 或销售。后续按帖子判断重复触达，增加失败报告与可核对的重试操作。",
          "按注册月追踪授权、建规则和首次执行。改善最明显的是授权后的规则创建环节。首周运行过的规则在次周继续运行的比例也提高了。同期新客实付率未同步上升，因此要把计费与结账单独排查。",
          [("#case0","试三种评论"),("#metrics","查看漏斗分析"),("ig","产品功能"),("safety","安全使用指南")]),
-        ("agency","Dealism Team · 独立负责人","成员注册了，为什么还接不到客户咨询？",
+        ("agency","05　Dealism Team ／ 独立负责","成员注册了，为什么还接不到客户咨询？",
          "UGC 营销机构同时管理多个品牌。成员注册完成，并不代表客户授权了 Instagram。我以品牌或活动为单位建立项目，区分已有账号、代建和邀请注册，分别显示注册与授权进度。运营可以据此决定该催谁、该发哪种链接。",
-         "2026 年 8 月起，我独立完成 Demo、产品设计、开发和维护，并负责客户演示及多语言指南。我把邀请改为项目内可复用的链接，支持跨账号分发规则、按内容追踪咨询来源、分享只读报表。上线后验证到同一项目的多个账号跨周持续运行自动化。",
+         "2026 年 8 月起，我独立完成 Demo、产品设计、开发和维护，并负责客户演示及多语言指南。我把邀请改为项目内可复用的链接，支持跨账号分发规则、按内容追踪咨询来源、分享只读报表。我还处理了访问来源重复归因和各数据源不同步的问题。上线后在同一项目中观察到多个账号跨周持续运行。",
          [("#build","体验授权流程"),("team","Team 产品页"),("manual","操作指南")]),
-        ("credits","积分与支付","领取、使用和实付要分开",
-         "2026 年 6 月接手商业化，将订阅权益改为按积分发放、使用和补充。对每日奖励，区分可领取、已到账和失败重试，避免同一天重复入账。把跨日领取、AI 功能实际消耗和首次实付作为三个独立信号。",
-         "我负责接入 Stripe 和 dLocal，支持巴西用户用 Pix 付款。上线后核对了跨日领取、首次实付和再次付款记录。dLocal 的雷亚尔收款里有跨日再付的账号。要判断 Pix 的独立贡献，还需按具体支付方式拆分。",
+        ("credits","03　商业化 ／ 积分与支付","同一个套餐里，怎样衡量不同的 AI 任务？",
+         "销售回复和批量分析的工作量不同。我在 2026 年 6 月接手商业化改造，保留订阅周期，改用积分计量任务。设计用量明细、加量包和老用户迁移方案，也参与回复计费逻辑的开发和测试。",
+         "Web 端接入 Stripe、dLocal，支持巴西 Pix。我还梳理了 Google Play 的暂停、宽限期与恢复订阅场景。上线复盘分别看首次实付、再次付款和权益到账，避免把重复付款误判成自动续费。",
          [("#case2","体验付款状态"),("credits","积分说明"),("pricing","用量估算")]),
         ("outreach","获客与推广","把销售场景加入每日筛选",
          "Automation 上线后，我搭建了每日筛选和自动发信工作流。先筛粉丝超过一万的账号。再看经营类目以及评论区是否有反复问价、咨询、预约等需求，优先考虑适合 AI 销售的商家和本地服务门店。",
@@ -83,20 +87,39 @@ def render(ext, full=False):
     def ref(key, label):
         if not key.startswith('#'):
             return ext(key, label)
-        dest = ('../product/' if full or key=='#agent' else '') + key
+        dest = ('../product/' if full or key=='#agent' or key.startswith('#module-') else '') + key
         return f'<a class="external" href="{dest}">{label} →</a>'
     entries = []
     for i,(key,date,org,role,short,lead,parts) in enumerate(jobs):
         articles = ''
+        if key=='dealism':
+            order=['agent','evaluation','inbox','credits','instagram','outreach','agency','studio']
+            parts=sorted(parts,key=lambda x:order.index(x[0]))
         for ident,label,title,decision,result,refs in parts:
             kind={
-                'evaluation':'验收标准','inbox':'离线验证','instagram':'上线验证','agency':'个人交付',
+                'agent':'设计取舍','evaluation':'验收标准','inbox':'离线验证','instagram':'上线验证','agency':'个人交付',
                 'credits':'支付落地','outreach':'运营验证','studio':'作品交付','reception':'内部销售',
                 'review-ai':'一期验收','supervision':'交付结果','solutions':'方案申报','permissions':'发布渠道',
                 'delivery':'移交结果','schools':'上线验证','merchant':'增长结果','homework':'上线验证','risk':'审核结果','ring':'业务结果'
             }[ident]
+            routes={
+                'reception':('企微售前','接待咨询','销售接手'),
+                'review-ai':('审查指引','检索依据','人工复核'),
+                'permissions':('组织归属','角色权限','业务审批'),
+                'schools':('课程售出','教务启用','履约留存'),
+                'merchant':('投放','注册','首次使用'),
+                'homework':('直播授课','课后作业','次周回访'),
+                'ring':('选铃','个性推荐','订购'),
+                'studio':('选题','镜头脚本','渲染合成','成片验证'),
+                'agent':('创建','学习','试聊','授权接待'),
+                'inbox':('自动回复','告知顾客','人工处理'),
+                'credits':('选择套餐','按任务计量','核对与补充'),
+                'instagram':('帖子问价','开场私信','按钮跟进'),
+                'agency':('项目邀请','客户授权','分发与归因')
+            }
+            flow=('<div class="pathway">'+''.join('<span>'+x+'</span>' for x in routes[ident])+'</div>') if ident in routes else ''
             citations=''.join(ref(*link) for link in refs)
-            articles+=f'<article class="story" id="cv-{ident}"><small>{label}</small><h4>{title}</h4><p>{decision}</p><p><strong class="result-label">{kind}</strong>{result}</p><div class="refs">{citations}</div></article>'
+            articles+=f'<article class="story" id="cv-{ident}"><small>{label}</small><h4>{title}</h4>{flow}<p>{decision}</p><p><strong class="result-label">{kind}</strong>{result}</p><div class="refs">{citations}</div></article>'
         name=f'<time>{date}</time><b>{org}<small>{role}</small></b>'
         copy=f'<div class="job-body"><h3>{short}</h3><p class="job-lead">{lead}</p>{articles}</div>'
         if full:

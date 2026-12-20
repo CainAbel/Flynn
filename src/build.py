@@ -81,7 +81,7 @@ icon='''<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" hei
 <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m6 4 13 8-13 8Z"/></symbol></defs></svg>'''
 routes={
-'product':('AI 产品','AI 产品经理 · 销售 Agent','从销售 Agent 评测到产品增长','8 年以上产品经验。我在 Dealism 负责海外商家的 AI 销售接待、Agent 评测和商业化，也独立设计、开发并推广了面向代运营机构的 Team 版。','看项目决策','projects build gov journey films channel'),
+'product':('AI 产品','AI 产品经理 · 销售 Agent','从销售 Agent 评测到产品增长','8 年以上产品经验。负责 Dealism 的 AI 销售产品和商业化，独立开发并推广面向营销机构的 Team 版。','看项目决策','projects build gov journey films channel'),
 'build':('独立开发','独立产品负责人','从需求验证到客户接入','我把营销机构的跨账号协作需求做成 Dealism Team。从原型验证、产品设计到开发维护，我也负责向客户演示并编写多语言指南。','体验账号接入','build projects films channel gov journey'),
 'video':('内容创作','AI 内容产品经理','用代码讲故事','我为 MakMok 设计视频工作流，制作了 11 支不同画风的样片，也在 B 站、小红书和微信视频号运营个人账号。','播放样片','films channel projects build gov journey'),
 'gov':('政企项目','政企产品经理','从业务规则到系统交付','我做过浙江省司法厅的数字法治监督、人大备案审查和数字工会。关注一线人员如何使用系统，也负责项目汇报、培训与交付。','看政企案例','gov journey projects build films channel')}
@@ -102,6 +102,9 @@ for route in ['',*routes]:
         'gov':[('gov','智能审查','将文件疑点和原始依据关联'),('job-zhejiang','法治监督','从问题线索到全省培训'),('job-union','数字工会','如何设计跨层级的审批权限')]
     }[view]
     proof=''.join(f'<a href="#{target}"><small>0{i}</small><b>{name}</b><span>{desc}</span></a>' for i,(target,name,desc) in enumerate(focus,1))
+    if view=='product':
+        proof=(src/'showcase.html').read_text()+'<p id="module-lead">选择上方项目，体验关键操作。</p><a href="'+base+'resume/#cv-agent" id="module-detail">读项目详情 ↗</a>'
+        proof+='<span hidden>'+''.join(f'<i id="module-{m}"></i>' for m in ['agent','inbox','billing','automation','team'])+'</span>'
     picture = host+('media/reel.jpg' if view=='video' else 'mark.svg')
     html=f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
@@ -110,13 +113,13 @@ for route in ['',*routes]:
 <meta property="og:type" content="website"/><meta property="og:url" content="{pageurl}"/><meta property="og:image" content="{picture}"/>
 <meta name="theme-color" content="#f1f4fa"/><meta name="referrer" content="no-referrer"/>
 <link rel="icon" href="{base}mark.svg"/><link rel="stylesheet" href="{base}style.css"/><link rel="stylesheet" href="{base}portfolio.css"/><link rel="stylesheet" href="{base}cv.css"/><link rel="stylesheet" href="{base}review.css"/>
-<script defer src="{base}app.js"></script><script defer src="{base}review.js"></script></head>
+<link rel="stylesheet" href="{base}showcase.css"/><script defer src="{base}showcase.js"></script><script defer src="{base}app.js"></script><script defer src="{base}review.js"></script></head>
 <body data-view="{view}" data-base="{base}" data-url="{pageurl}">{icon}
 <div class="intro" id="home"><header class="wrap"><a class="brand" href="{base}"><img src="{base}mark.svg" width="42" height="40" alt=""/>Flynn</a>
 <nav aria-label="按方向浏览">{nav}</nav><button id="share-page" data-copy><svg><use href="#out"/></svg>复制本页链接</button></header>
 <div class="wrap hero"><div class="lead"><div class="eyebrow"><i></i>杭州　·　开放合作与工作机会</div>
-<h1>Flynn <span>左逸飞</span></h1><h2>{role}</h2><p>{about}</p><div class="focus">{proof}</div><div class="ctas"><a class="solid" href="#{seq[0]}">{cta}<svg><use href="#arrow"/></svg></a>{action}</div></div>
-{review if view == 'product' else player}</div>
+<h1>Flynn <span>左逸飞</span></h1><h2>{role}</h2><p>{about}</p><div class="{"project-selector" if view=="product" else "focus"}">{proof}</div><div class="ctas"><a class="solid" href="#{seq[0]}">{cta}<svg><use href="#arrow"/></svg></a>{action}</div></div>
+{review + '<div id="module-stage" hidden></div>' if view == 'product' else player}</div>
 <div class="wrap quick" aria-label="页内目录">{''.join(f'<a href="#{k}">'+{'projects':'产品决策','build':'原型与代码','films':'样片库','channel':'个人账号','gov':'政企案例','journey':'完整履历'}[k]+'</a>' for k in seq)}</div></div>
 <main>{contents}</main>
 <footer><div class="wrap"><a href="#home" class="brand"><img src="{base}mark.svg" alt="" width="40" height="35"/>Flynn</a>{ext('src','本站源码')}<a href="#home">回到顶部 ↑</a></div></footer>
@@ -134,7 +137,7 @@ page.write_text(f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8
 <title>Flynn 左逸飞 · 完整履历与作品</title><meta name="description" content="AI 产品、独立开发和推广。查看左逸飞的七段工作经历、产品决策、作品和相关报道。"/>
 <meta property="og:image" content="{host}mark.svg"/><meta property="og:title" content="Flynn 左逸飞 · 完整履历与作品"/>
 <link rel="icon" href="../mark.svg"/><link rel="stylesheet" href="../style.css"/><link rel="stylesheet" href="../portfolio.css"/><link rel="stylesheet" href="../cv.css"/><link rel="stylesheet" href="../review.css"/>
-<script defer src="../cv.js"></script></head>
+<link rel="stylesheet" href="../showcase.css"/><script defer src="../cv.js"></script></head>
 <body class="cvpage"><div class="intro" id="home">
 <header class="wrap"><a class="brand" href="../"><img src="../mark.svg" width="42" height="40" alt=""/>Flynn</a>
 <nav aria-label="作品方向"><a href="../product/">AI 产品</a><a href="../build/">独立开发</a><a href="../video/">内容创作</a><a href="../gov/">政企项目</a></nav>
@@ -143,11 +146,11 @@ page.write_text(f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8
 <h1>左逸飞 <em>Flynn</em></h1><h2>AI 产品经理 · 销售 Agent 与出海 SaaS</h2>
 <p>8 年以上产品经验。我负责 Dealism 的销售 Agent、Instagram 自动化与积分计费，独立将 Team 版从原型推进到上线和客户推广。此前在数字浙江负责智能审查，将政策疑点和判断依据交付给一线人员复核。</p>
 
-<div class="cvproof"><a href="#cv-inbox"><b>Agent 评测 ↘</b>为什么放弃平均分更高的客服方案</a><a href="#cv-agency"><b>独立交付 ↘</b>从客户授权到多账号持续使用</a><a href="#cv-instagram"><b>产品增长 ↘</b>从一条问价评论到首次成功接待</a></div>
+<div class="cvproof projects-five"><a href="#cv-agent"><b>Agent ↘</b>学习与试聊</a><a href="#cv-inbox"><b>Inbox ↘</b>从拟稿到接管</a><a href="#cv-credits"><b>商业化 ↘</b>用量与付款</a><a href="#cv-instagram"><b>Automation ↘</b>评论变成咨询</a><a href="#cv-agency"><b>Team ↘</b>独立交付团队版</a></div>
 </div></div>
 <main class="wrap cvgrid"><aside><div class="cvindex"><span class="caption">INDEX　/　履历目录</span>{toc}<a href="#creative"><time>＋</time>个人作品</a><button id="print-cv">打印履历</button><a href="#home">回到顶部 ↑</a></div></aside>
 <div class="cvmain">{career.render(ext, True)}
-<section id="creative"><h2>个人创作与作品</h2>
+<section id="creative"><h2>工具与实践</h2><div class="project-tools"><p><b>产品设计与验证</b>用 Figma 推演 PC 与 App 的交互，用 SQL 追踪授权、首次接待、次周使用和支付，用多轮对话与执行记录检验 Agent 表现。</p><p><b>开发与制作</b>用 Codex、Claude、Python 与 GitHub 完成原型、开发与测试。用飞书多维表格做运营自动化，用 Remotion、Blender 和 FFmpeg 生产视频。</p></div><h2>个人创作与作品</h2>
 <article class="story"><small>内容工作流</small><h4>从一个假设到一条能复盘的短片</h4>
 <p>我先筛选同类账号中表现突出的选题，把开场承诺、冲突和转折拆成镜头。历史推演用代码同步时间轴、地图和字幕。发布后，分别看封面带来的点击和作品观看，再决定下一轮要换题材还是重写开头。</p>
 <div class="refs"><a class="external" href="../video/#films">MakMok 11 支有声样片 →</a><a class="external" href="../video/#channel">看个人作品与数据 →</a></div></article>

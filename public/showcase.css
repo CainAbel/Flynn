@@ -1,0 +1,36 @@
+.module-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:20px 0 13px;scroll-margin-top:16px}
+.module-picks a{border:1px solid #4b658e33;background:#ffffff94;border-radius:11px;padding:12px 10px;text-decoration:none;display:flex;flex-direction:column;gap:4px;min-height:62px;color:#182c4f;transition:background .18s,color .18s}
+.module-picks b{font-size:15px}.module-picks span{font-size:12px;opacity:.86}.module-picks a[aria-current],.module-picks a:hover{background:#224bd5;color:white;border-color:transparent}
+#module-lead{font-size:15px;line-height:1.65;color:#273d62;min-height:3.3em}
+#module-detail{color:#173fb8;font-size:14px;font-weight:bold;display:inline-block;margin-top:5px}
+#module-stage[hidden],#agent[hidden]{display:none!important}
+#module-stage{border-radius:24px;overflow:hidden;background:#101f3b;color:#fff;box-shadow:0 32px 70px -25px #173c8066}
+.instrument{display:flex;align-items:center;justify-content:space-between;padding:19px 25px;background:#0b1832;color:#aac8ff;font:12px var(--mono)}
+.instrument b{color:white;font:600 15px var(--body,sans-serif)}
+.instrument-inner{padding:30px}.instrument-inner small{color:#8de5cc}
+.instrument-inner h3{font-size:clamp(21px,2vw,28px);margin:9px 0 22px;line-height:1.4;color:white;letter-spacing:-.025em}
+.mode-pick{display:flex;gap:4px;background:#06132c88;border-radius:10px;padding:4px}
+.mode-pick button{font-size:14px;flex:1;min-height:40px;color:#cad9f0;border-radius:8px;padding:0}
+.mode-pick [aria-pressed=true]{background:#e8efff;color:#0f2750;font-weight:700}
+.instrument-log{background:linear-gradient(130deg,#253e67,#182b51);border:1px solid #ffffff20;margin:17px 0;border-radius:14px;padding:19px;display:grid;gap:11px;font-size:15px}
+.instrument-log span{color:#a9c5f4;font-size:13px}.instrument-log span:before{content:'●';color:#84f6df;margin-right:9px}
+.instrument-log div{background:#fff;color:#182a47;justify-self:start;line-height:1.65;padding:8px 13px;border-radius:4px 13px 13px}
+.instrument-log div:last-child{justify-self:end;background:#355deb;color:white;border-radius:13px 4px 13px 13px}
+.instrument-note{display:flex;align-items:baseline;gap:12px;min-height:65px}
+.instrument-note strong{color:#8de5cc;font-size:14px;flex-shrink:0}.instrument-note p{margin:0;line-height:1.65;font-size:15px;color:#e2ecfe}
+.advance{color:white;min-height:44px;font-size:15px;border-top:1px solid #ffffff2b;width:100%;text-align:right;padding-top:13px}
+.project-tools{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:20px 0 32px}
+.project-tools p{color:#455575;font-size:15px;line-height:1.8}
+.project-tools b{display:block;color:#112645}
+.cvproof.projects-five{grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}
+.cvproof.projects-five a{font-size:14px;line-height:1.55;min-width:0}
+@media(max-width:1050px){.module-picks b{font-size:13px}.module-picks span{display:none}.module-picks a{min-height:44px;justify-content:center;padding:9px 6px;text-align:center}.instrument-inner{padding:20px}.cvproof.projects-five{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.project-tools{grid-template-columns:1fr;gap:14px}.module-picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.module-picks a{padding:0 12px}.instrument{padding:16px}.instrument-inner{padding:17px}.mode-pick button{font-size:12px}.instrument-log{padding:13px;font-size:14px}.instrument-note{display:block}.instrument-note p{margin-top:6px;font-size:14px}.cvproof.projects-five{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .lead #module-lead{font-size:14px}}
+@media print{.project-tools{break-inside:avoid}}
+
+@media(max-width:760px){.module-picks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.module-picks a{grid-column:span 2;min-height:43px;padding:2px}.module-picks a:nth-child(n+4){grid-column:span 3}}
+.pathway{display:flex;gap:5px;align-items:stretch;flex-wrap:wrap;margin:14px 0 17px}
+.pathway span{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#eaf0ff;border-radius:8px;line-height:1.5;color:#29457a;font-size:14px}
+.pathway span:not(:last-child)::after{content:'→';color:#5674b0}
+.pathway span:last-child{background:#17325c;color:white}
+@media(max-width:500px){.pathway span{padding:7px 8px;font-size:12px;gap:5px}}
