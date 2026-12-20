@@ -14,5 +14,11 @@
   "court": "https://www.zjjcy.gov.cn/art/2024/12/3/art_26_202635.html",
   "src": "https://github.com/CainAbel/Flynn",
   "code": "https://github.com/CainAbel/Flynn/blob/main/public/app.js",
-  "model": "https://github.com/CainAbel/Flynn/blob/main/art/deck.py"
+  "model": "https://github.com/CainAbel/Flynn/blob/main/art/deck.py",
+  "agent": "https://dealism.ai/products/ai-agent",
+  "inbox": "https://dealism.ai/products/unified-inbox",
+  "onca": "https://dealism.ai/products/dealonca",
+  "pricing": "https://dealism.ai/creditscalculator",
+  "credits": "https://dealism.ai/help/understand-dealism-credits",
+  "safety": "https://dealism.ai/help/automation-instagram-comment-to-dm-safety"
 }

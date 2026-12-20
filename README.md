@@ -2,6 +2,8 @@
 
 [AI 产品](https://flynn-works.pages.dev/product/) · [独立开发](https://flynn-works.pages.dev/build/) · [视频样片](https://flynn-works.pages.dev/video/) · [政企项目](https://flynn-works.pages.dev/gov/)
 
+[完整履历](https://flynn-works.pages.dev/resume/) 提供七段经历的连续阅读版本，可以打印。
+
 这个作品集以不同的顺序展示同一组经历。浏览者可以体验评论转私信、团队接入和支付状态，观看 11 支 Code to Video 样片，也可以从项目旁的链接找到产品官网和公开报道。交互演示只使用虚构数据。
 
 ## 运行
@@ -18,6 +20,7 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory public
 ## 实现
 
 - `src/build.py` 由同一份内容生成各入口的静态 HTML，路由和顺序由 routes 管理。
+- `src/career.py` 维护可展开的工作经历和完整履历，`src/lab.html` 提供模拟数据分析区。
 - `src/links.json`、`src/player.html`、`src/accounts.html` 分别维护项目参考、便携播放器和个人账号。
 - `public/app.js` 实现播放器的屏幕投影、按键、产品模拟、筛选、单片分享和播放互斥。
 - `public/style.css` 与 `public/portfolio.css` 管理布局、排版及移动端交互。站点尊重系统的减少动画偏好。

@@ -146,7 +146,7 @@ const cases = [
   {
     name: "Instagram Automation",
     job: "首周激活与次周留存",
-    text: "商家授权之后，还要选模板、配置规则，并等到一条匹配的评论。我的设计把开场私信、按钮跟进和 Agent 接管拆开，让商家能在 Inbox 追查一条规则究竟有没有生效。",
+    text: "商家只想接住评论里的问价。我把第一版做成开场模板，让商家填关键词和首条私信，等顾客点按钮再继续。Inbox 保留原会话，便于判断是规则没触发，还是顾客没回复。",
     link:
       anchor("https://dealism.ai/products/automation", "产品功能") +
       anchor("https://dealism.ai/help/connect-instagram-to-dealism", "授权说明"),
@@ -245,7 +245,7 @@ const cases = [
   {
     name: "Agent 评测",
     job: "定时任务、对话分析和老客跟进",
-    text: "在接入 Agent 执行框架后，我设计了定时任务功能和三类任务的评测标准。判断一次任务是否完成，需要检查系统产生的实际结果。这里用虚构任务演示我的验收思路。",
+    text: "DealOnca 接入 Harness 后，我设计了定时任务功能和三类任务的评测标准。判断一次任务是否完成，需要检查系统产生的实际结果。这里用虚构任务演示我的验收思路。",
     link: "",
     question: "Agent 说“已完成”，怎样验收？",
     hint: "选择一项任务，比较用户要求和需要核查的证据。",
@@ -260,7 +260,7 @@ const cases = [
   {
     name: "客户运营",
     job: "重点客户筛选与邮件自动化",
-    text:"Automation 上线后，我把客户筛选做成每日工作流。先筛账号规模，再判断业务是否需要销售接待或本地服务预约，按语种准备邮件，并用发送记录去重。",
+    text:"Automation 上线后，我把客户筛选做成每日工作流。先筛粉丝过万的账号，再判断能否用 AI 承接销售咨询或本地服务预约。按语种生成邮件，查重后自动发送。",
     link:"",
     question:"哪些客户值得优先跟进？",
     hint:"以下三个虚构账号都通过了规模筛选。点击查看下一步判断。",
@@ -437,3 +437,50 @@ function onHash() {
 }
 window.addEventListener("hashchange", onHash);
 onHash();
+
+// Demonstration only. The two cohorts and all counts below are fictional.
+const demoGroups = [
+  {
+    rows:[["首周授权",400,400,1000,1000],["授权后建规则",160,280,400,400],["建规则后成功执行",120,210,160,280],["注册到首周激活",120,210,1000,1000]],
+    why:"两组授权率相同，建好规则后的执行成功率也相同。差距出在授权到建规则。优先检查模板选择和首条规则的配置路径。"
+  },
+  {
+    rows:[["次周再次运行",60,105,120,210]],
+    why:"次周还有规则在运行的账号从 60 增至 105，持续运行率仍是 50%。数量增加来自首周激活规模扩大。判断商家是否回来修改配置，需要另外查看登录与编辑行为。"
+  },
+  {
+    rows:[["两周内到达收银台",40,60,1000,1000],["到达后首次实付",20,20,40,60],["注册到首次实付",20,20,1000,1000]],
+    why:"两组均有 20 个账号付费。B 组进入收银台的人更多，完成支付的比例却更低。下一步会按国家、支付方式和失败原因检查流失，另查退款。"
+  }
+];
+function showMetrics(i) {
+  $$("#metric-switch button").forEach((b,n) => b.setAttribute("aria-pressed", n===i));
+  const { rows, why } = demoGroups[i];
+  $("#chart").innerHTML = rows.map(([label,a,b,x,y])=>{
+    const bar=(num,total)=> {
+      const pct = Math.round(1000*num/total)/10;
+      return '<div><i style="width:'+pct+'%"></i><b>'+pct+'%</b><small>'+num+' / '+total+'</small></div>';
+    };
+    return '<div class="barpair"><span>'+label+'</span>'+bar(a,x)+bar(b,y)+'</div>';
+  }).join("");
+  $("#inference").textContent=why;
+}
+$$("#metric-switch button").forEach((b,n)=>b.onclick=()=>showMetrics(n));
+showMetrics(0);
+function showSection() {
+  const match = location.hash.match(/^#case([0-5])$/);
+  const node = document.getElementById(location.hash.slice(1));
+  if (!node) return;
+  if (match) selectProject(Number(match[1]));
+  const expanded=node.closest("details");
+  if (expanded) expanded.open=true;
+  if (match || expanded) {
+    requestAnimationFrame(()=>(match&&!compact.matches?$(".work"):node).scrollIntoView({block:"start",behavior:"instant"}));
+  }
+}
+addEventListener("hashchange",showSection);
+document.addEventListener("click", e => {
+  const a=e.target.closest("a");
+  if (a?.hash && a.href===location.href) showSection();
+});
+showSection();

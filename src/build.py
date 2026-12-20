@@ -1,6 +1,8 @@
 """Render all public entry points from the same cases, reels, and references."""
 from pathlib import Path
-from html import escape
+import sys
+sys.dont_write_bytecode = True
+import career
 import json
 src = Path(__file__).resolve().parent
 out = src.parent / "public"
@@ -11,13 +13,14 @@ def ext(key,label):
 def heading(n,h,detail):
     return f'<div class="title"><div><small class="caption">{n}</small><h2>{h}</h2></div><p>{detail}</p></div>'
 
+lab=(src/'lab.html').read_text()
 projects = f'''<section class="wrap projects" id="projects">
 {heading('PRODUCT CASES','从第一次使用到持续付费','以下为交互示例，使用虚构账号与数据。')}
 <div class="work"><div id="cases" aria-label="产品案例"></div><div class="demo" id="demo"></div></div>
 <div class="decisions"><h3>怎样判断产品有用？</h3><div class="method">
 <article><b>01　首次激活</b><p>商家保存规则后，顾客不一定收到私信。我把授权、规则创建和首次执行成功拆开看，优先定位在哪一步流失。</p></article>
 <article><b>02　次周留存</b><p>首周规则执行成功的商家中，有多少到了第二周还在持续触发？我会把规则持续运行和商家主动登录分开统计。</p></article>
-<article><b>03　首次付费</b><p>按注册月份比较同一窗口内的首笔实付。再按支付方式拆开，区分商家未到结账页、支付失败和后续退款。</p></article></div></div></section>'''
+<article><b>03　首次付费</b><p>按注册月份比较同一窗口内的首笔实付。再按支付方式拆开，区分商家未到结账页、支付失败和后续退款。</p></article></div></div>{lab}</section>'''
 
 build = f'''<section id="build" class="engineering"><div class="wrap">
 {heading('INDEPENDENT BUILD','从原型到上线','Dealism Team · 产品设计、开发维护与推广演示')}
@@ -68,15 +71,7 @@ gov=f'''<section id="gov" class="wrap public-work">
 <div class="government-row"><h3>全域数字法治监督</h3><p>独立负责监督应用建设，从信访和政策文件中筛选线索，向业务处室汇报并组织全省培训。公开报道介绍了该应用与其他省级系统的协作。</p>{ext('court','浙江省检察院报道')}</div>
 <div class="government-row"><h3>浙江数字工会</h3><p>为浙江省、鄂州市总工会设计组织、会员和权限体系，重构审批流程并负责培训交付。在微信中搜索「浙江数字工会」可查看小程序。</p><div class="refs">{ext('union','省总工会案例')}{ext('zjapp','小程序入口说明')}</div></div>
 </section>'''
-roles=[
-('2025.07 至今','交易哲学','独立负责 Dealism 产品工作。围绕社媒获客，设计对话 Agent、Inbox、Instagram 自动化、定时任务及 Agent 评测标准，推进订阅向积分计费改造。随后独立推进 Team 版的设计、开发、维护和推广演示，开发 AIUGC 数字人生产工具与数据看板，现负责 MakMok 样片和工作流。',[('team','Team'),('ig','Automation')]),
-('2025.01 – 07','有赞 ZanAI','针对商家接待顾客和内部销售接收新线索两种场景，分别为企微助手提供 AI 销售能力，为销售开发代表（SDR）提供自动接待 Agent。7 月随项目独立，加入交易哲学。',[('zanai','有赞产品发布报道')]),
-('2023.10 – 2025.01','数字浙江','负责司法厅全域数字法治监督与人大智能备案审查。从业务访谈、监督模型设计到省级汇报和培训，将审查指引落到可以逐条复核的报告。',[('court','监督应用报道'),('rd','备案审查报道')]),
-('2022.08 – 2023.09','工福科技','不同层级的工会共用一套组织结构，各处室又有不同的审批要求。我设计组织、会员及权限体系，支持浙里办和浙政钉发布，向浙江与鄂州两地总工会交付。',[('union','数字工会案例')]),
-('2021.08 – 2022.04','有赞教育','跟访未启用教务的美育机构，将线下课交易和履约拆成连续步骤，协同定义激活漏斗和各子模块留存，依据商家反馈改进教务流程。',[('edu','线下课使用教程')]),
-('2019.08 – 2021.08','高途微师','为中小商家优化从注册到激活的路径，独立完成微师作业 MVP 和内测，接入投放渠道，并建设覆盖直播、音视频与图文的审核系统。',[('weishi','微师作业小程序')]),
-('2018.07 – 2019.08','科大讯飞','负责酷音彩铃订购体验，通过 A/B 测试比较订购路径，结合用户行为与偏好调整推荐策略。',[('kuyin','酷音铃声')])]
-history='<section class="wrap journey" id="journey"><div><small class="caption">EXPERIENCE</small><h2>工作经历</h2><p>重庆邮电大学 · 信息管理与信息系统本科<br>公开资料用于了解产品与项目背景，个人职责由我陈述。</p></div><div class="history">'+''.join(f'<details {"open" if i==0 else ""}><summary><time>{date}</time><b>{org}</b></summary><p>{txt}</p><div class="refs">'+''.join(ext(k,l) for k,l in refs)+'</div></details>' for i,(date,org,txt,refs) in enumerate(roles))+'</div></section>'
+history=career.render(ext)
 sections={'projects':projects,'build':build,'films':gallery,'gov':gov,'channel':(src/'accounts.html').read_text(),'journey':history}
 player=(src/'player.html').read_text()
 icon='''<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
@@ -85,8 +80,8 @@ icon='''<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" hei
 <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m6 4 13 8-13 8Z"/></symbol></defs></svg>'''
 routes={
-'product':('AI 产品','AI 产品经理','从销售 Agent 到商业化','8 年产品经验，负责 Dealism 销售 Agent 和出海支付。我独立设计、开发并推广了面向营销机构的 Team 版。','看产品决策','projects build films channel gov journey'),
-'build':('独立开发','独立产品开发','一个人负责一个产品','我把营销机构的跨账号协作需求做成 Dealism Team。从原型验证、产品设计到开发维护，我也负责向客户演示并编写多语言指南。','体验账号接入','build projects films channel gov journey'),
+'product':('AI 产品','AI 产品经理','从销售 Agent 到商业化','8 年以上产品经验。负责 Dealism 从评论获客、AI 接待到积分付费的产品设计。独立开发并推广面向营销机构的 Team 版。','看产品决策','projects build films channel gov journey'),
+'build':('独立开发','独立产品负责人','从需求验证到客户接入','我把营销机构的跨账号协作需求做成 Dealism Team。从原型验证、产品设计到开发维护，我也负责向客户演示并编写多语言指南。','体验账号接入','build projects films channel gov journey'),
 'video':('内容创作','AI 内容产品经理','用代码讲故事','我为 MakMok 设计视频工作流，制作了 11 支不同画风的样片，也在 B 站、小红书和微信视频号运营个人账号。','播放样片','films channel projects build gov journey'),
 'gov':('政企项目','政企产品经理','从业务规则到系统交付','我做过浙江省司法厅的数字法治监督、人大备案审查和数字工会。关注一线人员如何使用系统，也负责项目汇报、培训与交付。','看政企案例','gov journey projects build films channel')}
 for route in ['',*routes]:
@@ -97,11 +92,15 @@ for route in ['',*routes]:
     nav=''.join(f'<a href="{base}{k}/"'+(' aria-current="page"' if k==view else '')+'>'+v[0]+'</a>' for k,v in routes.items())
     pageurl=host+(route+'/' if route else '')
     title=f'Flynn 左逸飞 · {role} | {tagline}'
-    action='<a class="text" href="#films"><svg><use href="#play"/></svg>看 11 支样片</a>'
-    if view=='video':action='<a class="text" href="#channel">看个人账号　↓</a>'
-    if view=='gov':action='<a class="text" href="#journey">工作经历　↓</a>'
-    if view=='build':action=ext('src','查看源码')
-    contents=''.join(sections[k] for k in seq)
+    contents=''.join(sections[k] for k in seq).replace('@BASE@',base)
+    action=f'<a class="text" href="{base}resume/">完整履历 <span aria-hidden="true">↗</span></a>'
+    focus={
+        'product':[('case0','第一条私信','如何定义新用户激活'),('build','第二个账号','怎样验证团队协作需求'),('metrics','第一笔实付','如何判断激活是否带来收入')],
+        'build':[('build','独立开发','把客户授权做成可操作的流程'),('case5','找到客户','筛选经营场景，自动跟进'),('case2','本地支付','让巴西用户可以用 Pix 付款')],
+        'video':[('films','11 支样片','5 种画风，3 种语言'),('case3','生产工具','从多语种口播到代码动画'),('channel','个人账号','小红书 30 天曝光 74.6 万')],
+        'gov':[('gov','智能审查','将文件疑点和原始依据关联'),('job-zhejiang','法治监督','从问题线索到全省培训'),('job-union','数字工会','如何设计跨层级的审批权限')]
+    }[view]
+    proof=''.join(f'<a href="#{target}"><small>0{i}</small><b>{name}</b><span>{desc}</span></a>' for i,(target,name,desc) in enumerate(focus,1))
     picture = host+'media/reel.jpg'
     html=f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
@@ -109,18 +108,50 @@ for route in ['',*routes]:
 <meta property="og:title" content="{title}"/><meta property="og:description" content="{about}"/>
 <meta property="og:type" content="website"/><meta property="og:url" content="{pageurl}"/><meta property="og:image" content="{picture}"/>
 <meta name="theme-color" content="#f1f4fa"/><meta name="referrer" content="no-referrer"/>
-<link rel="icon" href="{base}mark.svg"/><link rel="stylesheet" href="{base}style.css"/><link rel="stylesheet" href="{base}portfolio.css"/>
+<link rel="icon" href="{base}mark.svg"/><link rel="stylesheet" href="{base}style.css"/><link rel="stylesheet" href="{base}portfolio.css"/><link rel="stylesheet" href="{base}cv.css"/>
 <script defer src="{base}app.js"></script></head>
 <body data-view="{view}" data-base="{base}" data-url="{pageurl}">{icon}
 <div class="intro" id="home"><header class="wrap"><a class="brand" href="{base}"><img src="{base}mark.svg" width="42" height="40" alt=""/>Flynn</a>
 <nav aria-label="按方向浏览">{nav}</nav><button id="share-page" data-copy><svg><use href="#out"/></svg>复制本页链接</button></header>
 <div class="wrap hero"><div class="lead"><div class="eyebrow"><i></i>杭州　·　开放合作与工作机会</div>
-<h1>Flynn <span>左逸飞</span></h1><h2>{role}</h2><p>{about}</p><div class="ctas"><a class="solid" href="#{seq[0]}">{cta}<svg><use href="#arrow"/></svg></a>{action}</div></div>
+<h1>Flynn <span>左逸飞</span></h1><h2>{role}</h2><p>{about}</p><div class="focus">{proof}</div><div class="ctas"><a class="solid" href="#{seq[0]}">{cta}<svg><use href="#arrow"/></svg></a>{action}</div></div>
 {player}</div>
-<div class="wrap quick" aria-label="页内目录">{''.join(f'<a href="#{k}">'+{'projects':'产品决策','build':'原型与代码','films':'样片库','channel':'个人账号','gov':'政企案例','journey':'工作经历'}[k]+'</a>' for k in seq)}</div></div>
+<div class="wrap quick" aria-label="页内目录">{''.join(f'<a href="#{k}">'+{'projects':'产品决策','build':'原型与代码','films':'样片库','channel':'个人账号','gov':'政企案例','journey':'完整履历'}[k]+'</a>' for k in seq)}</div></div>
 <main>{contents}</main>
 <footer><div class="wrap"><a href="#home" class="brand"><img src="{base}mark.svg" alt="" width="40" height="35"/>Flynn</a>{ext('src','本站源码')}<a href="#home">回到顶部 ↑</a></div></footer>
 <div id="announce" role="status" hidden></div></body></html>'''
     page=out/route/'index.html'
     page.parent.mkdir(exist_ok=True)
     page.write_text(html.replace('="./media/','="'+base+'media/'))
+
+# Printable long-form version. The four entry points use this same underlying copy.
+page=out/'resume'/'index.html'
+page.parent.mkdir(exist_ok=True)
+toc=''.join(f'<a href="#job-{j[0]}"><time>{j[1][:4]}</time>{name}</a>' for name,j in zip(['交易哲学','有赞 ZanAI','数字浙江','工福科技','有赞教育','高途微师','科大讯飞'],career.jobs))
+page.write_text(f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Flynn 左逸飞 · 完整履历与作品</title><meta name="description" content="AI 产品、独立开发和推广。查看左逸飞的七段工作经历、产品决策、作品和相关报道。"/>
+<meta property="og:image" content="{host}media/reel.jpg"/><meta property="og:title" content="Flynn 左逸飞 · 完整履历与作品"/>
+<link rel="icon" href="../mark.svg"/><link rel="stylesheet" href="../style.css"/><link rel="stylesheet" href="../portfolio.css"/><link rel="stylesheet" href="../cv.css"/>
+<script defer src="../cv.js"></script></head>
+<body class="cvpage"><div class="intro" id="home">
+<header class="wrap"><a class="brand" href="../"><img src="../mark.svg" width="42" height="40" alt=""/>Flynn</a>
+<nav aria-label="作品方向"><a href="../product/">AI 产品</a><a href="../build/">独立开发</a><a href="../video/">内容创作</a><a href="../gov/">政企项目</a></nav>
+<button id="share-cv">复制履历链接 ↗</button></header>
+<div class="wrap cvhero"><small class="caption">CURRICULUM VITAE　 /　杭州</small>
+<h1>左逸飞 <em>Flynn</em></h1><h2>AI 产品经理 · 独立产品负责人</h2>
+<p>8 年以上产品经验。我在 Dealism 负责海外 AI 销售产品，从评论转私信、客户接待到积分计费。我也独立开发了面向营销机构的 Team 版，负责维护和推广演示。</p>
+<a class="cvreel" href="../video/#films" aria-label="打开 MakMok 样片库"><img src="../media/films/key.jpg" alt=""/><img src="../media/films/midnight.jpg" alt=""/><img src="../media/films/wave.jpg" alt=""/></a>
+<div class="cvproof"><a href="#cv-instagram"><b>产品决策 ↘</b>商家保存规则后，怎样才算激活？</a><a href="#cv-agency"><b>独立交付 ↘</b>为什么用第二个账号验证团队需求？</a><a href="#creative"><b>创作与增长 ↘</b>11 支成片、3 个个人创作账号</a></div>
+</div></div>
+<main class="wrap cvgrid"><aside><div class="cvindex"><span class="caption">INDEX　/　履历目录</span>{toc}<a href="#creative"><time>＋</time>个人作品</a><button id="print-cv">打印履历</button><a href="#home">回到顶部 ↑</a></div></aside>
+<div class="cvmain">{career.render(ext, True)}
+<section id="creative"><h2>个人创作与作品</h2>
+<article class="story"><small>内容工作流</small><h4>从一个假设到一条能复盘的短片</h4>
+<p>我先筛选同类账号中表现突出的选题，把开场承诺、冲突和转折拆成镜头。历史推演用代码同步时间轴、地图和字幕。发布后，分别看封面带来的点击和作品观看，再决定下一轮要换题材还是重写开头。</p>
+<div class="refs"><a class="external" href="../video/#films">MakMok 11 支有声样片 →</a><a class="external" href="../video/#channel">看个人作品与数据 →</a></div></article>
+<article class="story"><small>个人账号　/　2026 年 12 月</small><h4>日常解剖室 · 小红看综艺 · 梦梦茶话会</h4>
+<p>B 站发布 41 条视频，历史推演代表作约 6.4 万次播放，龙族推演约 3.5 万次播放。小红书 11 月 20 日至 12 月 19 日曝光 74.6 万、观看 10 万，封面点击率 13.5%。视频号可在微信内搜索「梦梦茶话会」。</p>
+<div class="refs"><a class="external" href="https://space.bilibili.com/18729120">B 站主页 ↗</a><a class="external" href="https://xhslink.com/o/AQJWA6J5LSS">小红书主页 ↗</a></div></article>
+</section><p class="cvnote">文中的公开资料用于了解产品和项目背景。职责、工作过程和判断由我本人陈述。产品互动使用模拟数据，个人账号数据取自平台快照。</p></div>
+</main><footer><div class="wrap"><a href="../">Flynn · 作品首页</a><a href="#home">回到顶部 ↑</a></div></footer></body></html>''')
