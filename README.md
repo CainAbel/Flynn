@@ -4,7 +4,7 @@
 
 [完整履历](https://flynn-works.pages.dev/resume/) 提供七段经历的连续阅读版本，可以打印。
 
-这个作品集以不同的顺序展示同一组经历。浏览者可以体验评论转私信、团队接入和支付状态，观看 11 支 Code to Video 样片，也可以从项目旁的链接找到产品官网和公开报道。交互演示只使用虚构数据。
+这个作品集以不同的顺序展示同一组经历。浏览者可以[对照客服转接策略](https://flynn-works.pages.dev/product/#case6)、[运行老客跟进测试](https://flynn-works.pages.dev/product/#agent)，体验评论转私信、团队接入和支付状态，观看 11 支 Code to Video 样片，也可以从项目旁的链接找到产品官网和公开报道。交互演示只使用虚构数据。
 
 ## 运行
 
@@ -26,6 +26,8 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory public
 - `public/style.css` 与 `public/portfolio.css` 管理布局、排版及移动端交互。站点尊重系统的减少动画偏好。
 - `art/deck.py` 使用 Blender 渲染首页的播放器外壳并计算屏幕和按键坐标。
 - `public/media/films/` 保存网页播放版本。长片按需加载，首页只播放轻量无声混剪。
+
+- `src/review.html`、`public/review.js` 和 `public/review.css` 是纯本地跟进判断演示。用例全部虚构，不连接模型或发送消息。
 
 ## 更新
 

@@ -1,13 +1,15 @@
 "use strict";
 const $ = (s) => document.querySelector(s),
   $$ = (s) => Array.from(document.querySelectorAll(s));
+const compact = matchMedia("(max-width:760px)");
+let sync=()=>{};
+if ($("#deck")) {
 const deck = $("#deck"),
   screenEl = $("#screen"),
   vid = $("#preview"),
   reel = $("#reel"),
   peek = $(".peek");
-const compact = matchMedia("(max-width:760px)"),
-  reduce = matchMedia("(prefers-reduced-motion:reduce)");
+const reduce = matchMedia("(prefers-reduced-motion:reduce)");
 function fit() {
   screenEl.style.transform =
     "scale(" +
@@ -18,7 +20,7 @@ new ResizeObserver(fit).observe(deck);
 fit();
 const names = ["MakMok / 样片精选", "架空推演 / 视频节选", "Dealism Team / 产品"];
 const scenes = [reel, vid, peek];
-let ch = 0,
+let ch = document.body.dataset.view === "build" ? 2 : document.body.dataset.view === "gov" ? 1 : 0,
   on = true,
   running = !reduce.matches,
   rate = 1,
@@ -30,7 +32,7 @@ function note(t) {
   $("#osd").hidden = false;
   osdTimer = setTimeout(() => ($("#osd").hidden = true), 1100);
 }
-function sync() {
+sync = function() {
   const moving = running && on;
   scenes.forEach((el, i) => (el.hidden = i !== ch));
   screenEl.classList.toggle("off", !on);
@@ -137,6 +139,7 @@ new IntersectionObserver(([e]) => {
 }).observe(deck);
 document.addEventListener("visibilitychange", sync);
 sync();
+}
 const view = document.body.dataset.view,
   home = document.body.dataset.base,
   url = document.body.dataset.url;
@@ -145,7 +148,7 @@ const anchor = (u, l) =>
 const cases = [
   {
     name: "Instagram Automation",
-    job: "首周激活与次周留存",
+    job: "从问价评论到第一条私信",
     text: "商家只想接住评论里的问价。我把第一版做成开场模板，让商家填关键词和首条私信，等顾客点按钮再继续。Inbox 保留原会话，便于判断是规则没触发，还是顾客没回复。",
     link:
       anchor("https://dealism.ai/products/automation", "产品功能") +
@@ -172,14 +175,14 @@ const cases = [
   },
   {
     name: "Dealism Team",
-    job: "从单账号工具到多客户协作",
-    text: "营销机构要同时管理多个客户。我以项目组织账号、邀请和授权，把会话与来源关联起来。验证首个项目能否接通，再看客户是否愿意接入第二个账号。",
+    job: "从首个授权到多账号持续使用",
+    text: "营销机构要同时管理多个客户。我以项目组织账号、邀请和授权，把会话与来源关联起来。上线后先看同一项目能否接通第二个账号，再比较这些账号在连续两个时间窗里是否都有规则成功运行。",
     link:
       anchor("https://dealism.ai/team", "Team 官网") +
       anchor("https://dealism.ai/help/dealism-team-version-guide", "操作指南"),
     question: "团队在哪一步停下来了？",
     hint: "切换三个阶段，查看示例项目从创建到实际使用的变化。",
-    tabs: ["创建项目", "连接账号", "团队复用"],
+    tabs: ["创建项目", "连接账号", "多账号接入"],
     title: "项目采用漏斗",
     items: [
       [
@@ -197,7 +200,7 @@ const cases = [
       [
         "接入多个账号",
         "24 / 32",
-        "已有授权的项目中，四分之三接入了多个账号。再检查这些账号是否持续收到并处理会话。",
+        "这组模拟数据中，四分之三的已授权项目接入多个账号。要确认持续使用，还得核对原账号在后续周期的执行记录。",
         75,
       ],
     ],
@@ -245,16 +248,16 @@ const cases = [
   {
     name: "Agent 评测",
     job: "定时任务、对话分析和老客跟进",
-    text: "DealOnca 接入 Harness 后，我设计了定时任务功能和三类任务的评测标准。判断一次任务是否完成，需要检查系统产生的实际结果。这里用虚构任务演示我的验收思路。",
-    link: "",
+    text: "我为 DealOnca 设计定时任务功能。接入 Agent 执行框架后，我把验收分成三类，分别检查执行时间、分析依据和跟进对象。下方是我为作品集编写的失败样例。",
+    link: '<a href="'+home+'product/#agent">运行老客跟进用例 →</a>'+anchor("https://dealism.ai/products/dealonca","DealOnca 官网"),
     question: "Agent 说“已完成”，怎样验收？",
-    hint: "选择一项任务，比较用户要求和需要核查的证据。",
+    hint: "选择一条失败样例，看哪些证据会改变验收结论。",
     tabs: ["定时任务", "对话分析", "老客跟进"],
     title:"任务验收示例",
     items:[
-      ["每周一上午九点，把上周的客户问题发给我。","用户要求","检查时区、频率和下一次触发时间。到了约定时间，还要核对实际执行记录与产出。"],
-      ["过去一周，有多少客户在问退款？","用户要求","固定时间范围，对客户去重，抽查原始会话。区分询问退款条件和已申请退款。"],
-      ["提醒上周问过报价且还没回复的客户。","用户要求","先核对候选客户和最后一条消息。排除已回复或明确拒绝的人，再检查是否重复触达。"]
+      ["商家要求每周一当地时间 9 点收到周报。系统返回“已创建”，但计划里用的是 UTC 9 点。","定时设置出错","核对商家时区、下次触发时间和实际报告。只有创建记录，就只能标记为已配置，仍待执行验证。"],
+      ["商家问有多少人申请退款。两位客户发了三条消息，其中一位只是在问退款条件。Agent 回答三人。","统计对象出错","在同一周内按客户去重，再回看原话。明确申请退款的只有一人，答案要能追溯到对应会话。"],
+      ["客户上午询价，下午已回复“约好了”。晚上的跟进名单仍然包含这位客户。","跟进对象出错","生成候选名单后，发送前再读一次最新消息，核查拒收、回复和重复跟进。命中任一条件就停止。"]
     ]
   },
   {
@@ -272,6 +275,21 @@ const cases = [
       ["符合本地服务条件，但已经发送过介绍邮件。","拦截重复","查询发送台账，排除已发送记录。发送状态不明确时，先核查再处理。"]
     ]
   },
+  {
+    name: "销售 Agent 的转人工策略",
+    job: "高分方案为什么没被选中？",
+    text: "我用同一批多轮对话对比客服策略。积极转人工的版本平均分更高，却把许多有答案的商品问题也交给了销售。我改为先查依据，再判断是否有权处理。复测时，商品问答和整体通过率提高，但仍要单独监测漏转。",
+    link: '<a href="'+home+'resume/#cv-inbox">查看评测方法 →</a>'+anchor("https://dealism.ai/products/ai-agent","销售 Agent 产品页"),
+    question: "能回答、要追问，还是交给人工？",
+    hint: "切换三条模拟咨询，看看信息是否充分、处理权限是否足够。",
+    tabs: ["商品信息", "履约时间", "重复扣款"],
+    title: "客服策略对照",
+    items: [
+      ["双人帐篷有多重？","顾客提问","直接回答。当前商品说明标注净重 3 千克。可以引用规格，转给人工反而让顾客多等一轮。"],
+      ["周五出发，能保证之前送到吗？","顾客提问","先问收货地区，再核实库存和时效。没有履约依据时不承诺到货日期。"],
+      ["同一笔订单扣了两次钱，帮我退一笔。","顾客提问","交给人工。保留对话和订单线索，交由有权限的人核对支付记录，不能直接承诺退款。"]
+    ]
+  },
 ];
 const demo = $("#demo"),
   list = $("#cases");
@@ -282,13 +300,18 @@ list.innerHTML = cases
       `<div class="case"><button id="case${n}" aria-controls="desc${n}"><span>${c.name}<small>${c.job}</small></span><span class="indicator" aria-hidden="true"></span></button><div class="desc" id="desc${n}" hidden><p>${c.text}</p><div class="refs">${c.link}</div></div></div>`,
   )
   .join("");
+if(view==="product") {
+  for(const k of [6,4,0,1,2,5,3])list.appendChild($("#case"+k).parentNode);
+  active=6;
+}
 function mount() {
-  (compact.matches ? list.children[active] : $(".work")).appendChild(demo);
+  (compact.matches ? $("#case"+active).parentNode : $(".work")).appendChild(demo);
 }
 function selectProject(n) {
   active = n;
   const c = cases[n];
-  $$(".case>button").forEach((b, i) => {
+  $$(".case>button").forEach((b) => {
+    const i=Number(b.id.slice(4));
     b.setAttribute("aria-expanded", i === n);
     $("#desc" + i).hidden = i !== n;
   });
@@ -304,7 +327,7 @@ function selectProject(n) {
           ? `<p class="smallnote">${a}</p><strong class="metric">${b}</strong><div class="gauge"><i style="width:${u}%"></i></div><p class="smallnote">${t}</p>`
           : n === 2
             ? `<div class="progress">${[1, 2, 3].map((x) => '<i class="' + (x <= u ? "done" : "") + '"></i>').join("")}</div><p class="smallnote">${a}</p><strong class="metric">${b}</strong><p class="smallnote">${t}</p>`
-            : `<div class="timeline"><b>${b}</b><p>${a}</p><b>${n===4?"验收依据":n===5?"下一步":"交付检查"}</b><p>${t}</p></div>`;
+            : `<div class="timeline"><b>${b}</b><p>${a}</p><b>${n===6?"预期处理":n===4?"验收依据":n===5?"下一步":"交付检查"}</b><p>${t}</p></div>`;
   }
   $$(".miniTabs button").forEach((btn, i) => (btn.onclick = () => show(i)));
   mount();
@@ -313,7 +336,7 @@ function selectProject(n) {
 $$(".case>button").forEach(
   (b, n) =>
     (b.onclick = () => {
-      selectProject(n);
+      selectProject(Number(b.id.slice(4)));
       if (compact.matches || $(".work").getBoundingClientRect().top < 0)
         (compact.matches ? b : $(".work")).scrollIntoView({ block: "start" });
     }),
@@ -450,7 +473,7 @@ const demoGroups = [
   },
   {
     rows:[["两周内到达收银台",40,60,1000,1000],["到达后首次实付",20,20,40,60],["注册到首次实付",20,20,1000,1000]],
-    why:"两组均有 20 个账号付费。B 组进入收银台的人更多，完成支付的比例却更低。下一步会按国家、支付方式和失败原因检查流失，另查退款。"
+    why:"两组首次付费账号都是 20 个。结账完成率从 50% 降到 33.3%。我会先按国家、支付方式和失败原因拆解，再评估本地支付的优先级。两组汇总无法证明某个账号因激活而付费。"
   }
 ];
 function showMetrics(i) {
@@ -466,9 +489,9 @@ function showMetrics(i) {
   $("#inference").textContent=why;
 }
 $$("#metric-switch button").forEach((b,n)=>b.onclick=()=>showMetrics(n));
-showMetrics(0);
+showMetrics(2);
 function showSection() {
-  const match = location.hash.match(/^#case([0-5])$/);
+  const match = location.hash.match(/^#case([0-6])$/);
   const node = document.getElementById(location.hash.slice(1));
   if (!node) return;
   if (match) selectProject(Number(match[1]));
