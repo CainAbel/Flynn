@@ -4,9 +4,8 @@ const $ = (s) => document.querySelector(s),
 const deck = $("#deck"),
   screenEl = $("#screen"),
   vid = $("#preview"),
-  lakeCanvas = $("#lake"),
-  peek = $(".peek"),
-  paint = lake(lakeCanvas);
+  reel = $("#reel"),
+  peek = $(".peek");
 const compact = matchMedia("(max-width:760px)"),
   reduce = matchMedia("(prefers-reduced-motion:reduce)");
 function fit() {
@@ -17,14 +16,12 @@ function fit() {
 }
 new ResizeObserver(fit).observe(deck);
 fit();
-const names = ["杭州日落 / 像素动画", "架空推演 / 视频节选", "Dealism Team / 产品"];
-const scenes = [lakeCanvas, vid, peek];
+const names = ["MakMok / 样片精选", "架空推演 / 视频节选", "Dealism Team / 产品"];
+const scenes = [reel, vid, peek];
 let ch = 0,
   on = true,
   running = !reduce.matches,
-  clock = 0,
   rate = 1,
-  last = 0,
   vis = true,
   osdTimer;
 function note(t) {
@@ -42,15 +39,24 @@ function sync() {
   ["#pressScreen", "#status", "#control-play"].forEach((s) =>
     $(s)?.setAttribute("aria-label", moving ? "暂停播放器" : "播放"),
   );
-  if (moving && ch === 1 && vis) {
-    vid.playbackRate = rate;
-    vid.play().catch(() => {
-      if (!vid.hidden && vid.paused && vis && running) {
-        running = false;
-        sync();
-      }
-    });
-  } else vid.pause();
+  for (const media of [reel, vid]) {
+    if (moving && !media.hidden && vis && !document.hidden && !document.querySelector("#cinema[open]")) {
+      media.playbackRate = rate;
+      media.play().catch(() => {
+        if (
+          !media.hidden &&
+          media.paused &&
+          vis &&
+          running &&
+          !document.hidden &&
+          !document.querySelector("#cinema[open]")
+        ) {
+          running = false;
+          sync();
+        }
+      });
+    } else media.pause();
+  }
   $$(".pchart i").forEach((el) => (el.style.animationPlayState = moving ? "running" : "paused"));
 }
 function change(d) {
@@ -89,8 +95,7 @@ const keys = [
     "停止播放",
     () => {
       running = false;
-      clock = 0;
-      paint(0);
+      reel.currentTime = 0;
       vid.currentTime = 0;
       sync();
     },
@@ -126,288 +131,309 @@ for (const [key, x, y, title, fn, w = 77] of keys) {
   btn.onclick = fn;
   $("#keys").appendChild(btn);
 }
-let nextFrame;
-function loop(t) {
-  if (!vis) return;
-  if (t - last > 40) {
-    if (ch === 0 && on && running) {
-      clock += Math.min(t - last, 80) * rate;
-      paint(clock);
-    }
-    last = t;
-  }
-  nextFrame = requestAnimationFrame(loop);
-}
-paint(0);
-sync();
 new IntersectionObserver(([e]) => {
   vis = e.isIntersecting;
-  cancelAnimationFrame(nextFrame);
-  if (vis) nextFrame = requestAnimationFrame(loop);
   sync();
 }).observe(deck);
-const data = [
-  [
-    "Dealism Team",
-    "独立设计与开发",
-    "一家营销机构同时管理多个品牌和创作者。哪条视频引来了咨询？哪个账号还没授权？我把项目、账号、单条内容和收件箱连起来，运营可以从看板追到具体对话。",
-    "同一个项目，哪个账号更值得跟进？",
-    "切换账号，比较播放量和咨询率，再查看带来咨询的作品。",
-    "项目看板",
-  ],
-  [
-    "Dealism",
-    "对话 Agent 与商业化",
-    "顾客在评论区问价，商家希望及时回复，也要知道什么时候由销售接手。我负责对话 Agent、Inbox、Automation 和支付设计，参与 Stripe 和 dLocal 接入，支持巴西 Pix 支付。",
-    "从评论区到收件箱",
-    "选一条评论，试试什么情况下触发私信，什么情况下请销售跟进。",
-    "销售接待",
-  ],
-  [
-    "AIUGC",
-    "内部工具开发",
-    "同一条口播要做成多种语言的视频。团队需要知道用哪个数字人、哪一版声音，以及发布后的表现。我开发了数字人生产工具和内容数据看板。",
-    "一段口播的制作与复盘",
-    "切换目标市场，查看同一条创意如何调整口播、声音和复盘指标。",
-    "数字人工作台",
-  ],
-  [
-    "MakMok",
-    "Code to Video 样片与工作流",
-    "我独立负责样片和制作流程。从热门视频里拆出节奏和镜头，再用代码控制建模、动画、配音与合成。把可变的参数留出来，下一集就能沿用。",
-    "改一个参数，画面会怎样？",
-    "为本站编写的像素动画示例。切换时间和天气，观察同一套场景如何生成不同版本。",
-    "代码动画演示",
-  ],
+document.addEventListener("visibilitychange", sync);
+sync();
+const view = document.body.dataset.view,
+  home = document.body.dataset.base,
+  url = document.body.dataset.url;
+const anchor = (u, l) =>
+  '<a class="external" rel="noopener noreferrer" target="_blank" href="' + u + '">' + l + " ↗</a>";
+const cases = [
+  {
+    name: "Instagram Automation",
+    job: "首周激活与次周留存",
+    text: "商家授权之后，还要选模板、配置规则，并等到一条匹配的评论。我的设计把开场私信、按钮跟进和 Agent 接管拆开，让商家能在 Inbox 追查一条规则究竟有没有生效。",
+    link:
+      anchor("https://dealism.ai/products/automation", "产品功能") +
+      anchor("https://dealism.ai/help/connect-instagram-to-dealism", "授权说明"),
+    question: "什么情况下应该给顾客发私信？",
+    hint: "看三种不同的顾客评论，判断何时自动私信，何时交给销售。",
+    tabs: ["询问价格", "团体采购", "普通留言"],
+    title: "评论转私信",
+    items: [
+      [
+        "两人帐篷怎么租，多少钱？",
+        "命中「多少钱」，触发首条私信。",
+        "双人帐篷一天 128 元。需要看营地空位吗？",
+        "顾客点击「查空位」后，Agent 继续确认入住日期。",
+      ],
+      [
+        "公司 50 人团建，能单独报价吗？",
+        "触发团购规则，需要确认定制条件。",
+        "方便提供团建日期吗？我帮你转接团建顾问。",
+        "在 Inbox 查看来访记录，转给销售跟进。",
+      ],
+      ["这里的夕阳真美！", "没有命中询价和团购规则。", "", "不主动私信，避免把普通互动误当成购买意向。"],
+    ],
+  },
+  {
+    name: "Dealism Team",
+    job: "从单账号工具到多客户协作",
+    text: "营销机构要同时管理多个客户。我以项目组织账号、邀请和授权，把会话与来源关联起来。验证首个项目能否接通，再看客户是否愿意接入第二个账号。",
+    link:
+      anchor("https://dealism.ai/team", "Team 官网") +
+      anchor("https://dealism.ai/help/dealism-team-version-guide", "操作指南"),
+    question: "团队在哪一步停下来了？",
+    hint: "切换三个阶段，查看示例项目从创建到实际使用的变化。",
+    tabs: ["创建项目", "连接账号", "团队复用"],
+    title: "项目采用漏斗",
+    items: [
+      [
+        "已创建项目",
+        "48 / 48",
+        "项目名称填完，团队还不能接待客户。创建后的首个动作是邀请账号管理员。",
+        100,
+      ],
+      [
+        "至少一个账号授权",
+        "32 / 48",
+        "16 个项目还没有授权。将未发出邀请和等待客户确认分开，给出不同的下一步。",
+        66.67,
+      ],
+      [
+        "接入多个账号",
+        "24 / 32",
+        "已有授权的项目中，四分之三接入了多个账号。再检查这些账号是否持续收到并处理会话。",
+        75,
+      ],
+    ],
+  },
+  {
+    name: "积分与支付",
+    job: "计费方式改造与巴西本地支付",
+    text: "2026 年 6 月，我接手商业化改造，把订阅权益拆为可发放、消耗和补充的积分。支付环节参与接入 Stripe 和 dLocal，让巴西客户能够使用 Pix 付款。",
+    link: anchor("https://dealism.ai/", "Dealism 官网"),
+    question: "一次结账，什么时候算付费？",
+    hint: "对照三种订单状态，区分付款意愿和真实成交。",
+    tabs: ["创建订单", "首次实付", "再次付款"],
+    title: "巴西 · Pix 结账",
+    items: [
+      ["等待支付", "订单已创建", "买家打开 Pix 付款码。此时只记录结账意愿，暂不计入付费账号。", 1],
+      [
+        "支付成功",
+        "首次付费 +1",
+        "确认首笔正金额支付成功。重复回调按订单去重，退款与净收入分开核对。",
+        2,
+      ],
+      [
+        "后续交易",
+        "首次付费 +0",
+        "同一个账号再次付款。计入后续付费，是否算续订需要继续核对订阅周期。",
+        3,
+      ],
+    ],
+  },
+  {
+    name: "AIUGC",
+    job: "数字人生产与多语种工作流",
+    text: "同一条口播要覆盖不同市场。我开发了数字人生产工具和运营看板，让团队可以切换脚本、配音和画面，保留不同语种版本的对应关系。",
+    link: '<a href="#films">看后续的 MakMok 样片 ↓</a>',
+    question: "同一段口播，如何适配三个市场？",
+    hint: "切换语种，查看台词、配音与交付前的检查项。",
+    tabs: ["巴西", "墨西哥", "美国"],
+    title: "版本预览",
+    items: [
+      ["O que levar para acampar?", "巴西葡萄牙语", "检查动词重音和口型，调整句尾停顿。"],
+      ["¿Qué llevar para acampar?", "墨西哥西班牙语", "检查上下行字幕的断句，保留问句语调。"],
+      ["What do you pack for camp?", "美式英语", "核对道具出现时间和旁白中的关键词。"],
+    ],
+  },
+  {
+    name: "Agent 评测",
+    job: "定时任务、对话分析和老客跟进",
+    text: "在接入 Agent 执行框架后，我设计了定时任务功能和三类任务的评测标准。判断一次任务是否完成，需要检查系统产生的实际结果。这里用虚构任务演示我的验收思路。",
+    link: "",
+    question: "Agent 说“已完成”，怎样验收？",
+    hint: "选择一项任务，比较用户要求和需要核查的证据。",
+    tabs: ["定时任务", "对话分析", "老客跟进"],
+    title:"任务验收示例",
+    items:[
+      ["每周一上午九点，把上周的客户问题发给我。","用户要求","检查时区、频率和下一次触发时间。到了约定时间，还要核对实际执行记录与产出。"],
+      ["过去一周，有多少客户在问退款？","用户要求","固定时间范围，对客户去重，抽查原始会话。区分询问退款条件和已申请退款。"],
+      ["提醒上周问过报价且还没回复的客户。","用户要求","先核对候选客户和最后一条消息。排除已回复或明确拒绝的人，再检查是否重复触达。"]
+    ]
+  },
+  {
+    name: "客户运营",
+    job: "重点客户筛选与邮件自动化",
+    text:"Automation 上线后，我把客户筛选做成每日工作流。先筛账号规模，再判断业务是否需要销售接待或本地服务预约，按语种准备邮件，并用发送记录去重。",
+    link:"",
+    question:"哪些客户值得优先跟进？",
+    hint:"以下三个虚构账号都通过了规模筛选。点击查看下一步判断。",
+    tabs:["健身工作室","摄影账号","美容门店"],
+    title:"触达策略示例",
+    items:[
+      ["课程评论中反复出现预约与价格问题。","优先跟进","选用预约场景的介绍邮件，展示如何将问价评论转为私信接待。"],
+      ["主要分享摄影作品，没有销售或预约入口。","暂缓触达","缺少明确的销售场景，保留待复核状态。"],
+      ["符合本地服务条件，但已经发送过介绍邮件。","拦截重复","查询发送台账，排除已发送记录。发送状态不明确时，先核查再处理。"]
+    ]
+  },
 ];
 const demo = $("#demo"),
   list = $("#cases");
-let active = 0,
-  choice = 0,
-  detailsOpen = false,
-  fx = 0;
-list.innerHTML = data
+let active = view === "build" ? 1 : view === "video" ? 3 : 0;
+list.innerHTML = cases
   .map(
-    ([name, role, desc], i) =>
-      '<div class="case"><button id="case' +
-      i +
-      '" aria-controls="desc' +
-      i +
-      '"><span>' +
-      name +
-      "<small>" +
-      role +
-      '</small></span><span class="indicator" aria-hidden="true"></span></button><div id="desc' +
-      i +
-      '" class="desc" hidden><p>' +
-      desc +
-      "</p>" +
-      (i === 1
-        ? '<a href="https://dealism.ai/" target="_blank" rel="noopener noreferrer">访问产品官网</a>'
-        : "") +
-      "</div></div>",
+    (c, n) =>
+      `<div class="case"><button id="case${n}" aria-controls="desc${n}"><span>${c.name}<small>${c.job}</small></span><span class="indicator" aria-hidden="true"></span></button><div class="desc" id="desc${n}" hidden><p>${c.text}</p><div class="refs">${c.link}</div></div></div>`,
   )
   .join("");
 function mount() {
-  if (compact.matches) list.children[active].appendChild(demo);
-  else $(".work").appendChild(demo);
+  (compact.matches ? list.children[active] : $(".work")).appendChild(demo);
 }
 function selectProject(n) {
   active = n;
-  choice = 0;
-  detailsOpen = false;
+  const c = cases[n];
   $$(".case>button").forEach((b, i) => {
     b.setAttribute("aria-expanded", i === n);
     $("#desc" + i).hidden = i !== n;
   });
   demo.dataset.id = n;
-  const d = data[n];
-  demo.innerHTML =
-    "<h3>" +
-    d[3] +
-    "</h3><p>" +
-    d[4] +
-    '</p><div class="window"><div class="winhead"><b></b><b></b><b></b>' +
-    d[5] +
-    '<span>交互示例</span></div><div class="inside"><div class="miniTabs"></div><div class="result" aria-live="polite"></div></div></div>';
-  const variants = [
-    ["项目总览", "骑行日记", "湖边周末"],
-    ["询问价格", "申请团购", "普通留言"],
-    ["巴西", "墨西哥", "美国"],
-    ["日落", "夜幕", "雨天"],
-  ][n];
-  $(".miniTabs").innerHTML = variants.map((v) => "<button>" + v + "</button>").join("");
-  $$(".miniTabs button").forEach(
-    (b, i) =>
-      (b.onclick = () => {
-        choice = i;
-        detailsOpen = false;
-        renderDemo();
-      }),
-  );
+  demo.innerHTML = `<h3>${c.question}</h3><p>${c.hint}</p><div class="window"><div class="winhead"><b></b><b></b><b></b>${c.title}<span>模拟实例</span></div><div class="inside"><div class="miniTabs">${c.tabs.map((k) => "<button>" + k + "</button>").join("")}</div><div class="result" aria-live="polite"></div></div></div>`;
+  function show(i) {
+    $$(".miniTabs button").forEach((b, z) => b.setAttribute("aria-pressed", i === z));
+    const [a, b, t, u] = c.items[i];
+    $(".result").innerHTML =
+      n === 0
+        ? `<div class="line">${a}</div><p class="smallnote">${b}</p>${t ? '<div class="line reply">' + t + "</div>" : ""}<p class="smallnote">${u}</p>`
+        : n === 1
+          ? `<p class="smallnote">${a}</p><strong class="metric">${b}</strong><div class="gauge"><i style="width:${u}%"></i></div><p class="smallnote">${t}</p>`
+          : n === 2
+            ? `<div class="progress">${[1, 2, 3].map((x) => '<i class="' + (x <= u ? "done" : "") + '"></i>').join("")}</div><p class="smallnote">${a}</p><strong class="metric">${b}</strong><p class="smallnote">${t}</p>`
+            : `<div class="timeline"><b>${b}</b><p>${a}</p><b>${n===4?"验收依据":n===5?"下一步":"交付检查"}</b><p>${t}</p></div>`;
+  }
+  $$(".miniTabs button").forEach((btn, i) => (btn.onclick = () => show(i)));
   mount();
-  renderDemo();
+  show(0);
 }
 $$(".case>button").forEach(
-  (btn, i) =>
-    (btn.onclick = () => {
-      selectProject(i);
-      if (compact.matches) btn.scrollIntoView({ block: "start" });
-      else if ($(".work").getBoundingClientRect().top < 0) $(".work").scrollIntoView({ block: "start" });
+  (b, n) =>
+    (b.onclick = () => {
+      selectProject(n);
+      if (compact.matches || $(".work").getBoundingClientRect().top < 0)
+        (compact.matches ? b : $(".work")).scrollIntoView({ block: "start" });
     }),
 );
 compact.addEventListener("change", mount);
-function renderDemo() {
-  cancelAnimationFrame(fx);
-  $$(".miniTabs button").forEach((b, i) => b.setAttribute("aria-pressed", i === choice));
-  let html = "";
-  const i = choice;
-  if (active === 0) {
-    let [views, dms, ratio, nums, copy] = [
-      [
-        "30,000",
-        120,
-        "0.40%",
-        [6, 10, 5, 9, 12, 8, 7, 11, 5, 8, 14, 8, 10, 7],
-        "两周共收到 120 条咨询。点选账号，比较同样播放量能带来多少咨询。",
-      ],
-      [
-        "20,000",
-        40,
-        "0.20%",
-        [3, 4, 2, 3, 4, 2, 1, 3, 1, 4, 5, 3, 3, 2],
-        "《周末骑行路线》带来 18 条咨询，观众集中询问路线和装备。",
-      ],
-      [
-        "10,000",
-        80,
-        "0.80%",
-        [3, 6, 3, 6, 8, 6, 6, 8, 4, 4, 9, 5, 7, 5],
-        "《湖边露营清单》带来 46 条咨询。这个账号播放更少，咨询率却是骑行日记的 4 倍。",
-      ],
-    ][i];
-    html =
-      '<div class="kpis"><span>播放量<strong>' +
-      views +
-      "</strong></span><span>咨询数<strong>" +
-      dms +
-      "</strong></span><span>咨询率<strong>" +
-      ratio +
-      '</strong></span></div><div class="spark" role="img" aria-label="过去十四天的咨询数，' +
-      nums.join("、") +
-      '">' +
-      nums
-        .map(
-          (n) =>
-            '<i class="' +
-            (n === Math.max(...nums) ? "peak" : "") +
-            '" style="height:' +
-            (n / 15) * 100 +
-            '%"></i>',
-        )
-        .join("") +
-      '</div><p class="smallnote">' +
-      copy +
-      "</p>";
-    if (i !== 0)
-      html +=
-        '<button class="nextStep">' +
-        (detailsOpen ? "收起对话" : "看一条咨询") +
-        "</button>" +
-        (detailsOpen
-          ? '<div class="line">' +
-            (i === 1 ? "新手第一次骑，租车有头盔吗？" : "周末还能租到双人帐篷吗？") +
-            '</div><div class="line reply">' +
-            (i === 1 ? "含头盔和车锁。你打算骑半天还是全天？" : "周日还有两顶。要帮你查一下营位吗？") +
-            "</div>"
-          : "");
-  } else if (active === 1) {
-    const [msg, rule, reply] = [
-      [
-        "这套露营装备多少钱？",
-        "命中价格关键词，自动发送私信。",
-        "双人套装每天 128 元，含帐篷和睡垫。计划哪天来？",
-      ],
-      [
-        "公司想组织 50 人团建，能单独报价吗？",
-        "涉及定制报价，交给销售跟进。",
-        "我会把人数和需求转给团建顾问。方便告诉我大致日期吗？",
-      ],
-      ["这里的夕阳真美！", "没有命中销售规则，保留评论，不主动私信。", ""],
-    ][i];
-    html =
-      '<div class="smallnote">视频评论</div><div class="line">' +
-      msg +
-      '</div><p class="smallnote">' +
-      rule +
-      "</p>" +
-      (reply ? '<div class="line reply">' + reply + "</div>" : "") +
-      '<p class="smallnote">' +
-      ["收件箱状态　等待顾客回复", "收件箱状态　待人工跟进", "本次未创建销售会话"][i] +
-      "</p>";
-  } else if (active === 2) {
-    const [speech, voice, rate, stop] = [
-      ["O que levar para acampar?", "巴西葡语", "43%", "观众在装备介绍前离开，下一版先展示搭好的帐篷。"],
-      ["¿Qué llevar para acampar?", "墨西哥西语", "59%", "保留开头，测试清单放在画面左侧或底部。"],
-      ["What do you pack for camp?", "美式英语", "51%", "把装备的价格移到前五秒，再对比观众停留。"],
-    ][i];
-    html =
-      '<div class="timeline"><b>本地化台词</b><p>' +
-      speech +
-      "</p><b>数字人配音</b><p>" +
-      voice +
-      "，匹配人声与口型</p><b>发布复盘　完播率 " +
-      rate +
-      "</b><p>" +
-      stop +
-      "</p></div>";
-  } else
-    html =
-      '<canvas id="art" aria-label="可切换天气和光线的杭州像素动画"></canvas><p class="smallnote">' +
-      [
-        "暖色天空和水面倒影共用一条时间轴。",
-        "天空转蓝，楼阁的灯光衬出山的轮廓。",
-        "降低饱和度，叠加按时间计算的雨线。",
-      ][i] +
-      "</p>";
-  $(".result").innerHTML = html;
-  if ($(".nextStep"))
-    $(".nextStep").onclick = () => {
-      detailsOpen = !detailsOpen;
-      renderDemo();
-      $(".nextStep").focus({ preventScroll: true });
-    };
-  if (active === 3) {
-    const art = $("#art"),
-      draw = lake(art),
-      g = art.getContext("2d");
-    let prev = -100;
-    function frame(t) {
-      if (t - prev > 50) {
-        prev = t;
-        draw(t);
-        if (i === 1) {
-          g.fillStyle = "#112d96a0";
-          g.fillRect(0, 0, 400, 250);
-          g.fillStyle = "#ffd673";
-          for (let k = 0; k < 5; k++)
-            for (let j = 0; j < 4; j++) g.fillRect(91 + j * 5, 108 - k * 11, 2, 3);
-        }
-        if (i === 2) {
-          g.fillStyle = "#516a89aa";
-          g.fillRect(0, 0, 400, 250);
-          g.fillStyle = "#cadaefba";
-          for (let j = 0; j < 160; j++) {
-            let a = (j * 137 - t * 0.025 + 4e7) % 400,
-              b = (j * 71 + t * 0.14) % 250;
-            g.fillRect(a, b, 1, 4);
-            g.fillRect(a - 1, b + 4, 1, 4);
-          }
-        }
-      }
-      if (!reduce.matches) fx = requestAnimationFrame(frame);
-    }
-    frame(0);
+selectProject(active);
+const flowStates = [
+  ["账号 A", "未邀请", "运营先建项目，再邀请客户自行授权。", "生成邀请"],
+  ["账号 A", "等待确认", "只向客户申请项目所需的账号授权，保留可查询的接入状态。", "模拟客户授权"],
+  [
+    "账号 A",
+    "已接入",
+    "项目可以开始工作。再邀请另一个账号，检验同一项目能否重复使用。",
+    "再接入一个账号",
+  ],
+  [
+    "账号 A ＋ 账号 B",
+    "已接入",
+    "两个账号现在归属同一个项目。运营可以从项目定位到具体账号，继续处理咨询。",
+    "从头体验",
+  ],
+];
+let flow = 0;
+function setFlow(i) {
+  flow = i;
+  const [who, status, copy, btn] = flowStates[i];
+  $("#flow").innerHTML = `<div class="flow-row"><b>${who}</b><span>${status}</span></div><p>${copy}</p>`;
+  $("#step").textContent = btn;
+}
+$("#step").onclick = () => setFlow((flow + 1) % flowStates.length);
+$("#reset").onclick = () => setFlow(0);
+setFlow(0);
+$("#audit").onclick = () => {
+  const open = $("#review").hidden;
+  $("#review").hidden = !open;
+  $("#audit").setAttribute("aria-expanded", open);
+  $("#audit").textContent = open ? "收起复核步骤　−" : "查看疑点与复核步骤　＋";
+};
+const cards = $$("button[data-film]"),
+  dialog = $("#cinema"),
+  movie = $("#film-player");
+let selected, focusBefore, toastId;
+function announce(txt) {
+  clearTimeout(toastId);
+  const t = $("#announce");
+  t.hidden = false;
+  t.textContent = txt;
+  toastId = setTimeout(() => (t.hidden = true), 2600);
+}
+async function copy(v) {
+  try {
+    await navigator.clipboard.writeText(v);
+    if (dialog.open) {
+      $("#film-share").textContent = "已复制链接";
+      setTimeout(() => ($("#film-share").textContent = "复制单片链接"), 1800);
+    } else announce("链接已复制");
+  } catch {
+    window.prompt("复制链接", v);
   }
 }
-selectProject(0);
+$("#share-page").onclick = () => copy(url);
+$("#film-share").onclick = () => copy(url + "#film-" + selected.dataset.film);
+function playFilm(card, autoplay = true) {
+  selected = card;
+  const k = card.dataset.film;
+  if (!dialog.open) {
+    focusBefore = document.activeElement;
+    dialog.showModal();
+    document.body.classList.add("locked");
+    sync();
+  }
+  $$(".showreel video").forEach((v) => v.pause());
+  $("#film-title").textContent = card.querySelector("strong").textContent;
+  $("#film-number").textContent =
+    card.querySelector("small").textContent + "　/　" + card.querySelector("time").textContent;
+  $("#film-desc").textContent = card.dataset.info;
+  movie.pause();
+  movie.poster = home + "media/films/" + k + ".jpg";
+  movie.src = home + "media/films/" + k + ".mp4";
+  movie.load();
+  if (autoplay)
+    movie.play().catch(() => {
+      if (dialog.open && movie.paused && selected === card) announce("点击播放键继续");
+    });
+}
+movie.addEventListener("error", () => {
+  if (dialog.open) announce("视频暂时无法加载，请稍后重试");
+});
+cards.forEach((c) => (c.onclick = () => playFilm(c)));
+function stepClip(delta) {
+  const visible = cards.filter((c) => !c.hidden);
+  playFilm(visible[(visible.indexOf(selected) + delta + visible.length) % visible.length]);
+}
+$("#film-next").onclick = () => stepClip(1);
+$("#film-close").onclick = () => dialog.close();
+dialog.addEventListener("click", (e) => {
+  if (e.target === dialog) dialog.close();
+});
+dialog.addEventListener("close", () => {
+  movie.pause();
+  movie.removeAttribute("src");
+  movie.load();
+  document.body.classList.remove("locked");
+  sync();
+  if (location.hash.startsWith("#film-")) history.replaceState(null, "", "#films");
+  if (focusBefore?.matches("button")) focusBefore.focus({ preventScroll: true });
+});
+$$(".filters button").forEach(
+  (f, i) =>
+    (f.onclick = () => {
+      $$(".filters button").forEach((b) => b.setAttribute("aria-pressed", b === f));
+      cards.forEach((c) => (c.hidden = i !== 0 && f.textContent !== c.dataset.genre));
+    }),
+);
+function onHash() {
+  const target = cards.find((c) => location.hash === "#film-" + c.dataset.film);
+  if (target) {
+    $("#films").scrollIntoView({ behavior: "instant" });
+    playFilm(target, false);
+  }
+}
+window.addEventListener("hashchange", onHash);
+onHash();
