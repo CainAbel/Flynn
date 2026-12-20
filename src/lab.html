@@ -1,10 +1,11 @@
 <section class="diagnosis" id="metrics">
   <div class="labintro"><span class="caption">PRODUCT ANALYSIS　/　模拟数据</span>
     <h3>更多人进入收银台，为什么付费人数没变？</h3>
-    <p>对比两批各 1,000 个注册账号。B 组首周激活更多，14 天内到达收银台的账号也从 40 增至 60，但两组都只有 20 个账号完成首次实付。切换指标查看分母。</p>
+    <p>两组实付人数持平。我会先查结账环节，再看获客渠道。</p>
     <div id="metric-switch" aria-label="比较不同指标">
-      <button aria-pressed="true">首周激活</button><button aria-pressed="false">次周运行</button><button aria-pressed="false">首次付费</button>
+      <button title="注册首周至少有一条规则成功执行。" aria-pressed="false">首周激活</button><button title="在首周激活账号中，原规则于次周再次成功执行。" aria-pressed="false">次周运行</button><button title="新注册账号在两周内首次实付。" aria-pressed="true">首次付费</button>
     </div>
+    <small id="metric-note" aria-live="polite"></small>
   </div>
   <div class="labchart" aria-live="polite">
     <div class="labkey"><span>注册组 A</span><span>注册组 B</span><small>虚构示例</small></div>

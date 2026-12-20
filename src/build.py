@@ -17,10 +17,7 @@ lab=(src/'lab.html').read_text()
 projects = f'''<section class="wrap projects" id="projects">
 {heading('PRODUCT CASES','AI 销售，哪些动作可以交给系统？','选择案例，查看我的产品决策和交互示例。')}
 <div class="work"><div id="cases" aria-label="产品案例"></div><div class="demo" id="demo"></div></div>
-<div class="decisions"><h3>从配置到付费，分别看什么？</h3><div class="method">
-<article><b>01　首次激活</b><p>商家保存规则后，顾客不一定收到私信。我把授权、规则创建和首次执行成功拆开看，优先定位在哪一步流失。</p></article>
-<article><b>02　次周留存</b><p>以首周激活的商家为分母，看次周有多少商家的原规则再次成功执行。商家主动登录另算。</p></article>
-<article><b>03　首次付费</b><p>按注册月份比较同一窗口内的首笔实付。再按支付方式拆开，区分商家未到结账页、支付失败和后续退款。</p></article></div></div>{lab}</section>'''
+{lab}</section>'''
 
 build = f'''<section id="build" class="engineering"><div class="wrap">
 {heading('INDEPENDENT BUILD','从原型到多账号运营','Dealism Team · 产品设计、开发维护与推广演示')}
@@ -150,7 +147,7 @@ page.write_text(f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8
 </div></div>
 <main class="wrap cvgrid"><aside><div class="cvindex"><span class="caption">INDEX　/　履历目录</span>{toc}<a href="#creative"><time>＋</time>个人作品</a><button id="print-cv">打印履历</button><a href="#home">回到顶部 ↑</a></div></aside>
 <div class="cvmain">{career.render(ext, True)}
-<section id="creative"><h2>工具与实践</h2><div class="project-tools"><p><b>产品设计与验证</b>用 Figma 推演 PC 与 App 的交互，用 SQL 追踪授权、首次接待、次周使用和支付，用多轮对话与执行记录检验 Agent 表现。</p><p><b>开发与制作</b>用 Codex、Claude、Python 与 GitHub 完成原型、开发与测试。用飞书多维表格做运营自动化，用 Remotion、Blender 和 FFmpeg 生产视频。</p></div><h2>个人创作与作品</h2>
+<section id="creative"><h2>个人创作与作品</h2>
 <article class="story"><small>内容工作流</small><h4>从一个假设到一条能复盘的短片</h4>
 <p>我先筛选同类账号中表现突出的选题，把开场承诺、冲突和转折拆成镜头。历史推演用代码同步时间轴、地图和字幕。发布后，分别看封面带来的点击和作品观看，再决定下一轮要换题材还是重写开头。</p>
 <div class="refs"><a class="external" href="../video/#films">MakMok 11 支有声样片 →</a><a class="external" href="../video/#channel">看个人作品与数据 →</a></div></article>
