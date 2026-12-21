@@ -57,7 +57,7 @@
     const box=stage.querySelector('.view-box');
     box.innerHTML='<div class="instrument-log"><span>'+status+'</span><div>'+question+'</div><div>'+answer+'</div></div><div class="instrument-note"><strong>'+badge+'</strong><p>'+why+'</p></div>';
     stage.querySelector('.advance').textContent=(step===2?'回到起点':'下一步')+'　'+states[(step+1)%3][0]+' →';
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)box.animate([{transform:'translateY(8px)',opacity:.65},{transform:'none',opacity:1}],{duration:290});
+
   }
   function route(scroll){
     let i=links.findIndex(x=>x.hash===location.hash);

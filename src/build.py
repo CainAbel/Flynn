@@ -116,13 +116,16 @@ for route in ['',*routes]:
 <title>{title}</title><meta name="description" content="{about}"/>
 <meta property="og:title" content="{title}"/><meta property="og:description" content="{about}"/>
 <meta property="og:type" content="website"/><meta property="og:url" content="{pageurl}"/><meta property="og:image" content="{picture}"/>
-<meta name="theme-color" content="#f1f4fa"/><meta name="referrer" content="no-referrer"/>
+<meta name="theme-color" content="#080e1e"/><meta name="referrer" content="no-referrer"/>
 <link rel="icon" href="{base}mark.svg"/><link rel="stylesheet" href="{base}style.css"/><link rel="stylesheet" href="{base}portfolio.css"/><link rel="stylesheet" href="{base}cv.css"/><link rel="stylesheet" href="{base}review.css"/>
-<link rel="stylesheet" href="{base}showcase.css"/><link rel="stylesheet" href="{base}cover.css"/><script defer src="{base}cover.js"></script><script defer src="{base}showcase.js"></script><script defer src="{base}app.js"></script><script defer src="{base}review.js"></script></head>
+<link rel="stylesheet" href="{base}showcase.css"/><link rel="stylesheet" href="{base}cover.css"/><link rel="stylesheet" href="{base}interaction.css"/><link rel="stylesheet" href="{base}signal.css"/><link rel="stylesheet" href="{base}reel.css"/>
+<script defer src="{base}vendor/anime.min.js"></script><script defer src="{base}cover.js"></script><script defer src="{base}showcase.js"></script><script defer src="{base}app.js"></script><script defer src="{base}review.js"></script>
+<script defer src="{base}interaction.js"></script><script defer src="{base}signal.js"></script><script defer src="{base}reel.js"></script></head>
 <body data-view="{view}" data-base="{base}" data-url="{pageurl}">{icon}
-<div class="intro" id="home"><header class="wrap"><a class="brand" href="{base}"><img src="{base}mark.svg" width="42" height="40" alt=""/>Flynn</a>
+<div class="intro signal" id="home"><canvas id="signals" aria-hidden="true"></canvas><header class="wrap"><a class="brand" href="{base}"><img src="{base}mark.svg" width="42" height="40" alt=""/>Flynn</a>
 <nav aria-label="按方向浏览">{nav}</nav><button id="share-page" data-copy><svg><use href="#out"/></svg>复制本页链接</button></header>
 {hero}
+<div class="wrap playback"><button type="button" id="freeze" aria-label="暂停背景动画" hidden><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 5v10M13 5v10"/></svg><span>暂停动画</span></button></div>
 <div class="wrap quick" aria-label="页内目录">{''.join(f'<a href="#{k}">'+{'projects':'产品决策','build':'独立交付','films':'样片库','channel':'个人账号','gov':'政企案例','journey':'完整履历'}[k]+'</a>' for k in seq)}</div></div>
 <main>{contents}</main>
 <footer><div class="wrap"><a href="#home" class="brand"><img src="{base}mark.svg" alt="" width="40" height="35"/>Flynn</a>{ext('src','本站源码')}<a href="#home">回到顶部 ↑</a></div></footer>

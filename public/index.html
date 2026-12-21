@@ -3,15 +3,17 @@
 <title>Flynn 左逸飞 · 高级 AI 产品经理求职作品集</title><meta name="description" content="8 年以上产品经验。从有赞 ZanAI 到 Dealism，负责销售 Agent、海外 SaaS 商业化与机构版独立交付。"/>
 <meta property="og:title" content="Flynn 左逸飞 · 高级 AI 产品经理求职作品集"/><meta property="og:description" content="8 年以上产品经验。从有赞 ZanAI 到 Dealism，负责销售 Agent、海外 SaaS 商业化与机构版独立交付。"/>
 <meta property="og:type" content="website"/><meta property="og:url" content="https://flynn-works.pages.dev/"/><meta property="og:image" content="https://flynn-works.pages.dev/mark.svg"/>
-<meta name="theme-color" content="#f1f4fa"/><meta name="referrer" content="no-referrer"/>
+<meta name="theme-color" content="#080e1e"/><meta name="referrer" content="no-referrer"/>
 <link rel="icon" href="./mark.svg"/><link rel="stylesheet" href="./style.css"/><link rel="stylesheet" href="./portfolio.css"/><link rel="stylesheet" href="./cv.css"/><link rel="stylesheet" href="./review.css"/>
-<link rel="stylesheet" href="./showcase.css"/><link rel="stylesheet" href="./cover.css"/><script defer src="./cover.js"></script><script defer src="./showcase.js"></script><script defer src="./app.js"></script><script defer src="./review.js"></script></head>
+<link rel="stylesheet" href="./showcase.css"/><link rel="stylesheet" href="./cover.css"/><link rel="stylesheet" href="./interaction.css"/><link rel="stylesheet" href="./signal.css"/><link rel="stylesheet" href="./reel.css"/>
+<script defer src="./vendor/anime.min.js"></script><script defer src="./cover.js"></script><script defer src="./showcase.js"></script><script defer src="./app.js"></script><script defer src="./review.js"></script>
+<script defer src="./interaction.js"></script><script defer src="./signal.js"></script><script defer src="./reel.js"></script></head>
 <body data-view="product" data-base="./" data-url="https://flynn-works.pages.dev/"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
 <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m6 4 13 8-13 8Z"/></symbol></defs></svg>
-<div class="intro" id="home"><header class="wrap"><a class="brand" href="./"><img src="./mark.svg" width="42" height="40" alt=""/>Flynn</a>
+<div class="intro signal" id="home"><canvas id="signals" aria-hidden="true"></canvas><header class="wrap"><a class="brand" href="./"><img src="./mark.svg" width="42" height="40" alt=""/>Flynn</a>
 <nav aria-label="按方向浏览"><a href="./product/">AI 产品</a><a href="./build/">独立开发</a><a href="./video/">内容创作</a><a href="./gov/">政企项目</a></nav><button id="share-page" data-copy><svg><use href="#out"/></svg>复制本页链接</button></header>
 <div class="wrap hero hiring">
       <div class="lead"><div class="eyebrow"><i></i>杭州　·　求职方向　高级 AI 产品经理</div>
@@ -25,23 +27,27 @@
       <div class="casefile"><div class="file-tabs" role="group" aria-label="选择项目经历"><button type="button" aria-pressed="true" aria-controls="file-team">独立交付</button><button type="button" aria-pressed="false" aria-controls="file-agent">AI 评测</button><button type="button" aria-pressed="false" aria-controls="file-billing">商业化</button></div><div class="file-body" aria-live="polite"><article id="file-team">
         <div class="file-byline"><b>Dealism Team</b><span>机构运营与多品牌管理</span></div>
         <h3>注册了，为什么还接不到咨询？</h3><p>我把成员加入项目和客户授权分开显示。运营可以直接看出该邀请谁注册、该找谁连接 Instagram。</p>
+        <div class="branch-label"><button type="button" class="sequence" aria-pressed="false">播放三种情境</button><a href="./product/#module-team">进入交互样例 ↗</a></div>
         <div class="branch-map"><strong>账号接入</strong>
-        <svg viewBox="0 0 50 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50H50M10 50C33 50 16 16.67 45 16.67H50M10 50C33 50 16 83.33 45 83.33H50" vector-effect="non-scaling-stroke"/></svg>
-        <div class="branch-rows"><div><span>还没注册</span><i aria-hidden="true">→</i><b>邀请成员</b></div><div><span>已注册未授权</span><i aria-hidden="true">→</i><b>请客户授权</b></div><div><span>已授权</span><i aria-hidden="true">→</i><b>分发规则</b></div></div></div><p>从原型、前后端开发到客户演示和维护，我独立交付了 Team 版。上线后，已有项目的多个账号跨周持续运行评论自动化。</p>
+        <svg viewBox="0 0 50 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50H7C28 50 18 16.67 45 16.67H50"/><path d="M0 50H50"/><path d="M0 50H7C28 50 18 83.33 45 83.33H50"/><path class="line"/><circle cx="0" cy="50" r="2.9"/></svg>
+        <div class="branch-rows"><div><button type="button" aria-pressed="false"><span>还没注册</span><i aria-hidden="true">→</i><b>邀请成员</b></button></div><div><button type="button" aria-pressed="false"><span>已注册未授权</span><i aria-hidden="true">→</i><b>请客户授权</b></button></div><div><button type="button" aria-pressed="true"><span>已授权</span><i aria-hidden="true">→</i><b>分发规则</b></button></div></div></div><div class="receipt" aria-live="polite"></div><p>从原型、前后端开发到客户演示和维护，我独立交付了 Team 版。上线后，已有项目的多个账号跨周持续运行评论自动化。</p>
         <div class="file-links"><a href="./resume/#cv-agency">看交付过程 →</a><a class="external" href="https://dealism.ai/help/dealism-team-version-guide" target="_blank" rel="noopener noreferrer">官方使用指南 ↗</a></div></article><article id="file-agent" hidden>
         <div class="file-byline"><b>销售 Agent</b><span>多轮对话评测与人工接管</span></div>
         <h3>客服平均分更高，为什么没选它？</h3><p>我回放了同一批多轮对话。高分版本连有标准答案的商品问题也转给销售，把重复咨询又交还给了人。</p>
+        <div class="branch-label"><button type="button" class="sequence" aria-pressed="false">播放三种情境</button><a href="./product/#module-agent">进入交互样例 ↗</a></div>
         <div class="branch-map"><strong>顾客提问</strong>
-        <svg viewBox="0 0 50 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50H50M10 50C33 50 16 16.67 45 16.67H50M10 50C33 50 16 83.33 45 83.33H50" vector-effect="non-scaling-stroke"/></svg>
-        <div class="branch-rows"><div><span>有商品依据</span><i aria-hidden="true">→</i><b>直接回答</b></div><div><span>缺关键条件</span><i aria-hidden="true">→</i><b>先追问</b></div><div><span>需要人工授权</span><i aria-hidden="true">→</i><b>转接销售</b></div></div></div><p>改按依据和权限分流后，商品问答表现回升，但该转未转的风险增加。我会在发布前单独复核高风险漏转。</p>
+        <svg viewBox="0 0 50 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50H7C28 50 18 16.67 45 16.67H50"/><path d="M0 50H50"/><path d="M0 50H7C28 50 18 83.33 45 83.33H50"/><path class="line"/><circle cx="0" cy="50" r="2.9"/></svg>
+        <div class="branch-rows"><div><button type="button" aria-pressed="false"><span>有商品依据</span><i aria-hidden="true">→</i><b>直接回答</b></button></div><div><button type="button" aria-pressed="false"><span>缺关键条件</span><i aria-hidden="true">→</i><b>先追问</b></button></div><div><button type="button" aria-pressed="true"><span>需要人工授权</span><i aria-hidden="true">→</i><b>转接销售</b></button></div></div></div><div class="receipt" aria-live="polite"></div><p>改按依据和权限分流后，商品问答表现回升，但该转未转的风险增加。我会在发布前单独复核高风险漏转。</p>
         <div class="file-links"><a href="./resume/#cv-inbox">看评测取舍 →</a><a class="external" href="https://dealism.ai/products/ai-agent" target="_blank" rel="noopener noreferrer">官方产品页 ↗</a></div></article><article id="file-billing" hidden>
         <div class="file-byline"><b>积分与本地支付</b><span>计费设计与支付接入</span></div>
         <h3>额度用完后，商家为什么没付款？</h3><p>复盘试用记录时，我发现有人在看到价格之前就离开了。我先梳理每笔任务的消耗和补充入口，再查支付失败。</p>
+        <div class="branch-label"><button type="button" class="sequence" aria-pressed="false">播放三种情境</button><a href="./product/#module-billing">进入交互样例 ↗</a></div>
         <div class="branch-map"><strong>使用积分</strong>
-        <svg viewBox="0 0 50 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50H50M10 50C33 50 16 16.67 45 16.67H50M10 50C33 50 16 83.33 45 83.33H50" vector-effect="non-scaling-stroke"/></svg>
-        <div class="branch-rows"><div><span>核对消耗</span><i aria-hidden="true">→</i><b>任务明细</b></div><div><span>额度用尽</span><i aria-hidden="true">→</i><b>购买加量包</b></div><div><span>完成付款</span><i aria-hidden="true">→</i><b>核验到账</b></div></div></div><p>我保留订阅周期，按任务计量积分，参与计费公式开发与测试，并负责 Stripe、dLocal 接入，支持巴西 Pix。</p>
+        <svg viewBox="0 0 50 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50H7C28 50 18 16.67 45 16.67H50"/><path d="M0 50H50"/><path d="M0 50H7C28 50 18 83.33 45 83.33H50"/><path class="line"/><circle cx="0" cy="50" r="2.9"/></svg>
+        <div class="branch-rows"><div><button type="button" aria-pressed="false"><span>核对消耗</span><i aria-hidden="true">→</i><b>任务明细</b></button></div><div><button type="button" aria-pressed="false"><span>额度用尽</span><i aria-hidden="true">→</i><b>购买加量包</b></button></div><div><button type="button" aria-pressed="true"><span>完成付款</span><i aria-hidden="true">→</i><b>核验到账</b></button></div></div></div><div class="receipt" aria-live="polite"></div><p>我保留订阅周期，按任务计量积分，参与计费公式开发与测试，并负责 Stripe、dLocal 接入，支持巴西 Pix。</p>
         <div class="file-links"><a href="./resume/#cv-credits">看计费决策 →</a><a class="external" href="https://dealism.ai/help/understand-dealism-credits" target="_blank" rel="noopener noreferrer">官方积分说明 ↗</a></div></article></div></div>
     </div>
+<div class="wrap playback"><button type="button" id="freeze" aria-label="暂停背景动画" hidden><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 5v10M13 5v10"/></svg><span>暂停动画</span></button></div>
 <div class="wrap quick" aria-label="页内目录"><a href="#projects">产品决策</a><a href="#build">独立交付</a><a href="#gov">政企案例</a><a href="#journey">完整履历</a><a href="#films">样片库</a><a href="#channel">个人账号</a></div></div>
 <main><section class="wrap projects" id="projects">
 <div class="title"><div><small class="caption">PRODUCT CASES</small><h2>AI 销售，哪些动作可以交给系统？</h2></div><p>各案例附决策与复盘。交互示例使用虚构场景。</p></div>

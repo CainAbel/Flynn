@@ -26,13 +26,14 @@ def render(ext):
     selector, panels = '', ''
     for n,(key, tab, product, topic, title, text, root, left, right, outcome, slug, more, ref, evidence) in enumerate(studies):
         selector+=f'<button type="button" aria-pressed="{str(n==0).lower()}" aria-controls="file-{key}">{tab}</button>'
-        rows=''.join(f'<div><span>{a}</span><i aria-hidden="true">→</i><b>{b}</b></div>' for a,b in zip(left,right))
+        rows=''.join(f'<div><button type="button" aria-pressed="{str(j==2).lower()}"><span>{a}</span><i aria-hidden="true">→</i><b>{b}</b></button></div>' for j,(a,b) in enumerate(zip(left,right)))
         panels+=f"""<article id="file-{key}"{' hidden' if n else ''}>
         <div class="file-byline"><b>{product}</b><span>{topic}</span></div>
         <h3>{title}</h3><p>{text}</p>
+        <div class="branch-label"><button type="button" class="sequence" aria-pressed="false">播放三种情境</button><a href="./product/#module-{key}">进入交互样例 ↗</a></div>
         <div class="branch-map"><strong>{root}</strong>
-        <svg viewBox="0 0 50 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50H50M10 50C33 50 16 16.67 45 16.67H50M10 50C33 50 16 83.33 45 83.33H50" vector-effect="non-scaling-stroke"/></svg>
-        <div class="branch-rows">{rows}</div></div><p>{outcome}</p>
+        <svg viewBox="0 0 50 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50H7C28 50 18 16.67 45 16.67H50"/><path d="M0 50H50"/><path d="M0 50H7C28 50 18 83.33 45 83.33H50"/><path class="line"/><circle cx="0" cy="50" r="2.9"/></svg>
+        <div class="branch-rows">{rows}</div></div><div class="receipt" aria-live="polite"></div><p>{outcome}</p>
         <div class="file-links"><a href="./resume/#cv-{slug}">{more} →</a>{ext(ref,evidence)}</div></article>"""
     return f"""<div class="wrap hero hiring">
       <div class="lead"><div class="eyebrow"><i></i>杭州　·　求职方向　高级 AI 产品经理</div>

@@ -9,3 +9,10 @@
 **操作**　播放必须可以暂停。片库只在点选后发起视频加载。打开影片时暂停其他播放器，关闭时释放片源。注意键盘焦点、Esc、减少动态效果和手机横屏。
 
 参考了 [Impeccable](https://github.com/pbakaus/impeccable) 的排版与交互检查方法、[Brittany Chiang](https://github.com/bchiang7/v4) 的项目与履历层次，以及 [Bruno Simon](https://github.com/brunosimon/folio-2019) 让交互本身展示开发能力的设计思路。本站独立实现。
+
+## Motion studies
+
+- [Anime.js](https://github.com/juliangarnier/anime/tree/v3.2.2) drives the decision timeline. The pinned build and its MIT license are in public/vendor.
+- [React Flow animated edges](https://reactflow.dev/examples/edges/animating-edges) inspired the trace along an actionable route.
+- [Three.js point waves](https://github.com/mrdoob/three.js/blob/dev/examples/webgl_points_waves.html) inspired the changing field of signals. The site draws its own paths with Canvas 2D.
+- No interaction sends a message, processes an order or stores visitor input. System reduced motion keeps all outcomes available immediately.
