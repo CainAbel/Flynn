@@ -21,6 +21,7 @@
     function reveal(){
       if(!playing || document.hidden || active!==i){halt();return}
       choose(i,n++);
+      if(i===2 && n===2) readChoice(readings[0].querySelector('button:last-child'));
       if(n===count)halt();
       else timer=setTimeout(reveal,3800);
     }
@@ -36,7 +37,7 @@
   function choose(i,n){
     const panel=panels[i], frames=[...panel.querySelectorAll('[data-frame]')];
     current=(n+frames.length)%frames.length;
-    if(i===2 && current===0)setDemand(false);
+    if(i===2 && current===0) readings.forEach(group=>readChoice(group.querySelector('button')));
     const frame=frames[current];
     frames.forEach(el=>{el.hidden=el!==frame});
     panel.querySelector('.back-step').disabled=current===0;
@@ -50,26 +51,16 @@
     const icon=frame.querySelector('.story-icon');
     if(icon)stepAnim.add({targets:icon,rotate:[-16,0],scale:[.65,1.08,1],duration:520},125);
   }
-  // Compare overflow with sustained usage without making a real purchase.
-  const choices=[...panels[2].querySelectorAll('.use-case button')];
-  const last=panels[2].querySelector('[data-frame="3"]');
-  const decision=panels[2].querySelector('.use-case p');
-  const initial=[decision.textContent,last.querySelector('.role-line b').textContent,
-    last.querySelector('.event strong').textContent,last.querySelector('.event p').textContent];
-  function setDemand(regular){
-    const copy=regular?[
-      '多次补量会增加长期支出。先核对是业务量增长，还是异常消耗，再比较套餐。',
-      '持续增长 · 选购建议','核对日常用量，再决定是否升档',
-      '比较当前套餐加上经常补量的总费用和更高档套餐。只有长期更划算才考虑升档。'
-    ]:initial;
-    choices.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(j===Number(regular))));
-    [decision,last.querySelector('.role-line b'),last.querySelector('.event strong'),last.querySelector('.event p')]
-      .forEach((node,j)=>node.textContent=copy[j]);
-    const label=regular?'比较长期方案':'查看补量结果';
-    panels[2].querySelector('[data-frame="2"]').dataset.go=label;
-    if(active===2 && current===2)panels[2].querySelector('.go-step span').textContent=label;
+  // Each comparison has independent state and can be revisited with Back.
+  const readings=[...panels[2].querySelectorAll('.use-case')];
+  function readChoice(btn){
+    const group=btn.closest('.use-case');
+    group.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
+    group.querySelector('p').textContent=btn.dataset.reading;
   }
-  choices.forEach((btn,i)=>btn.onclick=()=>{halt();setDemand(i===1)});
+  readings.forEach(group=>group.querySelectorAll('button').forEach(btn=>{
+    btn.onclick=()=>{halt();readChoice(btn)};
+  }));
   function show(index) {
     const was=active;
     cancel();

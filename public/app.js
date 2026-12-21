@@ -191,18 +191,18 @@ const cases = [
     ],
   },
   {
-    name: "积分与支付",
-    job: "为什么加购增加，仍不能说明续费改善",
-    text: "我保留套餐订阅，让商家能预估常规开支。AI 回复和整批对话分析按任务计积分，高峰期用加量包补充。接入 Stripe、dLocal 并支持 Pix 后，我按交易目的核对收入，单独追踪原订阅是否续扣。",
-    link: anchor("https://dealism.ai/help/understand-dealism-credits", "积分说明")+anchor("https://dealism.ai/creditscalculator", "用量估算"),
-    question: "同一位商家付了三次钱，代表什么？",
-    hint: "切换交易记录，判断商家买的是哪一种权益。",
-    tabs: ["首次订阅","活动补量","到期续订"],
-    title: "同一商家 · 交易记录",
+    name: "商业化改造",
+    job: "新客会买吗，老客会续吗，收入增加了吗？",
+    text: "涨价后付费率回落，我把试用价值和价格门槛分开排查，按任务成本提出分层建议。落地计量和权益迁移后，我用不同人群、周期和币种复核了三项结果。",
+    link: '<a href="'+home+'resume/#cv-credits">读完整商业化复盘 →</a>'+anchor("https://dealism.ai/help/understand-dealism-credits", "积分说明"),
+    question: "迁移前后，哪些结果经得起复查？",
+    hint: "6 月接手，7 月调整计费系数，8 月分批迁移。选择一项结果查看比较方法。",
+    tabs: ["付费转化","月付续费","订阅净收款"],
+    title: "经营复盘",
     items: [
-      ["首次成功付款","新客首付","试用后购买订阅。按注册月追踪两周内首次付款，查看免费体验是否带来购买。",1],
-      ["原订阅仍然有效","一次加购","达人活动带来额外咨询。商家用 Pix 买加量包，没有开启新订阅周期。",2],
-      ["原订阅进入下一期","到期续费","同一订阅成功扣款才计入续费。再把首次续费与多次续费分开，避免老用户占比影响判断。",3]
+      ["按注册月比较迁移前后的新客，两周内首次订阅付款率接近。把接手当月的低点和迁移月的高点直接对比，会夸大改善。","首次订阅没有持续上升","下次我会在试用期内展示已接待的有效咨询，比较新客实际付款和退款。"],
+      ["我只匹配同一账号、同一订阅的到期扣款。单渠道样本整体续扣上升，但已多次续费的老订阅占比也升高了。","首个续费周期变化较小","仅看首次订阅后的下一次扣款，差距明显缩小。还需要检验不同的扣款重试时间。"],
+      ["按发生月统计外部账号的订阅收款，扣除同期退款。两种结算货币走势相反。把全部生产订单都纳入后，原本上升的那一组也回落了。","无法确认整体增收","我会优先复查账号范围和渠道变化。加量包单列，不同币种未经折算不能直接相加。"]
     ],
   },
   {
@@ -291,16 +291,14 @@ function selectProject(n) {
     $("#desc" + i).hidden = i !== n;
   });
   demo.dataset.id = n;
-  demo.innerHTML = `<h3>${c.question}</h3><p>${c.hint}</p><div class="window"><div class="winhead"><b></b><b></b><b></b>${c.title}<span>模拟实例</span></div><div class="inside"><div class="miniTabs">${c.tabs.map((k) => "<button>" + k + "</button>").join("")}</div><div class="result" aria-live="polite"></div></div></div>`;
+  demo.innerHTML = `<h3>${c.question}</h3><p>${c.hint}</p><div class="window"><div class="winhead"><b></b><b></b><b></b>${c.title}<span>${n===2?"脱敏复盘":"模拟实例"}</span></div><div class="inside"><div class="miniTabs">${c.tabs.map((k) => "<button>" + k + "</button>").join("")}</div><div class="result" aria-live="polite"></div></div></div>`;
   function show(i) {
     $$(".miniTabs button").forEach((b, z) => b.setAttribute("aria-pressed", i === z));
     const [a, b, t, u] = c.items[i];
     $(".result").innerHTML =
       n === 0
         ? `<div class="line">${a}</div><p class="smallnote">${b}</p>${t ? '<div class="line reply">' + t + "</div>" : ""}<p class="smallnote">${u}</p>`
-        : n === 2
-            ? `<div class="progress">${[1, 2, 3].map((x) => '<i class="' + (x <= u ? "done" : "") + '"></i>').join("")}</div><p class="smallnote">${a}</p><strong class="metric">${b}</strong><p class="smallnote">${t}</p>`
-            : `<div class="timeline"><b>${b}</b><p>${a}</p><b>${n===6?"预期处理":n===4?"验收依据":n===5?"下一步":"交付检查"}</b><p>${t}</p></div>`;
+        : `<div class="timeline"><b>${b}</b><p>${a}</p><b>${n===2?"复查与下一步":n===6?"预期处理":n===4?"验收依据":n===5?"下一步":"交付检查"}</b><p>${t}</p></div>`;
   }
   $$(".miniTabs button").forEach((btn, i) => (btn.onclick = () => show(i)));
   mount();

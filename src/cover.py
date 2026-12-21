@@ -15,14 +15,14 @@ studies=[
      [('识别需求 · 先问影响报价的条件','租一顶帐篷多少钱？','我按人数帮您选。几个人用，哪天来取呢？','顾客补充需求'),
       ('推荐方案 · 依据店铺价目表','两个人，周六取，就租一天。','双人帐适合你们，租一天 99 元。需要帮您查周六的库存吗？','顾客要求预留'),
       ('销售接手 · 先查库存再承诺','好，下午四点能给我留一顶吗？','周六下午四点取双人帐，租一天。我现在查库存，有货再跟您确认预留。','重新体验')]),
-    ('billing','商业化','Dealism · 商业化策略','日常用订阅，临时高峰按需加购',
-     '包月让商家能预估开支，按任务扣积分让收费随 AI 用量变化。活动期间咨询暴增，商家可以买一次加量包，保留原套餐。',
-     '发现部分商家用完试用额度却没看付费页后，我改造了用量明细和购买入口，接入巴西 Pix。首付、加购、续费分别核算。',
-     'credits','看定价取舍与验证','credits','官方积分说明',
-     [('日常经营 · 套餐覆盖常用量','按月订阅，每天有可用积分','店铺平时用 AI 回复顾客，活动后还要分析整批对话。两种任务该怎么计费？','查看任务明细'),
-      ('用量明细 · 同一份积分余额','回复一次和分析一批对话，消耗不同','商家能看见积分花在哪项任务上，按日常用量选套餐。','模拟活动突然爆量'),
-      ('用量判断 · 比较两种需求','今天的额度用完了，要换套餐吗？','平时的套餐足够。活动期间补一次积分，就能继续接待，不必长期多付月费。','查看补量结果'),
-      ('临时高峰 · 巴西商家','用 Pix 加购，原订阅不变','支付确认后补充积分。此次记为加购，下一期订阅成功扣款才计续费。','重新体验')])
+    ('billing','商业化','Dealism · 商业化复盘','涨价后付费回落，应该降价吗？',
+     '我复盘试用漏斗，发现用完额度却没看过付费页的商家，平均用量反而更高。AI 开始做批量分析后，按回复条数也难以反映成本。',
+     '我建议基础接待单卖，参与计费开发和旧权益迁移。迁移前后，新客首次订阅和单渠道首次续费基本持平，订阅净收款按币种看有升有降。',
+     'credits','读改造决策与复盘','credits','官方积分说明',
+     [('业务问题 · 试用到付费','用完额度，商家得到了什么？','一家店把额度花在导入资料上，另一家用它接待了顾客。两家都用完了额度，续用的理由却不同。','比较两种方案'),
+      ('我的取舍 · 成本与购买意愿','只需要自动接待的商家，该怎么买？','降低门槛能吸引价格敏感的商家。但对还没接到顾客的人，降价也没有回答“为什么值得买”。','看实际落地'),
+      ('实际交付 · 计量与迁移','保留订阅，重做任务计量','我设计用量明细和旧权益迁移，参与改写回复扣费公式并测试上下限。把基础接待单独售卖，是我提出的方案。','核对经营结果'),
+      ('结果复盘 · 迁移前后','商家更愿意付费了吗？','按注册月比较，新客两周内首次订阅比例接近。试用消耗增加，没有转化为持续的付费增长。','重新体验')])
 ]
 
 def render(ext):
@@ -31,7 +31,7 @@ def render(ext):
         selector+=f'<button type="button" aria-pressed="{str(n==0).lower()}" aria-controls="file-{key}">{tab}</button>'
         frames=''
         for i,(role,event,why,action) in enumerate(steps):
-            icon=['mountain','mail','check','inbox'][i] if key=='team' else ['coin','clock','check','locked'][i]
+            icon=['mountain','mail','check','inbox'][i] if key=='team' else ['inbox','clock','check','locked'][i]
             if key=='agent':
                 body=f'<div class="conversation"><div class="visitor"><small>顾客</small><span>{event}</span></div><div class="clerk"><small>{"销售" if i==2 else "AI"}</small><span>{why}</span></div></div>'
             else:
@@ -40,17 +40,20 @@ def render(ext):
                 pairs=[('亲子号','搭帐教程','先问家庭人数'),('户外号','装备测评','先问出行场景')] if i==1 else [('亲子号','搭帐教程','评论更多'),('户外号','装备测评','链接点击更多')]
                 detail=''.join(f'<div><b>{a}</b><span>{b}</span><em>{c}</em></div>' for a,b,c in pairs)
                 body=f'<div class="compare-list"><strong>{event}</strong>{detail}</div>'
-            if key=='billing' and i==1:
-                body='<div class="compare-list"><strong>为什么不能都按“一次”收费？</strong><div><b>顾客问价</b><span>AI 回复一条消息</span><em>少量积分</em></div><div><b>活动复盘</b><span>分析多段对话</span><em>更多积分</em></div></div>'
-            if key=='billing' and i==2:
-                body=f'<div class="use-case"><strong>{event}</strong><div role="group" aria-label="用量变化"><button type="button" aria-pressed="true">仅本次活动</button><button type="button" aria-pressed="false">经常不够用</button></div><p>{why}</p></div>'
+            if key=='billing' and i in (1,3):
+                options=[('全面降价',why),('按需求拆分','我测算了各项任务的成本。基础接待有降价空间，分析和跟进成本较高。我建议让只需接待的商家单独买。')] if i==1 else [
+                    ('付费转化',why),
+                    ('首次续费','单渠道月付样本中，整体续扣上升，但老订阅占比也高了。只看新订阅第一次续费，两期差距很小。'),
+                    ('净收款','按月扣除退款后，两种货币的订阅净收款走势相反。扩大统计范围后，局部增长也消失了。') ]
+                switches=''.join(f'<button type="button" aria-pressed="{str(j==0).lower()}" data-reading="{note}">{label}</button>' for j,(label,note) in enumerate(options))
+                body=f'<div class="use-case"><strong>{event}</strong><div role="group" aria-label="{role}">{switches}</div><p aria-live="polite">{why}</p></div>'
             frames+=f'<section data-frame="{i}" data-go="{action}"{" hidden" if i else ""}><div class="role-line"><b>{role}</b><small>{i+1} / {len(steps)}</small></div>{body}</section>'
-        identity={'team':'山野露营 · 达人推广','agent':'山野露营 · 顾客私信','billing':'山野露营 · 积分账户'}[key]
+        identity={'team':'山野露营 · 达人推广','agent':'山野露营 · 顾客私信','billing':'从试用到首次订阅'}[key]
         panels+=f"""<article id="file-{key}"{' hidden' if n else ''}>
         <div class="file-byline"><b>{product}</b><button type="button" class="sequence" aria-pressed="false">自动演示</button></div>
         <h3>{title}</h3><p>{text}</p>
         <div class="simulation" data-topic="{key}">
-          <div class="scenery"><span>{identity}</span><small>模拟体验</small></div>
+          <div class="scenery"><span>{identity}</span><small>{"业务复盘 · 场景示意" if key=="billing" else "模拟体验"}</small></div>
           <div class="scenes" aria-live="polite">{frames}</div>
           <div class="scene-controls"><button type="button" class="back-step" disabled>上一步</button><button type="button" class="go-step"><span>{steps[0][3]}</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
         </div><p>{outcome}</p>

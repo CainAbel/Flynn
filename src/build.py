@@ -152,7 +152,7 @@ page.write_text(f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8
 <h1>左逸飞 <em>Flynn</em></h1><h2>AI 产品经理 · 出海 SaaS</h2>
 <p>8 年以上产品经验。2025 年初加入有赞 ZanAI，7 月项目独立后转入交易哲学。在 Dealism 负责销售 Agent、Instagram 自动化与商业化，独立交付 Team 版。此前在数字浙江做智能审查，在高途、有赞教育和科大讯飞做激活与订购转化。</p>
 
-<div class="cvproof projects-five"><a href="#cv-agent"><b>Agent ↘</b>从问价到预订</a><a href="#cv-inbox"><b>Inbox ↘</b>控制人工接管</a><a href="#cv-credits"><b>商业化 ↘</b>订阅与峰值加购</a><a href="#cv-instagram"><b>Automation ↘</b>从激活到付费</a><a href="#cv-agency"><b>Team ↘</b>多账号营销交付</a></div>
+<div class="cvproof projects-five"><a href="#cv-agent"><b>Agent ↘</b>从问价到预订</a><a href="#cv-inbox"><b>Inbox ↘</b>控制人工接管</a><a href="#cv-credits"><b>商业化 ↘</b>付费回落后怎么改</a><a href="#cv-instagram"><b>Automation ↘</b>从激活到付费</a><a href="#cv-agency"><b>Team ↘</b>多账号营销交付</a></div>
 </div></div>
 <main class="wrap cvgrid"><aside><div class="cvindex"><span class="caption">INDEX　/　履历目录</span>{toc}<a href="#creative"><time>＋</time>个人作品</a><button id="print-cv">打印履历</button><a href="#home">回到顶部 ↑</a></div></aside>
 <div class="cvmain">{career.render(ext, True)}

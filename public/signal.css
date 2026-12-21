@@ -179,7 +179,15 @@ body[data-view] .intro.signal {
 .simulation .use-case p{font-size:14px;color:#425477;line-height:1.55}
 .file-body .conversation .clerk small{flex-shrink:0}
 #file-billing .scenes section{min-height:195px}
-#file-billing .scenes section:not([data-frame="2"]) .event{padding-top:15px}
+#file-billing .event{padding-top:7px}
+#file-billing .scenery::before{
+  background:
+    repeating-linear-gradient(120deg,transparent 0 8px,#93f3ff36 9px,transparent 10px 12px) right center/47% 100% no-repeat,
+    linear-gradient(107deg,#0f2842 8%,#15487e 63%,#09685b);
+}
+#file-billing .use-case button{padding:0 3px}
+@media(max-width:440px){#file-billing .scenes section{min-height:214px}}
+@media(max-width:350px){#file-billing .use-case button{font-size:12px}}
 #file-agent .scenes section{min-height:170px}
 @media(max-width:1050px){
  .compare-list strong,.use-case strong{font-size:16px}
