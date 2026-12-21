@@ -20,6 +20,38 @@
   };
   const broad = s => s.asked;
   const guarded = s => s.asked && s.quoted && !s.optOut && !s.replied && !s.touched;
+  const modes = Array.from(panel.querySelectorAll('.sales-mode button'));
+  const sale = panel.querySelector('#sale');
+  const journey = [
+    ['租帐篷多少钱？','几个人用？准备哪天取？我帮您选合适的规格。','补全需求','人数影响型号，日期影响库存。先问这两个条件，顾客不用自己翻整份价目表。','顾客补充需求'],
+    ['两个人，周六取，就租一天。','建议双人帐，租一天 99 元。要帮您查周六的库存吗？','确认意向','有了人数和日期，AI 依据店铺价目表推荐和报价，再确认顾客是否想预订。','顾客要求预留'],
+    ['好，周六下午四点来取，能帮我留一顶吗？','我请店员核实周六库存，再跟您确认预留。','销售接手','销售能看到双人帐、租一天、周六四点自取和已报租金，下一步只需查库存、确认预订。','查看未回复时怎么办']
+  ];
+  const steps=Array.from(sale.querySelectorAll('.sale-picks button'));
+  function mode(review){
+    sale.hidden=review;
+    panel.querySelector('#returning').hidden=!review;
+    modes.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(review))));
+  }
+  function receive(n){
+    const [ask,reply,label,detail,action]=journey[n];
+    steps.forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)));
+    const thread=sale.querySelector('.sample-thread');
+    thread.innerHTML='<div><time>顾客</time><span>'+ask+'</span></div><div><time>AI</time><span>'+reply+'</span></div>';
+    sale.querySelector('strong').textContent=label;
+    sale.querySelector('.review-answer p').textContent=detail;
+    const next=sale.querySelector('#next-sale');
+    next.textContent=action+' →';
+    next.onclick=()=>n===2?modes[1].click():receive(n+1);
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+      thread.querySelectorAll('span').forEach((el,i)=>el.animate([{opacity:.3,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:230,delay:i*110,fill:'backwards'}));
+  }
+  modes.forEach((b,i)=>b.onclick=()=>{
+    mode(Boolean(i));history.replaceState(null,'',i?'#agent':'#module-agent');
+  });
+  steps.forEach((b,i)=>b.onclick=()=>receive(i));
+  panel.addEventListener('agentview',e=>{mode(e.detail);if(!e.detail)receive(0)});
+  receive(0);mode(location.hash==='#agent');
   const buttons = Array.from(panel.querySelectorAll('.review-choices button'));
   function render(n){
     const s=trial(samples[n]), allow=guarded(s);

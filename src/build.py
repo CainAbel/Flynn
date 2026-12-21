@@ -16,17 +16,17 @@ def heading(n,h,detail):
 
 lab=(src/'lab.html').read_text()
 projects = f'''<section class="wrap projects" id="projects">
-{heading('PRODUCT CASES','AI 销售，哪些动作可以交给系统？','各案例附决策与复盘。交互示例使用虚构场景。')}
+{heading('PRODUCT CASES','从一条询价，到商家愿意付费','各案例附决策与复盘。交互示例使用虚构场景。')}
 <div class="work"><div id="cases" aria-label="产品案例"></div><div class="demo" id="demo"></div></div>
 {lab}</section>'''
 
 build = f'''<section id="build" class="engineering"><div class="wrap">
-{heading('INDEPENDENT BUILD','从原型到多账号运营','Dealism Team · 产品设计、开发维护与推广演示')}
-<div class="devgrid"><div class="devcopy"><h3>客户注册了，为什么还是收不到咨询？</h3>
-<p>对代运营机构来说，成员注册和客户授权是两件事。我把两种状态分开显示。成员还没注册，运营发注册链接。已有账号却没接入 Instagram，就请客户完成授权。</p>
-<p>2026 年 8 月起，我复用 Dealism 的渠道授权和消息服务，独立完成原型、产品设计、前后端开发、维护和客户演示。把邀请改成可复用链接后，同一个项目能持续邀请新品牌。遇到报表来源重复，我修正了归因逻辑，分开显示各数据源的同步状态。</p>
-<p><b>上线后怎么验证</b>　同一项目接入多个账号只是第一步。我把四周分成前后两段，确认有项目在两段内都由相同的多个账号成功运行评论自动化。要进一步判断团队协作，还得看不同成员的操作和交接。</p><div class="refs">{ext('team','Team 产品页')}{ext('manual','实际使用指南')}</div></div>
-<div class="workbench"><aside>FLOW PREVIEW　/　模拟项目</aside><h3>山野露营 · 账号接入</h3>
+{heading('INDEPENDENT BUILD','让营销机构能重复交付达人活动','Dealism Team · 产品设计、开发维护与推广演示')}
+<div class="devgrid"><div class="devcopy"><h3>达人越来越多，机构怎样保证每个账号都接得住问价？</h3>
+<p>同一场品牌推广，达人发布的内容各不相同。逐个配置耗时，整套照搬又容易发错话术。我把品牌共用的销售目标、商品资料和接待规则放在项目里，批量分发后，由各账号核对自己的帖子和开场白。</p>
+<p>2026 年 8 月起，我复用 Dealism 的渠道授权与消息服务，独立完成原型、产品设计、前后端开发、维护与推广演示。机构可反复邀请新达人。品牌方通过只读报告比较每篇内容的私信和点击，无需获得运营权限。</p>
+<p><b>如何验证交付有效</b>　我把下发批次、接收账号和规则执行记录对应起来，确认同一批账号在后续两周都在运行下发的规则。我还修正了访问来源的重复计数，分别展示链接点击和站点访问。</p><div class="refs">{ext('team','Team 产品页')}{ext('manual','实际使用指南')}</div></div>
+<div class="workbench"><aside>FLOW PREVIEW　/　模拟项目</aside><h3>山野露营 · 达人活动</h3>
 <div id="flow" aria-live="polite"></div><div class="flow-buttons"><button id="step" type="button">生成邀请</button><button id="reset" type="button">重新体验</button></div></div>
 </div>
 <div class="sourcebar"><b>这个作品站也可以拆开看</b><div>{ext('model','Blender 播放器建模')}{ext('code','交互逻辑')}{ext('src','GitHub 仓库')}</div></div>
@@ -79,8 +79,8 @@ icon='''<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" hei
 <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m6 4 13 8-13 8Z"/></symbol></defs></svg>'''
 routes={
-'product':('AI 产品','AI 产品经理 · 出海 SaaS','Dealism 的五项产品决策','8 年以上产品经验。2025 年随项目从有赞 ZanAI 转入交易哲学，负责 Dealism 销售 Agent、自动化与商业化，独立开发并推广 Team 版。','看决策复盘','projects build gov journey films channel'),
-'build':('独立开发','独立产品负责人','从需求验证到客户接入','我为同时服务多个品牌的营销机构开发了 Dealism Team。客户授权后，运营可以分发规则、追踪咨询来源，并向品牌方分享报表。','体验账号接入','build projects films channel gov journey'),
+'product':('AI 产品','AI 产品经理 · 出海 SaaS','Dealism 的五项产品决策','8 年以上产品经验。我在 Dealism 负责销售 Agent、自动化和商业化，让商家把社媒问价变成可跟进的线索，并独立开发营销机构版 Team。','看决策复盘','projects build gov journey films channel'),
+'build':('独立开发','独立产品负责人','从达人接入到品牌复盘','我独立设计、开发并推广 Dealism Team。UGC 营销机构可以一次配置多个达人账号，保留各自的话术，再用内容表现向品牌解释下次该投什么。','体验活动交付','build projects films channel gov journey'),
 'video':('内容创作','AI 内容产品经理','用代码讲故事','我开发数字人生产工具，独立负责 MakMok 的 Code to Video 工作流。这里有 11 支多语种样片，另附三个个人账号的作品与复盘。','播放样片','films channel projects build gov journey'),
 'gov':('政企项目','政企产品经理','从业务规则到系统交付','在数字浙江和工福科技，我把一线人员使用的审查指引、组织权限和审批规则做进系统，负责业务汇报、试用反馈和培训交付。','看政企案例','gov journey projects build films channel')}
 for route in ['',*routes]:
@@ -98,7 +98,7 @@ for route in ['',*routes]:
     action=f'<a class="text" href="{base}resume/">完整履历 <span aria-hidden="true">↗</span></a>'
     focus={
         'product':[('case6','Agent 评测','转人工越积极，客服效果就越好吗？'),('build','独立交付','接入多个账号后，机构还在用吗？'),('metrics','转化分析','更多人进入收银台，为何付费没变？')],
-        'build':[('build','独立开发','把客户授权做成可操作的流程'),('case5','找到客户','筛选经营场景，自动跟进'),('case2','本地支付','让巴西用户可以用 Pix 付款')],
+        'build':[('build','独立开发','从达人授权到品牌复盘'),('case5','找到客户','筛选经营场景，自动跟进'),('case2','本地支付','让巴西用户可以用 Pix 付款')],
         'video':[('films','11 支样片','5 种画风，3 种语言'),('case3','生产工具','从多语种口播到代码动画'),('channel','个人账号','小红书 30 天曝光超 70 万')],
         'gov':[('gov','智能审查','将文件疑点和原始依据关联'),('job-zhejiang','法治监督','从问题线索到全省培训'),('job-union','数字工会','如何设计跨层级的审批权限')]
     }[view]
@@ -152,7 +152,7 @@ page.write_text(f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8
 <h1>左逸飞 <em>Flynn</em></h1><h2>AI 产品经理 · 出海 SaaS</h2>
 <p>8 年以上产品经验。2025 年初加入有赞 ZanAI，7 月项目独立后转入交易哲学。在 Dealism 负责销售 Agent、Instagram 自动化与商业化，独立交付 Team 版。此前在数字浙江做智能审查，在高途、有赞教育和科大讯飞做激活与订购转化。</p>
 
-<div class="cvproof projects-five"><a href="#cv-agent"><b>Agent ↘</b>验证首次接待</a><a href="#cv-inbox"><b>Inbox ↘</b>控制人工接管</a><a href="#cv-credits"><b>商业化 ↘</b>积分与巴西支付</a><a href="#cv-instagram"><b>Automation ↘</b>从激活到付费</a><a href="#cv-agency"><b>Team ↘</b>独立交付团队版</a></div>
+<div class="cvproof projects-five"><a href="#cv-agent"><b>Agent ↘</b>从问价到预订</a><a href="#cv-inbox"><b>Inbox ↘</b>控制人工接管</a><a href="#cv-credits"><b>商业化 ↘</b>订阅与峰值加购</a><a href="#cv-instagram"><b>Automation ↘</b>从激活到付费</a><a href="#cv-agency"><b>Team ↘</b>多账号营销交付</a></div>
 </div></div>
 <main class="wrap cvgrid"><aside><div class="cvindex"><span class="caption">INDEX　/　履历目录</span>{toc}<a href="#creative"><time>＋</time>个人作品</a><button id="print-cv">打印履历</button><a href="#home">回到顶部 ↑</a></div></aside>
 <div class="cvmain">{career.render(ext, True)}

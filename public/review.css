@@ -76,3 +76,27 @@ body[data-view=product] .hero:has(#test-output:not([hidden])){align-items:start}
  .review-more>*{min-height:38px}
  .review-answer{min-height:85px}
 }
+
+.sales-mode,.sale-picks{display:flex;gap:4px;padding:4px;border-radius:12px;font-size:14px}
+.sales-mode{background:#ffffff14}
+.sales-mode button,.sale-picks button{min-height:37px;padding:5px 12px;color:#c3d8f7;border-radius:9px;white-space:nowrap}
+.sales-mode button[aria-pressed=true]{background:#89f9dc;color:#121d3c;font-weight:600}
+.sale-picks{margin:15px 0;background:#eef2f9}
+.sale-picks button{color:#40536f;flex:1;padding-inline:4px;min-height:40px}
+.sale-picks button[aria-pressed=true]{background:#224bd5;color:white;font-weight:600}
+#sale .sample-thread{display:grid;align-content:center;min-height:152px}
+#sale .review-answer strong{color:#185c52;white-space:nowrap}
+#sale .review-answer{min-height:96px}
+#agent .review-top{padding-block:11px}
+#sale .review-more{flex-wrap:wrap}
+@media(max-width:1050px){
+  .sales-mode,.sale-picks{font-size:13px}
+  .sales-mode button{padding-inline:9px}
+  #sale .review-more{gap:0 8px}
+}
+@media(max-width:380px){
+  .sales-mode,.sale-picks{font-size:12px}
+  .sales-mode button{padding-inline:6px}
+  .review-top{gap:4px}
+  #sale .review-answer{flex-direction:column;align-items:flex-start}
+}

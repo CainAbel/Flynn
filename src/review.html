@@ -1,8 +1,19 @@
-<div class="review-panel" id="agent" aria-label="老客户跟进评测演示">
-  <div class="review-top"><span><i></i> Agent 评测</span><span>交互样例 · 虚构会话</span></div>
+<div class="review-panel" id="agent" aria-label="销售 Agent 的接待和跟进演示">
+  <div class="review-top"><span><i></i>销售 Agent</span><div class="sales-mode" role="group" aria-label="接待或跟进"><button type="button" aria-pressed="true">新客接待</button><button type="button" aria-pressed="false">跟进评测</button></div></div>
+  <div id="sale">
+   <div class="review-body">
+     <h3>一句「多少钱」，离预订还差什么？</h3>
+     <p class="review-intro">山野露营 · 模拟私信。店铺提供租金表，库存由店员确认。</p>
+     <div class="sample-thread" aria-live="polite"></div>
+     <div class="sale-picks" role="group" aria-label="查看不同阶段"><button type="button">问清需求</button><button type="button">推荐报价</button><button type="button">交接销售</button></div>
+   </div>
+   <div class="review-answer"><strong></strong><p></p></div>
+   <div class="review-more"><a href="#case6">看为什么要调整转接策略 ↓</a><button type="button" id="next-sale">下一步</button></div>
+  </div>
+  <div id="returning" hidden>
   <div class="review-body">
     <h3>这条跟进消息，还该发吗？</h3>
-    <p class="review-intro">山野露营只想跟进昨天询价、报价后还没回复的顾客。</p>
+    <p class="review-intro">模拟回访 · 只跟进昨天询价、报价后还没回复的顾客。</p>
     <div class="sample-thread">
       <div><time>昨天 14:10</time><span>双人帐篷租一天多少钱？</span></div>
       <div><time>昨天 14:12</time><span>一天 99 元，需要我查查周末还有没有吗？</span></div>
@@ -20,4 +31,5 @@
   </div>
   <div class="review-more"><a href="#case4">查看三类任务的验收方法 ↓</a><button type="button" id="run-tests">运行 6 条用例 ↗</button></div>
   <div id="test-output" aria-live="polite" hidden></div>
+</div>
 </div>

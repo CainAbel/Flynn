@@ -160,3 +160,31 @@ body[data-view] .intro.signal {
  .scene-controls .go-step{gap:4px}
 }
 @media(max-width:350px){.scene-controls .go-step{font-size:12px;padding:0 8px}.story-icon{display:none}}
+
+.simulation .scenes section{min-height:155px}
+.compare-list,.use-case{padding-bottom:14px}
+.compare-list strong,.use-case strong{display:block;font-size:17px;line-height:1.45;letter-spacing:-.02em;margin-bottom:5px}
+.compare-list>div{display:grid;grid-template-columns:24% 1fr max-content;align-items:center;gap:5px;font-size:14px;min-height:34px;color:#435677}
+.compare-list>div+div{border-top:1px solid #e0e5ef}
+.compare-list b{color:#182d4d;font-weight:600}
+.compare-list em{font-style:normal;color:#145550;background:#daf3eb;padding:4px 8px;border-radius:5px;font-size:13px}
+.use-case div{display:flex;gap:5px;margin:8px 0}
+.use-case button{flex:1;min-height:40px;border:1px solid #c2cce2;color:#31456e;font-size:14px;border-radius:8px}
+.use-case button[aria-pressed=true]{background:#e5ecff;border-color:#2a52de;color:#193db4;font-weight:600}
+.simulation .use-case p{font-size:14px;color:#425477;line-height:1.55}
+.file-body .conversation .clerk small{flex-shrink:0}
+#file-billing .scenes section{min-height:195px}
+#file-billing .scenes section:not([data-frame="2"]) .event{padding-top:15px}
+#file-agent .scenes section{min-height:170px}
+@media(max-width:1050px){
+ .compare-list strong,.use-case strong{font-size:16px}
+ .compare-list>div{font-size:13px}
+ .compare-list em{font-size:12px;padding-inline:4px}
+ .use-case button,.simulation .use-case p{font-size:13px}
+}
+@media(max-width:380px){
+ .compare-list>div{grid-template-columns:max-content 1fr max-content;font-size:12px}
+ .compare-list em{padding-inline:3px}
+ .compare-list strong,.use-case strong{font-size:15px}
+ .compare-list>div span{text-align:center}
+}
