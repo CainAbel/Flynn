@@ -52,7 +52,12 @@ body[data-view] .intro.signal {
 .file-byline b{color:var(--lime);letter-spacing:.01em;font-weight:600}
 .file-body h3{font-size:clamp(23px,2.03vw,31px);margin:5px 0 8px}
 .file-body p{font-size:15px;line-height:1.66;color:#cbd7f0}
-.file-body article{scroll-margin-top:76px}
+/* Keep the project switcher fully visible on shared #file-* links. */
+@supports (overflow:clip) {
+  #home.signal, .casefile, .file-body { overflow:clip }
+}
+.file-body article{scroll-margin-top:45px}
+@media(min-width:1100px) and (min-height:830px){.file-body article{scroll-margin-top:260px}}
 .file-links{color:var(--lime);margin-top:14px;padding-block:14px;border-color:#a0bbe633}
 .file-links .external{color:#d5dff8;min-height:32px}
 @media(prefers-reduced-motion:no-preference){
