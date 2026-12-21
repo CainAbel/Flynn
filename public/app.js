@@ -208,8 +208,8 @@ const cases = [
   {
     name: "积分与支付",
     job: "计费方式改造与巴西本地支付",
-    text: "2026 年 6 月，我接手商业化改造，把订阅权益拆为可发放、消耗和补充的积分。支付环节参与接入 Stripe 和 dLocal，让巴西客户能够使用 Pix 付款。",
-    link: anchor("https://dealism.ai/", "Dealism 官网"),
+    text: "我把“没看到付费入口”和“到了收银台却没付成”分开看。前者需要说明消耗和补充入口，后者才看支付渠道。我保留订阅周期，改用积分计量 AI 任务，负责接入 Stripe 和 dLocal，支持巴西 Pix。",
+    link: anchor("https://dealism.ai/help/understand-dealism-credits", "积分说明")+anchor("https://dealism.ai/creditscalculator", "用量估算"),
     question: "一次结账，什么时候算付费？",
     hint: "对照三种订单状态，区分付款意愿和真实成交。",
     tabs: ["创建订单", "首次实付", "再次付款"],
@@ -278,7 +278,7 @@ const cases = [
   {
     name: "销售 Agent 的转人工策略",
     job: "高分方案为什么没被选中？",
-    text: "我用同一批多轮对话对比客服策略。积极转人工的版本平均分更高，却把许多有答案的商品问题也交给了销售。我改为先查依据，再判断是否有权处理。复测时，商品问答和整体通过率提高，但仍要单独监测漏转。",
+    text: "我用同一批多轮对话对比客服策略。积极转人工的版本平均分更高，却把有答案的商品问题也交给了销售。改为先查依据和权限后，商品问答表现回升，该转人工的场景却更容易被漏掉。我的放行条件是先单独复核投诉与退款等高风险场景。",
     link: '<a href="'+home+'resume/#cv-inbox">查看评测方法 →</a>'+anchor("https://dealism.ai/products/ai-agent","销售 Agent 产品页"),
     question: "能回答、要追问，还是交给人工？",
     hint: "切换三条模拟咨询，看看信息是否充分、处理权限是否足够。",
@@ -337,6 +337,7 @@ $$(".case>button").forEach(
   (b, n) =>
     (b.onclick = () => {
       selectProject(Number(b.id.slice(4)));
+      history.replaceState(null,"","#"+b.id);
       if (compact.matches || $(".work").getBoundingClientRect().top < 0)
         (compact.matches ? b : $(".work")).scrollIntoView({ block: "start" });
     }),
@@ -397,7 +398,10 @@ async function copy(v) {
     window.prompt("复制链接", v);
   }
 }
-$("#share-page").onclick = () => copy(url);
+$("#share-page").onclick = () => {
+  const target = /^#(?:file-|module-|case[0-6]|job-|cv-|agent$|metrics$|films$|channel$|build$|gov$)/.test(location.hash);
+  copy(url + (target ? location.hash : ""));
+};
 $("#film-share").onclick = () => copy(url + "#film-" + selected.dataset.film);
 function playFilm(card, autoplay = true) {
   selected = card;
@@ -473,7 +477,7 @@ const demoGroups = [
   },
   {
     rows:[["两周内到达收银台",40,60,1000,1000],["到达后首次实付",20,20,40,60],["注册到首次实付",20,20,1000,1000]],
-    why:"结账完成率从 50% 降到 33.3%。先按国家、支付方式和失败原因排查。"
+    why:"结账完成率从 50% 降到 33.3%。我会先按渠道和国家拆分，看相似客群的支付失败率是否也上升。"
   }
 ];
 function showMetrics(i) {
@@ -481,7 +485,7 @@ function showMetrics(i) {
   const { rows, why } = demoGroups[i];
   if ($("#metric-note")) $("#metric-note").textContent = $$("#metric-switch button")[i].title;
   const intro = $(".labintro p");
-  intro.textContent = ["授权比例一样，为什么有更多人跑通了第一条规则？","运行账号增加后，还要看原来的规则有没有继续工作。","两组实付人数持平。我会先查结账环节，再看获客渠道。"][i];
+  intro.textContent = ["授权比例一样，为什么有更多人跑通了第一条规则？","运行账号增加后，还要看原来的规则有没有继续工作。","在这组模拟数据里，到达收银台的账号变多，首次实付人数却持平。"][i];
   $("#chart").innerHTML = rows.map(([label,a,b,x,y])=>{
     const bar=(num,total)=> {
       const pct = Math.round(1000*num/total)/10;

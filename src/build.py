@@ -3,6 +3,7 @@ from pathlib import Path
 import sys
 sys.dont_write_bytecode = True
 import career
+import cover
 import json
 src = Path(__file__).resolve().parent
 out = src.parent / "public"
@@ -15,7 +16,7 @@ def heading(n,h,detail):
 
 lab=(src/'lab.html').read_text()
 projects = f'''<section class="wrap projects" id="projects">
-{heading('PRODUCT CASES','AI 销售，哪些动作可以交给系统？','选择案例，查看我的产品决策和交互示例。')}
+{heading('PRODUCT CASES','AI 销售，哪些动作可以交给系统？','各案例附决策与复盘。交互示例使用虚构场景。')}
 <div class="work"><div id="cases" aria-label="产品案例"></div><div class="demo" id="demo"></div></div>
 {lab}</section>'''
 
@@ -23,7 +24,7 @@ build = f'''<section id="build" class="engineering"><div class="wrap">
 {heading('INDEPENDENT BUILD','从原型到多账号运营','Dealism Team · 产品设计、开发维护与推广演示')}
 <div class="devgrid"><div class="devcopy"><h3>客户注册了，为什么还是收不到咨询？</h3>
 <p>对代运营机构来说，成员注册和客户授权是两件事。我把两种状态分开显示。成员还没注册，运营发注册链接。已有账号却没接入 Instagram，就请客户完成授权。</p>
-<p>2026 年 8 月，我独立做出第一版 Demo，随后负责产品设计、开发、维护和客户演示。已有账号、代建账号、邀请注册三种路径都能接入。运营可按项目、账号和内容查找咨询来源。</p>
+<p>2026 年 8 月起，我复用 Dealism 的渠道授权和消息服务，独立完成原型、产品设计、前后端开发、维护和客户演示。把邀请改成可复用链接后，同一个项目能持续邀请新品牌。遇到报表来源重复，我修正了归因逻辑，分开显示各数据源的同步状态。</p>
 <p><b>上线后怎么验证</b>　同一项目接入多个账号只是第一步。我把四周分成前后两段，确认有项目在两段内都由相同的多个账号成功运行评论自动化。要进一步判断团队协作，还得看不同成员的操作和交接。</p><div class="refs">{ext('team','Team 产品页')}{ext('manual','实际使用指南')}</div></div>
 <div class="workbench"><aside>FLOW PREVIEW　/　模拟项目</aside><h3>山野露营 · 账号接入</h3>
 <div id="flow" aria-live="polite"></div><div class="flow-buttons"><button id="step" type="button">生成邀请</button><button id="reset" type="button">重新体验</button></div></div>
@@ -78,18 +79,21 @@ icon='''<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" hei
 <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m6 4 13 8-13 8Z"/></symbol></defs></svg>'''
 routes={
-'product':('AI 产品','AI 产品经理 · 销售 Agent','从销售 Agent 评测到产品增长','8 年以上产品经验。负责 Dealism 的 AI 销售产品和商业化，独立开发并推广面向营销机构的 Team 版。','看项目决策','projects build gov journey films channel'),
-'build':('独立开发','独立产品负责人','从需求验证到客户接入','我把营销机构的跨账号协作需求做成 Dealism Team。从原型验证、产品设计到开发维护，我也负责向客户演示并编写多语言指南。','体验账号接入','build projects films channel gov journey'),
-'video':('内容创作','AI 内容产品经理','用代码讲故事','我为 MakMok 设计视频工作流，制作了 11 支不同画风的样片，也在 B 站、小红书和微信视频号运营个人账号。','播放样片','films channel projects build gov journey'),
-'gov':('政企项目','政企产品经理','从业务规则到系统交付','我做过浙江省司法厅的数字法治监督、人大备案审查和数字工会。关注一线人员如何使用系统，也负责项目汇报、培训与交付。','看政企案例','gov journey projects build films channel')}
+'product':('AI 产品','AI 产品经理 · 出海 SaaS','Dealism 的五项产品决策','8 年以上产品经验。2025 年随项目从有赞 ZanAI 转入交易哲学，负责 Dealism 销售 Agent、自动化与商业化，独立开发并推广 Team 版。','看决策复盘','projects build gov journey films channel'),
+'build':('独立开发','独立产品负责人','从需求验证到客户接入','我为同时服务多个品牌的营销机构开发了 Dealism Team。客户授权后，运营可以分发规则、追踪咨询来源，并向品牌方分享报表。','体验账号接入','build projects films channel gov journey'),
+'video':('内容创作','AI 内容产品经理','用代码讲故事','我开发数字人生产工具，独立负责 MakMok 的 Code to Video 工作流。这里有 11 支多语种样片，另附三个个人账号的作品与复盘。','播放样片','films channel projects build gov journey'),
+'gov':('政企项目','政企产品经理','从业务规则到系统交付','在数字浙江和工福科技，我把一线人员使用的审查指引、组织权限和审批规则做进系统，负责业务汇报、试用反馈和培训交付。','看政企案例','gov journey projects build films channel')}
 for route in ['',*routes]:
     view=route or 'product'
     label,role,tagline,about,cta,order=routes[view]
     seq=order.split()
     base='../' if route else './'
-    nav=''.join(f'<a href="{base}{k}/"'+(' aria-current="page"' if k==view else '')+'>'+v[0]+'</a>' for k,v in routes.items())
+    nav=''.join(f'<a href="{base}{k}/"'+(' aria-current="page"' if k==route else '')+'>'+v[0]+'</a>' for k,v in routes.items())
     pageurl=host+(route+'/' if route else '')
     title=f'Flynn 左逸飞 · {role} | {tagline}'
+    if not route:
+        title='Flynn 左逸飞 · 高级 AI 产品经理求职作品集'
+        about='8 年以上产品经验。从有赞 ZanAI 到 Dealism，负责销售 Agent、海外 SaaS 商业化与机构版独立交付。'
     contents=''.join(sections[k] for k in seq).replace('@BASE@',base)
     action=f'<a class="text" href="{base}resume/">完整履历 <span aria-hidden="true">↗</span></a>'
     focus={
@@ -99,10 +103,14 @@ for route in ['',*routes]:
         'gov':[('gov','智能审查','将文件疑点和原始依据关联'),('job-zhejiang','法治监督','从问题线索到全省培训'),('job-union','数字工会','如何设计跨层级的审批权限')]
     }[view]
     proof=''.join(f'<a href="#{target}"><small>0{i}</small><b>{name}</b><span>{desc}</span></a>' for i,(target,name,desc) in enumerate(focus,1))
-    if view=='product':
-        proof=(src/'showcase.html').read_text()+'<p id="module-lead">选择上方项目，体验关键操作。</p><a href="'+base+'resume/#cv-agent" id="module-detail">读项目详情 ↗</a>'
+    if route=='product':
+        proof=(src/'showcase.html').read_text()+'<p id="module-lead">选择上方项目，体验关键操作。</p><a href="'+base+'resume/#cv-agent" id="module-detail">读项目详情 ↗</a><a id="module-evidence" href="'+links["onca"]+'" target="_blank" rel="noopener noreferrer">官方产品页 ↗</a>'
         proof+='<span hidden>'+''.join(f'<i id="module-{m}"></i>' for m in ['agent','inbox','billing','automation','team'])+'</span>'
     picture = host+('media/reel.jpg' if view=='video' else 'mark.svg')
+    feature=cover.featured_work(view,ext) if view in ('gov','build') else player
+    hero=cover.render(ext) if not route else f'''<div class="wrap hero"><div class="lead"><div class="eyebrow"><i></i>{'杭州　·　求职方向　高级 AI 产品经理' if view=='product' else '杭州　·　开放合作与工作机会'}</div>
+<h1>Flynn <span>左逸飞</span></h1><h2>{role}</h2><p data-bio>{about}</p><div class="{"project-selector" if view=="product" else "focus"}">{proof}</div><div class="ctas"><a class="solid" href="#{seq[0]}">{cta}<svg><use href="#arrow"/></svg></a>{action}</div></div>
+{review + '<div id="module-stage" hidden></div>' if view == 'product' else feature}</div>'''
     html=f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>{title}</title><meta name="description" content="{about}"/>
@@ -110,14 +118,12 @@ for route in ['',*routes]:
 <meta property="og:type" content="website"/><meta property="og:url" content="{pageurl}"/><meta property="og:image" content="{picture}"/>
 <meta name="theme-color" content="#f1f4fa"/><meta name="referrer" content="no-referrer"/>
 <link rel="icon" href="{base}mark.svg"/><link rel="stylesheet" href="{base}style.css"/><link rel="stylesheet" href="{base}portfolio.css"/><link rel="stylesheet" href="{base}cv.css"/><link rel="stylesheet" href="{base}review.css"/>
-<link rel="stylesheet" href="{base}showcase.css"/><script defer src="{base}showcase.js"></script><script defer src="{base}app.js"></script><script defer src="{base}review.js"></script></head>
+<link rel="stylesheet" href="{base}showcase.css"/><link rel="stylesheet" href="{base}cover.css"/><script defer src="{base}cover.js"></script><script defer src="{base}showcase.js"></script><script defer src="{base}app.js"></script><script defer src="{base}review.js"></script></head>
 <body data-view="{view}" data-base="{base}" data-url="{pageurl}">{icon}
 <div class="intro" id="home"><header class="wrap"><a class="brand" href="{base}"><img src="{base}mark.svg" width="42" height="40" alt=""/>Flynn</a>
 <nav aria-label="按方向浏览">{nav}</nav><button id="share-page" data-copy><svg><use href="#out"/></svg>复制本页链接</button></header>
-<div class="wrap hero"><div class="lead"><div class="eyebrow"><i></i>杭州　·　开放合作与工作机会</div>
-<h1>Flynn <span>左逸飞</span></h1><h2>{role}</h2><p>{about}</p><div class="{"project-selector" if view=="product" else "focus"}">{proof}</div><div class="ctas"><a class="solid" href="#{seq[0]}">{cta}<svg><use href="#arrow"/></svg></a>{action}</div></div>
-{review + '<div id="module-stage" hidden></div>' if view == 'product' else player}</div>
-<div class="wrap quick" aria-label="页内目录">{''.join(f'<a href="#{k}">'+{'projects':'产品决策','build':'原型与代码','films':'样片库','channel':'个人账号','gov':'政企案例','journey':'完整履历'}[k]+'</a>' for k in seq)}</div></div>
+{hero}
+<div class="wrap quick" aria-label="页内目录">{''.join(f'<a href="#{k}">'+{'projects':'产品决策','build':'独立交付','films':'样片库','channel':'个人账号','gov':'政企案例','journey':'完整履历'}[k]+'</a>' for k in seq)}</div></div>
 <main>{contents}</main>
 <footer><div class="wrap"><a href="#home" class="brand"><img src="{base}mark.svg" alt="" width="40" height="35"/>Flynn</a>{ext('src','本站源码')}<a href="#home">回到顶部 ↑</a></div></footer>
 <div id="announce" role="status" hidden></div></body></html>'''
@@ -140,10 +146,10 @@ page.write_text(f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8
 <nav aria-label="作品方向"><a href="../product/">AI 产品</a><a href="../build/">独立开发</a><a href="../video/">内容创作</a><a href="../gov/">政企项目</a></nav>
 <button id="share-cv">复制履历链接 ↗</button></header>
 <div class="wrap cvhero"><small class="caption">CURRICULUM VITAE　 /　杭州</small>
-<h1>左逸飞 <em>Flynn</em></h1><h2>AI 产品经理 · 销售 Agent 与出海 SaaS</h2>
-<p>8 年以上产品经验。我负责 Dealism 的销售 Agent、Instagram 自动化与积分计费，独立将 Team 版从原型推进到上线和客户推广。此前在数字浙江负责智能审查，将政策疑点和判断依据交付给一线人员复核。</p>
+<h1>左逸飞 <em>Flynn</em></h1><h2>AI 产品经理 · 出海 SaaS</h2>
+<p>8 年以上产品经验。2025 年初加入有赞 ZanAI，7 月项目独立后转入交易哲学。在 Dealism 负责销售 Agent、Instagram 自动化与商业化，独立交付 Team 版。此前在数字浙江做智能审查，在高途、有赞教育和科大讯飞做激活与订购转化。</p>
 
-<div class="cvproof projects-five"><a href="#cv-agent"><b>Agent ↘</b>学习与试聊</a><a href="#cv-inbox"><b>Inbox ↘</b>从拟稿到接管</a><a href="#cv-credits"><b>商业化 ↘</b>用量与付款</a><a href="#cv-instagram"><b>Automation ↘</b>评论变成咨询</a><a href="#cv-agency"><b>Team ↘</b>独立交付团队版</a></div>
+<div class="cvproof projects-five"><a href="#cv-agent"><b>Agent ↘</b>验证首次接待</a><a href="#cv-inbox"><b>Inbox ↘</b>控制人工接管</a><a href="#cv-credits"><b>商业化 ↘</b>积分与巴西支付</a><a href="#cv-instagram"><b>Automation ↘</b>从激活到付费</a><a href="#cv-agency"><b>Team ↘</b>独立交付团队版</a></div>
 </div></div>
 <main class="wrap cvgrid"><aside><div class="cvindex"><span class="caption">INDEX　/　履历目录</span>{toc}<a href="#creative"><time>＋</time>个人作品</a><button id="print-cv">打印履历</button><a href="#home">回到顶部 ↑</a></div></aside>
 <div class="cvmain">{career.render(ext, True)}

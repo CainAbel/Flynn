@@ -4,7 +4,7 @@
 
 [完整履历](https://flynn-works.pages.dev/resume/) 提供七段经历的连续阅读版本，可以打印。
 
-这个作品集以不同的顺序展示同一组经历。浏览者可以[对照客服转接策略](https://flynn-works.pages.dev/product/#case6)、[运行老客跟进测试](https://flynn-works.pages.dev/product/#agent)，体验评论转私信、团队接入和支付状态，观看 11 支 Code to Video 样片，也可以从项目旁的链接找到产品官网和公开报道。交互演示只使用虚构数据。
+[首页](https://flynn-works.pages.dev/) 以三项产品决策为入口，可分别分享[独立交付](https://flynn-works.pages.dev/#file-team)、[评测取舍](https://flynn-works.pages.dev/#file-agent)和[商业化](https://flynn-works.pages.dev/#file-billing)。浏览者可以[对照客服转接策略](https://flynn-works.pages.dev/product/#case6)、[运行老客跟进测试](https://flynn-works.pages.dev/product/#agent)，体验评论转私信、团队接入和支付状态，观看 11 支 Code to Video 样片，也可以从项目旁的链接找到产品官网和公开报道。交互演示只使用虚构数据。
 
 ## 运行
 
@@ -20,12 +20,13 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory public
 ## 实现
 
 - `src/build.py` 由同一份内容生成各入口的静态 HTML，路由和顺序由 routes 管理。
+- `src/cover.py`、`public/cover.js` 和 `public/cover.css` 管理首页项目切换，以及独立开发和政企项目的首屏。
 - `src/career.py` 维护可展开的工作经历和完整履历，`src/lab.html` 提供模拟数据分析区。
 - `src/links.json`、`src/player.html`、`src/accounts.html` 分别维护项目参考、便携播放器和个人账号。
 - `public/app.js` 实现播放器的屏幕投影、按键、产品模拟、筛选、单片分享和播放互斥。
 - `public/style.css` 与 `public/portfolio.css` 管理布局、排版及移动端交互。站点尊重系统的减少动画偏好。
-- `art/deck.py` 使用 Blender 渲染首页的播放器外壳并计算屏幕和按键坐标。
-- `public/media/films/` 保存网页播放版本。长片按需加载，首页只播放轻量无声混剪。
+- `art/deck.py` 使用 Blender 渲染视频页的播放器外壳并计算屏幕和按键坐标。
+- `public/media/films/` 保存网页播放版本。长片按需加载，视频页只自动预览轻量无声混剪。
 
 - `src/review.html`、`public/review.js` 和 `public/review.css` 是纯本地跟进判断演示。用例全部虚构，不连接模型或发送消息。
 
