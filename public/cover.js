@@ -3,16 +3,11 @@
   if (!tabs.length) return;
   const panels = tabs.map(btn => document.getElementById(btn.getAttribute('aria-controls')));
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
-  const samples = [
-    ['运营邀请同事加入项目，品牌账号仍由客户管理。','成员可以登录，尚不能读取品牌的 Instagram 消息。','先分发问价模板，各品牌核对帖子后再启用。'],
-    ['「这款能水洗吗？」按商品洗护说明回答。','「周末有空吗？」先问服务项目和具体日期。','「能额外打折吗？」交给有折扣审批权的销售。'],
-    ['商家点开用量，核对哪一项对话任务消耗了积分。','保留当前套餐，按临时需求补充额度。','收到支付成功确认后入账。重复通知不重复加积分。']
-  ];
-  let active = -1, lineAnim, entryAnim, timer, playing;
+  let active=-1, current=0, timer, playing, entryAnim, stepAnim;
   function halt(){
     if(!playing)return;
     clearTimeout(timer);
-    playing.textContent='播放三种情境';
+    playing.textContent='自动演示';
     playing.setAttribute('aria-pressed','false');
     playing=null;
   }
@@ -20,50 +15,39 @@
     if(playing){halt();return}
     playing=btn;
     btn.setAttribute('aria-pressed','true');
+    btn.textContent='停止演示';
     let n=0;
+    const count=panels[i].querySelectorAll('[data-frame]').length;
     function reveal(){
-      if(!playing || n===3 || document.hidden || active!==i){halt();return}
-      btn.textContent='停止演示　'+(n+1)+' / 3';
+      if(!playing || document.hidden || active!==i){halt();return}
       choose(i,n++);
-      timer=setTimeout(reveal,2800);
+      if(n===count)halt();
+      else timer=setTimeout(reveal,3800);
     }
     reveal();
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')halt()});
-  function cancel() {
+  function cancel(){
     halt();
-    lineAnim?.pause();
+    stepAnim?.pause();
     entryAnim?.pause();
   }
-  function choose(i, n, entrance=false) {
-    const panel = panels[i], svg=panel.querySelector('.branch-map svg');
-    const buttons = [...panel.querySelectorAll('.branch-rows button')];
-    buttons.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(j===n)));
-    const receipt = panel.querySelector('.receipt');
-    receipt.textContent = samples[i][n];
-    const path = svg.querySelector('.line'), dot=svg.querySelector('circle');
-    path.setAttribute('d',svg.children[n].getAttribute('d'));
-    const len=path.getTotalLength();
-    const light={distance:0};
-    const draw=()=>{
-      const p = path.getPointAtLength(light.distance);
-      path.style.strokeDasharray=len+' '+len;
-      path.style.strokeDashoffset=len-light.distance;
-      dot.setAttribute('cx',p.x);
-      dot.setAttribute('cy',p.y);
-    };
-    const end = buttons[n].querySelector('b');
-    lineAnim?.pause();
-    panel.querySelectorAll('button b, .receipt').forEach(el=>{el.style.transform='';el.style.opacity='';});
-    if (!window.anime || reduced.matches || document.hidden) {
-      light.distance=len;draw();return;
-    }
-    draw();
-    lineAnim=anime.timeline({easing:'easeOutCubic'})
-      .add({targets:light,distance:len, duration:470,delay:entrance?100:0,update:draw,complete:draw,easing:'easeInOutQuad'})
-      .add({targets:end,scale:[.93,1.06,1],duration:310},'-=100')
-      .add({targets:receipt,opacity:[.55,1],translateX:[-6,0],duration:280},'-=260');
+  function choose(i,n){
+    const panel=panels[i], frames=[...panel.querySelectorAll('[data-frame]')];
+    current=(n+frames.length)%frames.length;
+    const frame=frames[current];
+    frames.forEach(el=>{el.hidden=el!==frame});
+    panel.querySelector('.back-step').disabled=current===0;
+    panel.querySelector('.go-step span').textContent=frame.dataset.go;
+    stepAnim?.pause();
+    const nodes=frame.querySelectorAll('.role-line, .event, .conversation>div');
+    nodes.forEach(el=>{el.style.transform='';el.style.opacity=''});
+    if (!window.anime || reduced.matches || document.hidden)return;
+    stepAnim=anime.timeline({easing:'easeOutQuart'})
+      .add({targets:nodes,opacity:[.28,1],translateY:[10,0],duration:390,delay:anime.stagger(115)});
+    const icon=frame.querySelector('.story-icon');
+    if(icon)stepAnim.add({targets:icon,rotate:[-16,0],scale:[.65,1.08,1],duration:520},125);
   }
   function show(index) {
     const was=active;
@@ -76,10 +60,10 @@
     const panel=panels[index];
     document.querySelector('.casefile').style.setProperty('--file',index);
     if (window.anime && !reduced.matches && !document.hidden) {
-      entryAnim=anime({targets:panel.querySelectorAll('.file-byline,h3,p,.branch-label,.branch-map,.file-links'),
+      entryAnim=anime({targets:panel.querySelectorAll('.file-byline,h3,:scope > p,.simulation,.file-links'),
         opacity:[.4,1],translateX:[was>index?-14:14,0],duration:360,delay:anime.stagger(30),easing:'easeOutQuart'});
     } else panel.querySelectorAll('[style]').forEach(el=>{el.style.opacity='';el.style.transform='';});
-    choose(index,2,true);
+    choose(index,0);
     document.dispatchEvent(new CustomEvent('scenechange',{detail:panel.id.slice(5)}));
   }
   function route() {
@@ -102,9 +86,8 @@
     };
     const replay=panels[i].querySelector('.sequence');
     replay.onclick=()=>play(i,replay);
-    panels[i].querySelectorAll('.branch-rows button').forEach((button,n)=>{
-      button.onclick=()=>{halt();choose(i,n)};
-    });
+    panels[i].querySelector('.back-step').onclick=()=>{halt();choose(i,current-1)};
+    panels[i].querySelector('.go-step').onclick=()=>{halt();choose(i,current+1)};
   });
   const file=document.querySelector('.casefile');
   new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)halt()}).observe(file);

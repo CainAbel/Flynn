@@ -12,10 +12,20 @@
 .mode-pick{display:flex;gap:4px;background:#06132c88;border-radius:10px;padding:4px}
 .mode-pick button{font-size:14px;flex:1;min-height:40px;color:#cad9f0;border-radius:8px;padding:0}
 .mode-pick [aria-pressed=true]{background:#e8efff;color:#0f2750;font-weight:700}
-.instrument-log{background:linear-gradient(130deg,#253e67,#182b51);border:1px solid #ffffff20;margin:17px 0;border-radius:14px;padding:19px;display:grid;gap:11px;font-size:15px}
-.instrument-log span{color:#a9c5f4;font-size:13px}.instrument-log span:before{content:'●';color:#84f6df;margin-right:9px}
-.instrument-log div{background:#fff;color:#182a47;justify-self:start;line-height:1.65;padding:8px 13px;border-radius:4px 13px 13px}
-.instrument-log div:last-child{justify-self:end;background:#355deb;color:white;border-radius:13px 4px 13px 13px}
+.mode-pick button i{font:12px var(--mono);display:inline-block;margin-right:.55em;opacity:.8}
+.instrument-log{background:linear-gradient(130deg,#203960,#172949);border:1px solid #ffffff20;margin:20px 0 17px;border-radius:14px;padding:18px 20px;display:grid;gap:13px;font-size:15px}
+.instrument-log>span{color:#d5e5ff;font-size:13px;padding-bottom:11px;border-bottom:1px solid #ffffff25}
+.instrument-log div{min-width:0;display:grid;gap:5px}
+.instrument-log div>b{font-size:12px;font-weight:500;line-height:1.6;color:#b7d0f6}
+.instrument-log div>p{line-height:1.6;color:inherit}
+.instrument-log .record{grid-template-columns:5.3em 1fr;align-items:baseline;gap:10px}
+.instrument-log .record+.record{border-top:1px solid #ffffff1c;padding-top:12px}
+.instrument-log .record>b{font-size:13px}
+.instrument-log :is(.incoming,.outgoing){max-width:94%;justify-self:start}
+.instrument-log .outgoing{justify-self:end;text-align:right}
+.instrument-log :is(.incoming,.outgoing)>p{background:white;color:#182a47;padding:7px 12px;border-radius:4px 13px 13px;text-align:left}
+.instrument-log .outgoing>p{background:#294ac4;color:white;border-radius:13px 4px 13px 13px}
+@media(max-width:380px){.mode-pick button i{display:none}.instrument-log .record{grid-template-columns:1fr;gap:3px}}
 .instrument-note{display:flex;align-items:baseline;gap:12px;min-height:65px}
 .instrument-note strong{color:#8de5cc;font-size:14px;flex-shrink:0}.instrument-note p{margin:0;line-height:1.65;font-size:15px;color:#e2ecfe}
 .advance{color:white;min-height:44px;font-size:15px;border-top:1px solid #ffffff2b;width:100%;text-align:right;padding-top:13px}

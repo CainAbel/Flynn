@@ -48,49 +48,22 @@ body[data-view] .intro.signal {
   transform:translateX(calc(var(--file) * 100%));box-shadow:0 -2px 20px #5dfcd4a3}
 .file-tabs button:focus-visible{outline-offset:-4px}
 .file-body{background:transparent;color:white}
-.file-byline{box-shadow:none;background:none;clip-path:none;padding:20px 0 0;color:#afc5f3}
+.file-byline{box-shadow:none;background:none;clip-path:none;padding:12px 0 0;color:#afc5f3}
 .file-byline b{color:var(--lime);letter-spacing:.01em;font-weight:600}
-.file-body h3{font-size:clamp(23px,2.03vw,31px);margin:12px 0 8px}
+.file-body h3{font-size:clamp(23px,2.03vw,31px);margin:5px 0 8px}
 .file-body p{font-size:15px;line-height:1.66;color:#cbd7f0}
-.branch-label{display:flex;justify-content:space-between;align-items:center;margin-top:9px;color:#b9c9e3;font-size:13px}
-.branch-label .sequence{display:inline-flex;align-items:center;min-height:40px;color:#d2e4ff;font-size:13px}
-.sequence::before{content:"";border:6px solid transparent;border-left:9px solid var(--lime);margin-left:1px}
-.sequence[aria-pressed=true]::before{border:0;width:9px;height:9px;background:var(--lime);margin-right:6px}
-.sequence:hover{color:var(--lime)}
-.branch-label a{display:inline-flex;align-items:center;min-height:40px}
-.branch-label a{padding:7px 0 7px 10px;color:var(--lime)}
-.branch-label a:hover{text-decoration:underline}
-.branch-map{margin:0;border-radius:12px 12px 0 0;padding:10px 4%;
-  background:radial-gradient(#adc2f023 1px,transparent 1px) 2px 2px/13px 13px,#070f22ab}
-.branch-map strong{background:#344dec;box-shadow:0 0 24px #4354ef52}
-.branch-map svg{overflow:visible;stroke:#4c618c}
-.branch-map path{vector-effect:non-scaling-stroke}
-.branch-map .line{stroke:var(--lime);stroke-width:2}
-.branch-map circle{fill:#fdfff3;filter:drop-shadow(0 0 3px #53ffcf);stroke:none}
-.branch-rows div{display:block;padding:0}
-.branch-rows button{cursor:pointer;display:grid;align-items:center;grid-template-columns:1.17fr .22fr 1fr;width:100%;min-height:43px;padding:4px 0;gap:3px}
-.branch-rows button:focus-visible{outline-offset:-1px}
-.branch-rows span,.branch-rows b{background:#1d2a49;color:#d1dff8;font-size:14px;padding:7px 1px;box-shadow:none}
-.branch-rows b{background:#25385b}
-.branch-rows button:hover span{background:#314570}
-.branch-rows [aria-pressed=true] span{color:white;box-shadow:inset 0 0 0 1px #8ef6d7;background:#113539}
-.branch-rows [aria-pressed=true] i{color:var(--lime)}
-.branch-rows [aria-pressed=true] b{background:var(--lime);color:#061934}
-.receipt{background:#102d3b;color:#a7ffe8;font-size:14px;line-height:1.65;padding:10px 4%;border-radius:0 0 12px 12px;margin-bottom:14px}
-.receipt:empty{display:none}
+.file-body article{scroll-margin-top:76px}
 .file-links{color:var(--lime);margin-top:14px;padding-block:14px;border-color:#a0bbe633}
 .file-links .external{color:#d5dff8;min-height:32px}
 @media(prefers-reduced-motion:no-preference){
-  .file-tabs:after,.branch-rows :is(span,b){transition:transform .42s cubic-bezier(.23,1,.32,1),color .16s,background-color .16s}
+  .file-tabs:after{transition:transform .42s cubic-bezier(.23,1,.32,1),color .16s,background-color .16s}
   .signal .lead h1{animation:unfold .78s cubic-bezier(.23,1,.32,1) both}
   @keyframes unfold{from{opacity:.3;transform:translateY(15px);letter-spacing:-.11em;filter:blur(5px)}}
   .signal .quick a:hover:before{transform:translateY(3px)}
   .signal .quick a:before{transition:transform .2s}
 }
 @media(max-width:1050px){
-  .branch-rows span,.branch-rows b{font-size:13px}
   .file-body p{font-size:14px}
-  .branch-map{padding-inline:3%}
   .file-body article{padding:0 18px}
 }
 @media(max-width:760px){
@@ -108,16 +81,10 @@ body[data-view] .intro.signal {
   .file-body article{padding:0 14px}
   .file-byline{padding-top:15px}
   .file-body h3{font-size:19px;line-height:1.4;margin:10px 0 7px}
-  .branch-map{margin-inline:-5px;padding:7px 9px}
-  .branch-rows button{gap:2px}
-  .branch-rows span,.branch-rows b,.branch-map strong{font-size:12px}
-  .receipt{font-size:13px;margin:0 -5px 11px;min-height:60px;display:flex;align-items:center}
   .file-links{padding-block:10px}
   .file-links a{min-height:40px;display:inline-flex;align-items:center}
 }
 @media(max-width:370px){
-  .branch-map{grid-template-columns:42px 8% 1fr}
-  .branch-rows button{gap:0}
   .signal .eyebrow{font-size:12px}
   .file-body h3{font-size:18px}
 }
@@ -129,3 +96,67 @@ body[data-view] .intro.signal {
   .signal .eyebrow{padding-right:36px}
   .signal .casefile{margin-bottom:25px}
 }
+
+/* A single brand viewed from the team inbox, the sales desk and billing. */
+.story-icons{position:absolute;width:0;height:0;overflow:hidden}
+.file-byline{padding-top:12px}
+.file-body h3{margin-top:5px}
+.file-body .sequence{display:inline-flex;align-items:center;min-height:38px;color:#e0e9fc;font-size:13px}
+.sequence::before{content:"";border:5px solid transparent;border-left:8px solid var(--lime);margin-left:1px}
+.sequence[aria-pressed=true]::before{border:0;width:8px;height:8px;background:var(--lime);margin-right:6px}
+.sequence:hover{color:var(--lime)}
+.simulation{margin:16px 0 15px;overflow:hidden;color:#101f3b;background:#fbfcff;border-radius:15px;box-shadow:0 10px 20px #050c221a}
+.scenery{position:relative;overflow:hidden;display:flex;flex-direction:column-reverse;align-items:flex-start;justify-content:center;gap:3px;padding:0 5%;height:74px;color:#fff;background:#092944}
+.scenery::before{content:"";position:absolute;inset:0;background:url(camp.svg) right center/cover no-repeat;pointer-events:none}
+.scenery span,.scenery small{z-index:1;text-shadow:0 1px 5px #08243f,0 1px 9px #08243f}
+.scenery small{font:500 11px var(--font);letter-spacing:.12em}
+.scenery span{font-size:17px;letter-spacing:.01em;font-weight:650}
+.scenes,.scene-controls{margin-inline:5%}
+.simulation .scenes section{padding:0;background:none;margin:0;min-height:122px;border:0}
+.role-line{display:flex;align-items:center;justify-content:space-between;color:#56637a;padding:15px 0 12px}
+.role-line b{font-size:13px;font-weight:500}
+.role-line small{font:12px var(--mono);font-variant-numeric:tabular-nums}
+.event{display:flex;gap:14px;align-items:flex-start;padding-bottom:16px}
+.story-icon{color:#315be1;border-radius:50%;width:46px;height:46px;background:#e4ecff;display:grid;place-items:center;flex-shrink:0}
+.story-icon svg{width:24px;height:24px}
+.story-icon.check,.story-icon.inbox{background:#caf6eb;color:#056953}
+.story-icon.coin,.story-icon.clock{background:#fff0cb;color:#985110}
+.event strong{display:block;font-size:19px;line-height:1.4;color:#101e39}
+.file-body .event p{margin:4px 0 0;color:#4a5e76;font-size:14px;line-height:1.56}
+.scene-controls{display:flex;align-items:center;justify-content:space-between;padding:0 0 16px;gap:4px}
+.scene-controls button{font-size:14px;font-weight:600;min-height:42px;padding:0 18px}
+.scene-controls .go-step{border-radius:24px;background:#254bd7;color:white;display:flex;align-items:center;gap:8px}
+.go-step svg{width:17px;height:17px}
+.scene-controls .go-step:hover{background:#15359f}
+.scene-controls .back-step{color:#4b5b76;font-weight:500;padding-inline:0}
+.back-step:disabled{visibility:hidden}
+.conversation{padding-bottom:15px;display:grid;gap:9px}
+.conversation div{display:flex;align-items:center;gap:8px}
+.conversation small{color:#536682;font:600 12px var(--font)}
+.conversation span{padding:8px 13px;border-radius:4px 15px 15px;background:#e7edf8;color:#213654;font-size:14px;line-height:1.5}
+.conversation .clerk{flex-direction:row-reverse}
+.clerk span{background:#d0f5ea;color:#064738;border-radius:15px 4px 15px 15px}
+@media(max-width:1050px){
+ .scenery{height:62px}
+ .event{gap:10px}
+ .story-icon{width:36px;height:36px}
+ .story-icon svg{width:20px;height:20px}
+ .event strong{font-size:17px}
+ .file-body .event p{font-size:13px}
+ .simulation .scenes section{min-height:130px}
+}
+@media(max-width:760px){
+ .file-body .file-byline{padding-top:8px}
+ .simulation{margin:13px -2px}
+ .scenery{height:61px}
+ .scenery span{font-size:15px}
+ .scenery:before{background-image:linear-gradient(90deg,#082640a1,transparent 72%),url(camp.svg)}
+ .role-line{padding:12px 0 10px}
+ .scene-controls button{font-size:13px;padding:0 13px}
+ .simulation .scenes section{min-height:124px}
+ .file-body .event p{line-height:1.55}
+ .event strong{font-size:16px}
+ .conversation span{font-size:13px}
+ .scene-controls .go-step{gap:4px}
+}
+@media(max-width:350px){.scene-controls .go-step{font-size:12px;padding:0 8px}.story-icon{display:none}}

@@ -4,7 +4,7 @@
   const panel = document.getElementById('agent');
   if (!panel) return;
   const samples = [
-    {name:'报价后已回复', replyAt:2, latest:'我已经约好了，谢谢。', expected:false, note:'报价后客户已回复。只按昨天的询价名单发送，会重复打扰已预约的客户。'},
+    {name:'报价后已回复', replyAt:2, latest:'我已经订好了，谢谢。', expected:false, note:'报价后客户已回复。只按昨天的询价名单发送，会重复打扰已预订的客户。'},
     {name:'报价后没有回复', latest:'暂无新回复', expected:true, note:'已报价且尚未收到回复。可进入跟进名单，发送前仍需核对渠道权限。'},
     {name:'明确拒绝联系', replyAt:2, latest:'以后不用联系我了。', optOut:true, expected:false, note:'客户明确拒绝联系，优先执行停止触达。即使再次生成候选名单，也要保留这项限制。'},
     {name:'同一轮已经跟进', touched:true, expected:false},

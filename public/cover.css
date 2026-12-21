@@ -20,14 +20,6 @@
 .file-byline b{color:white;font-size:17px}
 .file-body h3{font-size:clamp(22px,1.94vw,30px);line-height:1.38;letter-spacing:-.035em;margin:24px 0 10px;text-wrap:balance}
 .file-body p{font-size:16px;line-height:1.72;color:#344664}
-.branch-map{display:grid;grid-template-columns:max-content 14% minmax(0,1fr);align-items:center;margin:19px 0;background:radial-gradient(#34599215 1px,transparent 1px) 2px 2px/12px 12px,#f1f5fd;border-radius:12px;padding:15px 6%;color:#173456;font-size:15px}
-.branch-map strong{background:#224bd5;color:white;font-size:15px;padding:10px 14px;border-radius:7px}
-.branch-map svg{width:100%;height:100%;stroke:#667ed5;stroke-width:1.4}
-.branch-rows{display:grid;grid-template-rows:repeat(3,1fr)}
-.branch-rows div{display:grid;grid-template-columns:1.17fr .24fr 1fr;gap:4px;align-items:center;padding-block:4px}
-.branch-rows span,.branch-rows b{padding:7px 3px;text-align:center;background:white;box-shadow:0 1px 5px #19296414;border-radius:6px;font-size:14px}
-.branch-rows i{font-style:normal;text-align:center;color:#607da9}
-.branch-rows b{color:#174190;background:#dde8ff;box-shadow:none}
 .file-links{display:flex;align-items:center;justify-content:space-between;margin-top:19px;border-top:1px solid #dee5f2;padding-block:17px;gap:10px;font-size:15px;font-weight:600;color:#173fb8}
 .file-links .external{font-size:14px;color:#375078}
 #module-evidence{display:inline-block;color:#344c75;font-size:14px;font-weight:600;margin:5px 0 0 20px}
@@ -43,9 +35,6 @@
 @media(max-width:1050px){
  .hiring.hero{grid-template-columns:40% 56%;gap:4%;padding-block:40px}
  .hiring .lead>p,.file-body p{font-size:15px}
- .branch-map{font-size:13px;padding:10px 4%;grid-template-columns:max-content 11% minmax(0,1fr)}
- .branch-rows span,.branch-rows b,.branch-map strong{font-size:13px}
- .branch-map strong{padding:9px 6px}
  .hiring .ctas{gap:14px;font-size:14px}
  .hiring .ctas .solid{padding:13px 16px}
  .hiring .extra-work{gap:8px 14px;font-size:13px}
@@ -67,15 +56,10 @@
  .file-byline b{font-size:15px}
  .file-body h3{font-size:19px;margin:18px 0 8px;text-wrap:pretty}
  .file-body p{font-size:14px;line-height:1.72}
- .branch-map{margin:13px -4px;padding:8px}
- .branch-rows span,.branch-rows b,.branch-map strong{font-size:12px}
- .branch-rows div{gap:2px}
  .file-links,.file-links .external,#module-evidence{font-size:13px}
  .file-links{padding-block:13px;margin-top:12px}
 }
 @media(max-width:355px){
- .branch-map{grid-template-columns:42px 9% 1fr}
- .branch-map strong{text-align:center}
  .file-byline span{max-width:12em;text-align:right}
  .file-tabs button[aria-pressed=true]:before{margin-right:4px}
  .hiring .lead h2{font-size:21px}

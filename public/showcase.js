@@ -9,22 +9,58 @@
   const base = document.body.dataset.base;
   const data = [
     ['Agent','我设计了 PC 和 App 的试聊流程。评测老客跟进时，除了看任务有没有创建，还要查清顾客是否已回复、是否允许发送。','agent'],
-    ['Inbox','我把顾客要求人工和销售主动接手分开验收。销售已经回复时，AI 只拟稿，避免同一条咨询收到两个答案。','inbox','一条咨询，谁有发送权？','接待模式',
-      [['Autopilot','自动接待','周六可以约外景拍摄吗？','想拍个人照还是家庭照？','AI 可自动回复','先确认服务需求。实时档期仍需销售核实。'],
-       ['转人工','等待销售','能保证日落前一定拍完吗？','我请摄影顾问确认档期和拍摄安排。','AI 暂停发送','告知顾客后，暂停后续自动回复，保留原会话。'],
-       ['人工接手','Copilot 拟稿','我想先和摄影师聊。','建议回复　我来帮您确认摄影师的时间。','等待人工确认','销售已介入。建议稿可编辑，只有人能决定是否发送。']]],
-    ['商业化','我接手积分计费改造，参与编写回复计费公式和测试，负责 Stripe、dLocal 接入，让巴西商家可以用 Pix 付款。','credits','为什么有订单，额度还没到？','计费与支付',
-      [['任务明细','使用记录','整理顾客本周询问的问题','对话分析　／　已完成','查看用量','分清套餐权益、消耗任务和计量单位，方便商家核对。'],
-       ['Pix 结账','等待付款','已选择积分加量包','Pix　／　订单已创建','待支付确认','下单与到账分开。等待支付结果，不能提前增加余额。'],
-       ['到账','权益已更新','支付渠道已确认成功','用量明细　／　加量包入账','已核对','同一笔订单重复通知时只记账一次。示意不发起交易。']]],
-    ['Automation','我把去重范围从整条规则缩到单个帖子。复盘发现，授权后创建规则的改善最明显，但首次实付率没有同步上升。','instagram','同一个人又评论了，还回吗？','触发规则',
-      [['首次问价','匹配开场','海边写真怎么收费？','命中关键词「收费」','开启私信','商家设置首条私信和按钮，顾客决定是否继续。'],
-       ['同帖再问','同一篇帖子','这套写真多少钱？','本帖已有一次开场记录','跳过重复','还在同一条咨询里，不再用开场私信打扰顾客。'],
-       ['新帖再问','不同的帖子','夜景写真也有套餐吗？','新作品　／　独立判断','再次匹配','顾客对另一项服务有新意图。按当前帖子的规则判断。']]],
-    ['Team','我独立设计、开发并推广机构版。授权和注册分开后，运营能看清接入卡点。上线后我验证了多账号跨周使用。','agency','成员加入了，怎么还接不到咨询？','项目工作台',
-      [['注册','海岸影像工作室','品牌运营已加入项目','Instagram　／　尚未授权','发送授权邀请','加入项目只建立成员关系，接待仍需渠道授权。'],
-       ['分发','账号已连接','选择品牌共用的问价模板','已分发　／　等待启用','核对再启用','把通用配置与具体账号分开，避免把其他品牌的帖子带入。'],
-       ['报表','只读分享','品牌方想查看咨询来源','归因数据　／　最近同步状态','查看报表','分享项目范围内的结果，保留更新时间，避免把同步延迟看成流量下跌。']]]
+    ['Inbox','我把顾客要求转人工和销售主动接手分开设计。顾客要求人工时，AI 先告知转接。销售已介入时，AI 只拟稿，避免两边同时回复。','inbox','顾客想找真人，谁来回下一句？','山野露营 · 开启 AI 接待后',
+      [['自动接待','周六租帐篷',
+        ['顾客','周六想租帐篷，怎么订？','incoming'],
+        ['AI · 已发送','请问几个人住呢？','outgoing'],
+        'AI 先问需求','店铺开启了自动接待。AI 先问清帐篷规格，当天库存由店员核实。','顾客要求转人工'],
+       ['转人工','周六租帐篷 · 同一条咨询',
+        ['顾客','双人帐。能转人工查一下周六的库存吗？','incoming'],
+        ['AI · 已发送','好的，我请店员来帮您查。','outgoing'],
+        '暂停自动回复','顾客明确要求人工。AI 发出转接提示后就停下，等待店员接手。','店员接手'],
+       ['人工接手','店员已接手',
+        ['店员 · 已发送','您好，我是阿晴。周六几点来取？','outgoing'],
+        ['顾客','下午四点左右，还有双人帐吗？','incoming'],
+        '店员决定发送','新消息仍交给阿晴。AI 只能为她拟稿，阿晴查过库存再回复。']]],
+    ['商业化','我接手积分计费改造，参与编写回复计费公式和测试，负责 Stripe、dLocal 接入，让巴西商家可以用 Pix 付款。','credits','有了订单，为什么积分还没到账？','山野露营 · 模拟巴西门店加购积分',
+      [['查用量','本期积分已用完',
+        ['最近消耗','AI 完成了本周的顾客咨询分析'],
+        ['可用积分','0 分'],
+        '需要加购','店长从用量明细查到最后一笔消耗。为继续分析新咨询，她决定加购 100 积分。','店长选择 Pix 结账'],
+       ['建订单','积分加量包 · 100 积分',
+        ['店长','打开 Pix 付款码'],
+        ['订单状态','已创建，等待支付确认'],
+        '余额仍为 0','生成付款码只表示订单已创建。支付渠道确认收款后，系统才会增加积分。','模拟 Pix 付款成功'],
+       ['确认到账','积分加量包 · 同一笔订单',
+        ['支付渠道','已确认收款'],
+        ['可用积分','0 分 → 100 分'],
+        '到账 100 分','店长可以继续分析咨询。同一笔订单即使收到两次成功通知，也只入账一次。']]],
+    ['Automation','我把重复评论的判断范围从整条规则缩小到单篇帖子。复盘时，我发现授权后创建规则的比例上升，但首次实付率没有同步上升。','instagram','同一个人又问价，要再发私信吗？','山野露营 · 两篇帖子都设置了关键词「多少钱」',
+      [['首次问价','双人帐篷帖 · 第一次留言',
+        ['顾客小夏 · 评论','双人帐租一天多少钱？','incoming'],
+        ['店铺 · 开场私信','想看双人帐租金吗？点击「看报价」。','outgoing'],
+        '发一次开场','小夏首次在本帖问价，命中「多少钱」。只有她点击「看报价」，店铺才会继续发报价。','小夏在原帖追问'],
+       ['同帖追问','双人帐篷帖 · 第二次留言',
+        ['顾客小夏 · 评论','那租两天多少钱？','incoming'],
+        ['发送记录','这篇帖子已向小夏发过开场私信'],
+        '不重复发送','这条评论也有「多少钱」，但顾客和帖子都没变。店铺只发一次开场私信。','小夏改问家庭帐篷'],
+       ['新帖问价','家庭帐篷帖 · 第一次留言',
+        ['顾客小夏 · 评论','这款家庭帐篷租一天多少钱？','incoming'],
+        ['店铺 · 开场私信','想看家庭帐租金吗？点击「看报价」。','outgoing'],
+        '发送新开场','小夏换了一篇帖子，第一次在这里问价。双人帐帖的发送记录不会挡住家庭帐帖的咨询。']]],
+    ['Team','我独立设计、开发并推广机构版。把成员注册和品牌授权分开显示后，代运营团队能看出该邀请谁加入项目、该请谁连接账号。','agency','运营已加入，为什么收不到私信？','山野露营 · 品牌账号接入',
+      [['成员注册','项目成员与账号权限',
+        ['机构运营','小林通过邀请链接注册，加入山野露营项目'],
+        ['品牌账号','Instagram 尚未连接'],
+        '还缺账号授权','注册让小林进入了项目。要接收店铺私信，她还得向店主发出授权邀请。','店主同意授权'],
+       ['品牌授权','店主收到授权邀请',
+        ['店主','选择山野露营的 Instagram 账号并授权'],
+        ['机构运营','小林看到项目中显示「已连接」'],
+        '可以收私信','现在团队能看到发给山野露营的新私信。店主选择人工接待，AI 不会自动回复。','查看首条顾客私信'],
+       ['收到问价','山野露营 · Instagram 收件箱',
+        ['顾客 · 新私信','周六还有双人帐篷吗？租一天多少钱？','incoming'],
+        ['接待状态','等待店员回复'],
+        '尚未发送回复','小林在团队收件箱看到了这条问价。店员核对租金和周六库存后再答复。']]]
   ];
   let cur=0, ix=0;
   const detail=document.querySelector('#module-detail');
@@ -48,15 +84,27 @@
     if(!i)return;
     if(stage.dataset.study!==String(i)){
       stage.dataset.study=i;
-      stage.innerHTML='<div class="instrument"><span>FLYNN　/　0'+(i+1)+'</span><b>'+name+'</b><span>交互示意</span></div><div class="instrument-inner"><small>'+sub+'</small><h3>'+title+'</h3><div class="mode-pick">'+states.map((s,j)=>'<button data-step="'+j+'">'+s[0]+'</button>').join('')+'</div><div class="view-box" aria-live="polite"></div><button class="advance">切换情境 →</button></div>';
+      stage.innerHTML=`<div class="instrument"><span>FLYNN　/　0${i+1}</span><b>${name}</b><span>模拟体验</span></div>
+        <div class="instrument-inner">
+          <small>${sub}</small><h3>${title}</h3>
+          <div class="mode-pick" role="group" aria-label="查看步骤">
+            ${states.map(([label],j)=>`<button type="button" data-step="${j}"><i aria-hidden="true">${j+1}</i>${label}</button>`).join('')}
+          </div>
+          <div class="view-box" aria-live="polite" aria-atomic="true"></div>
+          <button type="button" class="advance"></button>
+        </div>`;
       stage.querySelectorAll('[data-step]').forEach((b,j)=>b.onclick=()=>paint(i,j));
-      stage.querySelector('.advance').onclick=()=>paint(cur,(ix+1)%3);
+      stage.querySelector('.advance').onclick=()=>paint(cur,(ix+1)%states.length);
     }
-    const [,status,question,answer,badge,why]=states[step];
+    const [,status,first,second,badge,why,next]=states[step];
     stage.querySelectorAll('[data-step]').forEach((b,j)=>b.setAttribute('aria-pressed',j===step));
-    const box=stage.querySelector('.view-box');
-    box.innerHTML='<div class="instrument-log"><span>'+status+'</span><div>'+question+'</div><div>'+answer+'</div></div><div class="instrument-note"><strong>'+badge+'</strong><p>'+why+'</p></div>';
-    stage.querySelector('.advance').textContent=(step===2?'回到起点':'下一步')+'　'+states[(step+1)%3][0]+' →';
+    const entry=([role,body,kind='record'])=>`<div class="${kind}"><b>${role}</b><p>${body}</p></div>`;
+    stage.querySelector('.view-box').innerHTML=`
+      <div class="instrument-log">
+        <span>${status}</span>${entry(first)}${entry(second)}
+      </div>
+      <div class="instrument-note"><strong>${badge}</strong><p>${why}</p></div>`;
+    stage.querySelector('.advance').textContent=next?'下一步　'+next+' →':'从头再看 ↺';
 
   }
   function route(scroll){
