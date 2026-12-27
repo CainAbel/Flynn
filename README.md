@@ -27,9 +27,9 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory public
 - `src/links.json`、`src/player.html`、`src/accounts.html` 分别维护项目参考、无边框竖屏播放器和个人账号。
 - `public/app.js` 实现产品模拟、筛选、单片分享和播放互斥。
 - `public/style.css` 与 `public/portfolio.css` 管理布局、排版及移动端交互。站点尊重系统的减少动画偏好。
-- `src/abilities.py`、`public/abilities.js` 和 `public/abilities.css` 维护[通用能力分层图](https://flynn-works.pages.dev/#skills)和[业务领域索引](https://flynn-works.pages.dev/#industries)。六层六边形玻璃可分别打开详情，标注的案例数允许跨能力引用。同一案例在业务领域只归档一次。
+- `src/abilities.py`、`public/abilities.js` 和 `public/abilities.css` 维护[通用能力雷达图](https://flynn-works.pages.dev/#skills)和[业务领域索引](https://flynn-works.pages.dev/#industries)。雷达图的轴长取关联案例数，中心读数取选中维度的代表项目。案例允许跨能力引用。同一案例在业务领域只归档一次。
 - `public/phone.js` 和 `public/phone.css` 实现 9:16 播放器、手势换片、声音和进度控制。
-- `public/media/films/` 保存网页播放版本。首页和视频专题直接使用三支原比例样片，单片分享跳转到完整片库。
+- `public/media/films/` 保存网页播放版本。首页和视频专题共用同一组原比例样片，单片分享跳转到完整片库。
 
 - `src/review.html`、`public/review.js` 和 `public/review.css` 是纯本地跟进判断演示。用例全部虚构，不连接模型或发送消息。
 
@@ -41,6 +41,6 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory public
 
 ## 交互
 
-- 首页使用 `media/clear.webp` 和 `media/cobalt.webp` 两张无字玻璃材质，每层都是真实链接，支持触控与键盘操作。
+- 六轴雷达使用 `media/prism.webp` 和 `media/crystal-blue.webp`，业务领域使用 `media/clear.webp` 和 `media/cobalt.webp`。每项均可通过触控和键盘操作，也可以独立分享。
 - `src/screening.py` 读取统一的样片清单，`screening.js` 负责选片、说明和单片分享。播放器位于 `src/player.html` 和 `phone.js`。
 - `src/offhours.html`、`offhours.css` 和 `offhours.js` 管理个人账号印样和 minip 交互。内页统一使用 `edition.css` 和 `edition.js`。

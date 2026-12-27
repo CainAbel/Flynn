@@ -9,3 +9,4 @@ node_modules/
 *.log
 art/screen.json
 art/deck.png
+__pycache__/

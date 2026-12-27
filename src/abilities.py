@@ -143,23 +143,92 @@ sectors = [
 def field_for(key):
     return next(s for s in sectors if key in s.cases)
 
+# The radius is a count, the centre is a case result. Never score a person.
+proofs = {
+    'insight': ('+12%', '教务激活率相对提升', '有赞教育 · 线下课履约'),
+    'business': ('5 万', '迁移历史账号', 'Dealism · 积分计费改造'),
+    'ai': ('78%', '客服离线通过率', 'Dealism · 销售 Agent 评测'),
+    'build': ('56%', '同一规则两周均跑通', 'Dealism Team · 接收账号'),
+    'collab': ('2 套', '工会系统移交投用', '工福科技 · 浙江与鄂州'),
+    'growth': ('37%', '开场私信按钮触发率', 'Instagram · 11 月新规则')
+}
+
+def radar():
+    from math import pi, sin, cos, ceil
+    def xy(i,r):
+        return f'{300+sin(i*pi/3)*r:.2f},{270-cos(i*pi/3)*r:.2f}'
+    def hexagon(r):
+        return ' '.join(xy(i,r) for i in range(6))
+
+    labels,spokes,ticks = [],[],[]
+    max_cases = max(len(p.cases) for p in paths)
+    scale = 190 / (5 * ceil(max_cases/5))
+    coords = [xy(i,len(p.cases)*scale) for i,p in enumerate(paths)]
+    profile = ' '.join(coords)
+    pos = [(50,5.7),(90,32.4),(90,67.6),(50,94.3),(10,67.6),(10,32.4)]
+    for i,row in enumerate(paths):
+        value,unit,project = proofs[row.key]
+        selected = ' selected' if i==2 else ''
+        n = len(row.cases)
+        lx,ly = pos[i]
+        labels.append(f"""<a class="axis{selected}" style="left:{lx}%;top:{ly}%" href="#skill-{row.key}" aria-haspopup="dialog"
+            data-i="{i}" data-label="{project}" data-count="{n}" data-result="{value}" data-unit="{unit}"
+            aria-label="{row.title}，{n} 个关联案例，{project}，{unit}{value}">
+            <strong>{row.title}</strong><small>{n} <span>个案例</span></small></a>""")
+        # A four-sided hit area connects both edge midpoints with the axis and centre.
+        area = ' '.join([xy(i,0),xy(i-.5,176),xy(i,214),xy(i+.5,176)])
+        spokes.append(f"""<g class="spoke{selected}" data-beam="{i}">
+           <path class="ray" d="M300,270 L{xy(i,190)}"/>
+           <path class="signal" d="M300,270 L{coords[i]}" pathLength="1"/>
+           <g transform="translate({coords[i]})"><circle class="halo" r="14"/><circle class="pin" r="6.2"/><circle class="dot" r="2.8"/></g>
+           <polygon class="slice" points="{area}"/></g>""")
+        for j in range(21):
+            width = 10 if j==0 else 6 if j%5==0 else 3
+            ticks.append(f'M{xy(i+j/21,204)}L{xy(i+j/21,204+width)}')
+    mesh = ''.join(f'<polygon points="{hexagon(scale*level)}"/>' for level in range(2,round(190/scale)+1,2))
+    v,u,_ = proofs[paths[2].key]
+    return f"""<div id="skill-map" class="optics radar">
+        <svg viewBox="0 0 600 540" class="optical-chart" aria-hidden="true">
+          <defs>
+            <clipPath id="profile"><polygon points="{profile}"/></clipPath>
+            <radialGradient id="specular" gradientUnits="userSpaceOnUse" cx="200" cy="175" r="145">
+              <stop stop-color="white" stop-opacity=".78"/><stop offset=".4" stop-color="#73faff" stop-opacity=".25"/><stop offset="1" stop-color="#006eff" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="indigo"><stop stop-color="#0a0acd"/><stop offset=".42" stop-color="#0d1dfb" stop-opacity=".94"/><stop offset="1" stop-color="#1647fa" stop-opacity="0"/></radialGradient>
+          </defs>
+          <path d="{''.join(ticks)}" class="calibration"/>
+          <image class="prism" href="./media/prism.webp" x="99" y="69" width="402" height="402"/>
+          <g class="blue-print">
+            <polygon points="{profile}" fill="#0a18ef"/>
+            <g clip-path="url(#profile)">
+              <image href="./media/crystal-blue.webp" x="101" y="71" width="398" height="398"/>
+              <polygon points="{profile}" fill="url(#specular)"/>
+            </g>
+            <polygon class="rim" points="{profile}"/>
+          </g>
+          <g class="chart-grid">{mesh}</g>
+          {''.join(spokes)}
+          <ellipse cx="300" cy="270" rx="122" ry="94" fill="url(#indigo)" pointer-events="none"/>
+          <ellipse class="radar-core" cx="300" cy="270" rx="77" ry="50"/>
+        </svg>
+        <div class="focus-proof" aria-hidden="true"><b>{v}</b><span>{u}</span></div>
+        <div class="layers radar-labels">{''.join(labels)}</div>
+        </div>"""
+
 def index():
-    items = []
-    for idx,group in enumerate([paths,sectors]):
-        prefix,kind,area=('field','jacket','field-map') if idx else ('skill','axis','skill-map')
-        plates=''
-        for i,row in enumerate(group):
-            title=row.title
-            plates+=f"""<a class="{kind} facet{' selected' if i==2 else ''}" data-i="{i}" href="#{prefix}-{row.key}" aria-haspopup="dialog"
-                 style="--i:{i}" data-label="{row.context}" data-count="{len(row.cases)}">
-                 <span class="plate" aria-hidden="true"></span>
-                 <span class="legend"><small>0{i+1}</small><strong>{title}</strong><i></i></span></a>"""
-        items.append(f'<div id="{area}" class="optics"{" hidden" if idx else ""}><div class="layers">{plates}</div></div>')
+    plates=''
+    for i,row in enumerate(sectors):
+        plates+=f"""<a class="jacket facet{' selected' if i==2 else ''}" data-i="{i}" href="#field-{row.key}" aria-haspopup="dialog"
+             style="--i:{i}" data-label="{row.context}" data-count="{len(row.cases)}">
+             <span class="plate" aria-hidden="true"></span>
+             <span class="legend"><small>0{i+1}</small><strong>{row.title}</strong><i></i></span></a>"""
     return f"""<div class="cabinet" id="skills">
-      <div class="capline"><div class="mode"><a href="#skills" aria-controls="skill-map" aria-current="true">通用能力</a><a href="#industries" aria-controls="field-map">业务能力</a></div><span id="mode-note">选择一层看案例</span></div>
-      {''.join(items)}
-      <div class="optics-line"><b>03 / 06</b><span>销售 Agent · 多轮对话</span><small>9 个案例</small></div>
+      <div class="capline"><div class="mode"><a href="#skills" aria-controls="skill-map" aria-current="true">通用能力</a><a href="#industries" aria-controls="field-map">业务能力</a></div><span id="mode-note">轴长代表关联案例数</span></div>
+      {radar()}
+      <div id="field-map" class="optics" hidden><div class="layers">{plates}</div></div>
+      <div class="optics-line"><b>03 / 06</b><span>{proofs[paths[2].key][2]}</span><small>{len(paths[2].cases)} 个案例</small></div>
       </div>"""
+
 
 
 def sheet(r,i):

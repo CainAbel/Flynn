@@ -26,45 +26,96 @@
 </div>
 <div class="enter"><a class="primary" href="#skill-ai" aria-haspopup="dialog">看 AI 落地案例</a><a href="./resume/">完整经历与作品</a></div>
 </div><div class="cabinet" id="skills">
-      <div class="capline"><div class="mode"><a href="#skills" aria-controls="skill-map" aria-current="true">通用能力</a><a href="#industries" aria-controls="field-map">业务能力</a></div><span id="mode-note">选择一层看案例</span></div>
-      <div id="skill-map" class="optics"><div class="layers"><a class="axis facet" data-i="0" href="#skill-insight" aria-haspopup="dialog"
-                 style="--i:0" data-label="从配置助手到第一位真实顾客" data-count="9">
-                 <span class="plate" aria-hidden="true"></span>
-                 <span class="legend"><small>01</small><strong>业务洞察</strong><i></i></span></a><a class="axis facet" data-i="1" href="#skill-business" aria-haspopup="dialog"
-                 style="--i:1" data-label="积分计量 · 首订与续费" data-count="9">
-                 <span class="plate" aria-hidden="true"></span>
-                 <span class="legend"><small>02</small><strong>产品决策</strong><i></i></span></a><a class="axis facet selected" data-i="2" href="#skill-ai" aria-haspopup="dialog"
-                 style="--i:2" data-label="销售 Agent · 多轮对话" data-count="9">
-                 <span class="plate" aria-hidden="true"></span>
-                 <span class="legend"><small>03</small><strong>AI 落地</strong><i></i></span></a><a class="axis facet" data-i="3" href="#skill-build" aria-haspopup="dialog"
-                 style="--i:3" data-label="Dealism Team · 从原型到推广" data-count="7">
-                 <span class="plate" aria-hidden="true"></span>
-                 <span class="legend"><small>04</small><strong>独立交付</strong><i></i></span></a><a class="axis facet" data-i="4" href="#skill-collab" aria-haspopup="dialog"
-                 style="--i:4" data-label="工福科技 · 业务评审与交接" data-count="6">
-                 <span class="plate" aria-hidden="true"></span>
-                 <span class="legend"><small>05</small><strong>协作推进</strong><i></i></span></a><a class="axis facet" data-i="5" href="#skill-growth" aria-haspopup="dialog"
-                 style="--i:5" data-label="Instagram · 评论转私信" data-count="8">
-                 <span class="plate" aria-hidden="true"></span>
-                 <span class="legend"><small>06</small><strong>结果复盘</strong><i></i></span></a></div></div><div id="field-map" class="optics" hidden><div class="layers"><a class="jacket facet" data-i="0" href="#field-sales" aria-haspopup="dialog"
-                 style="--i:0" data-label="有赞 ZanAI · Dealism" data-count="9">
-                 <span class="plate" aria-hidden="true"></span>
-                 <span class="legend"><small>01</small><strong>AI 销售与商家 SaaS</strong><i></i></span></a><a class="jacket facet" data-i="1" href="#field-payments" aria-haspopup="dialog"
-                 style="--i:1" data-label="Dealism · Stripe · dLocal · Pix" data-count="2">
-                 <span class="plate" aria-hidden="true"></span>
-                 <span class="legend"><small>02</small><strong>海外订阅与支付</strong><i></i></span></a><a class="jacket facet selected" data-i="2" href="#field-creators" aria-haspopup="dialog"
-                 style="--i:2" data-label="Dealism Team · AIUGC · MakMok" data-count="5">
-                 <span class="plate" aria-hidden="true"></span>
-                 <span class="legend"><small>03</small><strong>达人营销与创作工具</strong><i></i></span></a><a class="jacket facet" data-i="3" href="#field-public" aria-haspopup="dialog"
-                 style="--i:3" data-label="数字浙江 · 工福科技" data-count="5">
-                 <span class="plate" aria-hidden="true"></span>
-                 <span class="legend"><small>04</small><strong>数字政务与工会</strong><i></i></span></a><a class="jacket facet" data-i="4" href="#field-education" aria-haspopup="dialog"
-                 style="--i:4" data-label="高途微师 · 有赞教育" data-count="4">
-                 <span class="plate" aria-hidden="true"></span>
-                 <span class="legend"><small>05</small><strong>教育 SaaS</strong><i></i></span></a><a class="jacket facet" data-i="5" href="#field-media" aria-haspopup="dialog"
-                 style="--i:5" data-label="科大讯飞 · B 站 · 小红书 · 视频号" data-count="3">
-                 <span class="plate" aria-hidden="true"></span>
-                 <span class="legend"><small>06</small><strong>消费内容与个人创作</strong><i></i></span></a></div></div>
-      <div class="optics-line"><b>03 / 06</b><span>销售 Agent · 多轮对话</span><small>9 个案例</small></div>
+      <div class="capline"><div class="mode"><a href="#skills" aria-controls="skill-map" aria-current="true">通用能力</a><a href="#industries" aria-controls="field-map">业务能力</a></div><span id="mode-note">轴长代表关联案例数</span></div>
+      <div id="skill-map" class="optics radar">
+        <svg viewBox="0 0 600 540" class="optical-chart" aria-hidden="true">
+          <defs>
+            <clipPath id="profile"><polygon points="300.00,99.00 448.09,184.50 448.09,355.50 300.00,403.00 201.27,327.00 168.36,194.00"/></clipPath>
+            <radialGradient id="specular" gradientUnits="userSpaceOnUse" cx="200" cy="175" r="145">
+              <stop stop-color="white" stop-opacity=".78"/><stop offset=".4" stop-color="#73faff" stop-opacity=".25"/><stop offset="1" stop-color="#006eff" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="indigo"><stop stop-color="#0a0acd"/><stop offset=".42" stop-color="#0d1dfb" stop-opacity=".94"/><stop offset="1" stop-color="#1647fa" stop-opacity="0"/></radialGradient>
+          </defs>
+          <path d="M300.00,66.00L300.00,56.00M310.17,66.25L310.32,63.26M320.31,67.01L320.61,64.03M330.40,68.28L330.85,65.31M340.42,70.04L341.02,67.10M350.34,72.31L351.82,66.49M360.13,75.06L361.01,72.20M369.77,78.30L370.80,75.48M379.24,82.02L380.41,79.25M388.51,86.20L389.81,83.50M397.56,90.84L400.43,85.57M406.37,95.93L407.94,93.37M414.92,101.45L416.61,98.97M423.18,107.38L424.99,104.99M431.13,113.73L433.06,111.43M438.76,120.46L442.84,116.06M446.04,127.56L448.18,125.46M452.96,135.02L455.20,133.03M459.49,142.81L461.84,140.94M465.64,150.92L468.07,149.17M471.37,159.32L476.41,156.07M476.67,168.00L485.33,163.00M481.53,176.93L484.20,175.56M485.95,186.10L488.68,184.86M489.90,195.47L492.69,194.37M493.38,205.03L496.22,204.07M496.38,214.75L502.15,213.12M498.89,224.61L501.81,223.94M500.90,234.58L503.86,234.05M502.42,244.63L505.39,244.26M503.43,254.76L506.42,254.53M503.94,264.91L509.93,264.76M503.94,275.09L506.94,275.16M503.43,285.24L506.42,285.47M502.42,295.37L505.39,295.74M500.90,305.42L503.86,305.95M498.89,315.39L504.73,316.73M496.38,325.25L499.26,326.06M493.38,334.97L496.22,335.93M489.90,344.53L492.69,345.63M485.95,353.90L488.68,355.14M481.53,363.07L486.87,365.80M476.67,372.00L485.33,377.00M471.37,380.68L473.89,382.31M465.64,389.08L468.07,390.83M459.49,397.19L461.84,399.06M452.96,404.98L455.20,406.97M446.04,412.44L450.33,416.63M438.76,419.54L440.80,421.74M431.13,426.27L433.06,428.57M423.18,432.62L424.99,435.01M414.92,438.55L416.61,441.03M406.37,444.07L409.50,449.19M397.56,449.16L399.00,451.79M388.51,453.80L389.81,456.50M379.24,457.98L380.41,460.75M369.77,461.70L370.80,464.52M360.13,464.94L361.90,470.67M350.34,467.69L351.08,470.60M340.42,469.96L341.02,472.90M330.40,471.72L330.85,474.69M320.31,472.99L320.61,475.97M310.17,473.75L310.47,479.74M300.00,474.00L300.00,484.00M289.83,473.75L289.68,476.74M279.69,472.99L279.39,475.97M269.60,471.72L269.15,474.69M259.58,469.96L258.98,472.90M249.66,467.69L248.18,473.51M239.87,464.94L238.99,467.80M230.23,461.70L229.20,464.52M220.76,457.98L219.59,460.75M211.49,453.80L210.19,456.50M202.44,449.16L199.57,454.43M193.63,444.07L192.06,446.63M185.08,438.55L183.39,441.03M176.82,432.62L175.01,435.01M168.87,426.27L166.94,428.57M161.24,419.54L157.16,423.94M153.96,412.44L151.82,414.54M147.04,404.98L144.80,406.97M140.51,397.19L138.16,399.06M134.36,389.08L131.93,390.83M128.63,380.68L123.59,383.93M123.33,372.00L114.67,377.00M118.47,363.07L115.80,364.44M114.05,353.90L111.32,355.14M110.10,344.53L107.31,345.63M106.62,334.97L103.78,335.93M103.62,325.25L97.85,326.88M101.11,315.39L98.19,316.06M99.10,305.42L96.14,305.95M97.58,295.37L94.61,295.74M96.57,285.24L93.58,285.47M96.06,275.09L90.07,275.24M96.06,264.91L93.06,264.84M96.57,254.76L93.58,254.53M97.58,244.63L94.61,244.26M99.10,234.58L96.14,234.05M101.11,224.61L95.27,223.27M103.62,214.75L100.74,213.94M106.62,205.03L103.78,204.07M110.10,195.47L107.31,194.37M114.05,186.10L111.32,184.86M118.47,176.93L113.13,174.20M123.33,168.00L114.67,163.00M128.63,159.32L126.11,157.69M134.36,150.92L131.93,149.17M140.51,142.81L138.16,140.94M147.04,135.02L144.80,133.03M153.96,127.56L149.67,123.37M161.24,120.46L159.20,118.26M168.87,113.73L166.94,111.43M176.82,107.38L175.01,104.99M185.08,101.45L183.39,98.97M193.63,95.93L190.50,90.81M202.44,90.84L201.00,88.21M211.49,86.20L210.19,83.50M220.76,82.02L219.59,79.25M230.23,78.30L229.20,75.48M239.87,75.06L238.10,69.33M249.66,72.31L248.92,69.40M259.58,70.04L258.98,67.10M269.60,68.28L269.15,65.31M279.69,67.01L279.39,64.03M289.83,66.25L289.53,60.26" class="calibration"/>
+          <image class="prism" href="./media/prism.webp" x="99" y="69" width="402" height="402"/>
+          <g class="blue-print">
+            <polygon points="300.00,99.00 448.09,184.50 448.09,355.50 300.00,403.00 201.27,327.00 168.36,194.00" fill="#0a18ef"/>
+            <g clip-path="url(#profile)">
+              <image href="./media/crystal-blue.webp" x="101" y="71" width="398" height="398"/>
+              <polygon points="300.00,99.00 448.09,184.50 448.09,355.50 300.00,403.00 201.27,327.00 168.36,194.00" fill="url(#specular)"/>
+            </g>
+            <polygon class="rim" points="300.00,99.00 448.09,184.50 448.09,355.50 300.00,403.00 201.27,327.00 168.36,194.00"/>
+          </g>
+          <g class="chart-grid"><polygon points="300.00,232.00 332.91,251.00 332.91,289.00 300.00,308.00 267.09,289.00 267.09,251.00"/><polygon points="300.00,194.00 365.82,232.00 365.82,308.00 300.00,346.00 234.18,308.00 234.18,232.00"/><polygon points="300.00,156.00 398.73,213.00 398.73,327.00 300.00,384.00 201.27,327.00 201.27,213.00"/><polygon points="300.00,118.00 431.64,194.00 431.64,346.00 300.00,422.00 168.36,346.00 168.36,194.00"/><polygon points="300.00,80.00 464.54,175.00 464.54,365.00 300.00,460.00 135.46,365.00 135.46,175.00"/></g>
+          <g class="spoke" data-beam="0">
+           <path class="ray" d="M300,270 L300.00,80.00"/>
+           <path class="signal" d="M300,270 L300.00,99.00" pathLength="1"/>
+           <g transform="translate(300.00,99.00)"><circle class="halo" r="14"/><circle class="pin" r="6.2"/><circle class="dot" r="2.8"/></g>
+           <polygon class="slice" points="300.00,270.00 212.00,117.58 300.00,56.00 388.00,117.58"/></g><g class="spoke" data-beam="1">
+           <path class="ray" d="M300,270 L464.54,175.00"/>
+           <path class="signal" d="M300,270 L448.09,184.50" pathLength="1"/>
+           <g transform="translate(448.09,184.50)"><circle class="halo" r="14"/><circle class="pin" r="6.2"/><circle class="dot" r="2.8"/></g>
+           <polygon class="slice" points="300.00,270.00 388.00,117.58 485.33,163.00 476.00,270.00"/></g><g class="spoke selected" data-beam="2">
+           <path class="ray" d="M300,270 L464.54,365.00"/>
+           <path class="signal" d="M300,270 L448.09,355.50" pathLength="1"/>
+           <g transform="translate(448.09,355.50)"><circle class="halo" r="14"/><circle class="pin" r="6.2"/><circle class="dot" r="2.8"/></g>
+           <polygon class="slice" points="300.00,270.00 476.00,270.00 485.33,377.00 388.00,422.42"/></g><g class="spoke" data-beam="3">
+           <path class="ray" d="M300,270 L300.00,460.00"/>
+           <path class="signal" d="M300,270 L300.00,403.00" pathLength="1"/>
+           <g transform="translate(300.00,403.00)"><circle class="halo" r="14"/><circle class="pin" r="6.2"/><circle class="dot" r="2.8"/></g>
+           <polygon class="slice" points="300.00,270.00 388.00,422.42 300.00,484.00 212.00,422.42"/></g><g class="spoke" data-beam="4">
+           <path class="ray" d="M300,270 L135.46,365.00"/>
+           <path class="signal" d="M300,270 L201.27,327.00" pathLength="1"/>
+           <g transform="translate(201.27,327.00)"><circle class="halo" r="14"/><circle class="pin" r="6.2"/><circle class="dot" r="2.8"/></g>
+           <polygon class="slice" points="300.00,270.00 212.00,422.42 114.67,377.00 124.00,270.00"/></g><g class="spoke" data-beam="5">
+           <path class="ray" d="M300,270 L135.46,175.00"/>
+           <path class="signal" d="M300,270 L168.36,194.00" pathLength="1"/>
+           <g transform="translate(168.36,194.00)"><circle class="halo" r="14"/><circle class="pin" r="6.2"/><circle class="dot" r="2.8"/></g>
+           <polygon class="slice" points="300.00,270.00 124.00,270.00 114.67,163.00 212.00,117.58"/></g>
+          <ellipse cx="300" cy="270" rx="122" ry="94" fill="url(#indigo)" pointer-events="none"/>
+          <ellipse class="radar-core" cx="300" cy="270" rx="77" ry="50"/>
+        </svg>
+        <div class="focus-proof" aria-hidden="true"><b>78%</b><span>客服离线通过率</span></div>
+        <div class="layers radar-labels"><a class="axis" style="left:50%;top:5.7%" href="#skill-insight" aria-haspopup="dialog"
+            data-i="0" data-label="有赞教育 · 线下课履约" data-count="9" data-result="+12%" data-unit="教务激活率相对提升"
+            aria-label="业务洞察，9 个关联案例，有赞教育 · 线下课履约，教务激活率相对提升+12%">
+            <strong>业务洞察</strong><small>9 <span>个案例</span></small></a><a class="axis" style="left:90%;top:32.4%" href="#skill-business" aria-haspopup="dialog"
+            data-i="1" data-label="Dealism · 积分计费改造" data-count="9" data-result="5 万" data-unit="迁移历史账号"
+            aria-label="产品决策，9 个关联案例，Dealism · 积分计费改造，迁移历史账号5 万">
+            <strong>产品决策</strong><small>9 <span>个案例</span></small></a><a class="axis selected" style="left:90%;top:67.6%" href="#skill-ai" aria-haspopup="dialog"
+            data-i="2" data-label="Dealism · 销售 Agent 评测" data-count="9" data-result="78%" data-unit="客服离线通过率"
+            aria-label="AI 落地，9 个关联案例，Dealism · 销售 Agent 评测，客服离线通过率78%">
+            <strong>AI 落地</strong><small>9 <span>个案例</span></small></a><a class="axis" style="left:50%;top:94.3%" href="#skill-build" aria-haspopup="dialog"
+            data-i="3" data-label="Dealism Team · 接收账号" data-count="7" data-result="56%" data-unit="同一规则两周均跑通"
+            aria-label="独立交付，7 个关联案例，Dealism Team · 接收账号，同一规则两周均跑通56%">
+            <strong>独立交付</strong><small>7 <span>个案例</span></small></a><a class="axis" style="left:10%;top:67.6%" href="#skill-collab" aria-haspopup="dialog"
+            data-i="4" data-label="工福科技 · 浙江与鄂州" data-count="6" data-result="2 套" data-unit="工会系统移交投用"
+            aria-label="协作推进，6 个关联案例，工福科技 · 浙江与鄂州，工会系统移交投用2 套">
+            <strong>协作推进</strong><small>6 <span>个案例</span></small></a><a class="axis" style="left:10%;top:32.4%" href="#skill-growth" aria-haspopup="dialog"
+            data-i="5" data-label="Instagram · 11 月新规则" data-count="8" data-result="37%" data-unit="开场私信按钮触发率"
+            aria-label="结果复盘，8 个关联案例，Instagram · 11 月新规则，开场私信按钮触发率37%">
+            <strong>结果复盘</strong><small>8 <span>个案例</span></small></a></div>
+        </div>
+      <div id="field-map" class="optics" hidden><div class="layers"><a class="jacket facet" data-i="0" href="#field-sales" aria-haspopup="dialog"
+             style="--i:0" data-label="有赞 ZanAI · Dealism" data-count="9">
+             <span class="plate" aria-hidden="true"></span>
+             <span class="legend"><small>01</small><strong>AI 销售与商家 SaaS</strong><i></i></span></a><a class="jacket facet" data-i="1" href="#field-payments" aria-haspopup="dialog"
+             style="--i:1" data-label="Dealism · Stripe · dLocal · Pix" data-count="2">
+             <span class="plate" aria-hidden="true"></span>
+             <span class="legend"><small>02</small><strong>海外订阅与支付</strong><i></i></span></a><a class="jacket facet selected" data-i="2" href="#field-creators" aria-haspopup="dialog"
+             style="--i:2" data-label="Dealism Team · AIUGC · MakMok" data-count="5">
+             <span class="plate" aria-hidden="true"></span>
+             <span class="legend"><small>03</small><strong>达人营销与创作工具</strong><i></i></span></a><a class="jacket facet" data-i="3" href="#field-public" aria-haspopup="dialog"
+             style="--i:3" data-label="数字浙江 · 工福科技" data-count="5">
+             <span class="plate" aria-hidden="true"></span>
+             <span class="legend"><small>04</small><strong>数字政务与工会</strong><i></i></span></a><a class="jacket facet" data-i="4" href="#field-education" aria-haspopup="dialog"
+             style="--i:4" data-label="高途微师 · 有赞教育" data-count="4">
+             <span class="plate" aria-hidden="true"></span>
+             <span class="legend"><small>05</small><strong>教育 SaaS</strong><i></i></span></a><a class="jacket facet" data-i="5" href="#field-media" aria-haspopup="dialog"
+             style="--i:5" data-label="科大讯飞 · B 站 · 小红书 · 视频号" data-count="3">
+             <span class="plate" aria-hidden="true"></span>
+             <span class="legend"><small>06</small><strong>消费内容与个人创作</strong><i></i></span></a></div></div>
+      <div class="optics-line"><b>03 / 06</b><span>Dealism · 销售 Agent 评测</span><small>9 个案例</small></div>
       </div></section>
 <dialog class="folio" id="folio" aria-label="能力与作品">
        <div class="folio-tools"><div class="quick-pick" aria-label="切换通用能力"><a href="#skill-insight">洞察</a><a href="#skill-business">决策</a><a href="#skill-ai">AI 落地</a><a href="#skill-build">交付</a><a href="#skill-collab">协作</a><a href="#skill-growth">复盘</a></div><div class="quick-pick" aria-label="切换业务领域" hidden><a href="#field-sales">AI 销售</a><a href="#field-payments">支付</a><a href="#field-creators">营销</a><a href="#field-public">政务</a><a href="#field-education">教育</a><a href="#field-media">内容</a></div><button class="share-skill">复制链接</button>
