@@ -94,8 +94,56 @@
  .cvmain .record .refs a{min-height:20px}
 }
 
-.scope-line{display:flex;align-items:baseline;gap:8px 18px;flex-wrap:wrap;padding:14px 18px;background:#eef3fa;margin:0 0 18px;border-radius:4px}
-.scope-line strong{font-size:16px;color:#193b8d;line-height:1.5}
-.scope-line span{font-size:14px;line-height:1.6;color:#435475}
-@media(max-width:760px){.scope-line{padding:12px 14px;gap:4px}.scope-line span{width:100%;font-size:13px}}
-@media print{.scope-line{margin:0;padding:5px 0}.scope-line strong,.scope-line span{font-size:10pt}}
+/* Results belong to the summary; detail explains what was measured. */
+.cvhero .projects-five strong,.cvhero .projects-five span{display:block}
+.cvhero .projects-five strong{font-size:clamp(17px,1.55vw,23px);color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+.cvhero .projects-five span{font-size:13px;color:#465062}
+.cvhero .projects-five a{padding-bottom:6px}
+.read-note{font-size:13px;line-height:1.6;margin-top:14px;color:#596071}
+.headline-result{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 13px;margin-top:12px;font-variant-numeric:tabular-nums}
+.headline-result strong{font-size:20px;letter-spacing:-.03em;color:#183dbb;line-height:1.5}
+.headline-result span{font-size:14px;color:#414c62;line-height:1.6}
+.toggle-label{font-size:13px;margin-top:10px;color:#515e77}
+.record-detail summary:hover .toggle-label{color:var(--blue)}
+.cvmain .scope-line{background:#edf1fb;padding:17px 21px 15px;margin:17px 0 20px;border-left:3px solid #2345c3}
+.cvmain .scope-line b{display:block;font-size:14px;color:#183ba4;margin-bottom:6px}
+.cvmain .scope-line p{font-size:16px;line-height:1.8;color:#1b2b49;margin:0 0 8px}
+.cvmain .scope-line small{display:block;font-weight:400;line-height:1.65;font-size:13px;color:#485b79}
+.scope-line table{width:100%;margin:6px 0 13px;table-layout:fixed;text-align:right;border-collapse:collapse;font-size:15px;line-height:1.55;font-variant-numeric:tabular-nums;color:#1b2b49}
+.scope-line th,.scope-line td{padding:8px 0;vertical-align:middle;border-bottom:1px solid #cbd5e8}
+.scope-line th:first-child{text-align:left;width:38%}
+.scope-line tbody th{font-weight:500}
+.scope-line thead th{color:#435576;font-weight:600;font-size:14px}
+.scope-line tbody td:last-child{font-weight:660;color:#163db6}
+@media(min-width:761px) and (max-width:1060px){
+ .cvpage .cvhero .projects-five{grid-template-columns:repeat(3,1fr);gap:12px}
+}
+@media(max-width:760px){
+ .cvpage .cvhero .projects-five{display:block}
+ .cvpage .cvhero .projects-five a{grid-template-columns:38% 1fr;gap:1px 4px;padding:9px 0;border-bottom:1px solid #d9dbd6}
+ .cvhero .projects-five a b{grid-row:1/3}
+ .cvhero .projects-five strong{font-size:16px;line-height:1.35}
+ .cvhero .projects-five span{font-size:12px;line-height:1.5}
+ .read-note{font-size:12px}
+ .headline-result{gap:2px 10px}
+ .headline-result strong{font-size:18px}
+ .headline-result span{font-size:13px}
+ .cvmain .scope-line{padding:13px 14px}
+ .cvmain .scope-line p{font-size:15px}
+ .cvmain .scope-line small{font-size:12px}
+ .scope-line table,.scope-line thead th{font-size:13px}
+ .scope-line th:first-child{width:35%}
+}
+@media(max-width:360px){
+ .cvpage .cvhero .projects-five a b{font-size:13px}
+ .scope-line table,.scope-line thead th{font-size:12px}
+ .cvmain .scope-line{padding-inline:10px}
+}
+@media print{
+ .read-note{display:none}
+ .cvmain .scope-line{margin:5px 0;padding:4px 10px;break-inside:avoid}
+ .cvmain .scope-line p,.cvmain .scope-line small,.scope-line table,.scope-line thead th,.headline-result span{font-size:9pt!important;line-height:1.45}
+ .headline-result strong{font-size:11pt}
+ .scope-line th,.scope-line td{padding:3px 0}
+ .headline-result,.scope-line table{margin:4px 0}
+}

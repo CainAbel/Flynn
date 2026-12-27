@@ -22,7 +22,7 @@ studies=[
      [('业务问题 · 试用到付费','用完额度，商家得到了什么？','一家店把额度花在导入资料上，另一家用它接待了顾客。两家都用完了额度，续用的理由却不同。','比较两种方案'),
       ('我的取舍 · 成本与购买意愿','只需要自动接待的商家，该怎么买？','降低门槛能吸引价格敏感的商家。但对还没接到顾客的人，降价也没有回答“为什么值得买”。','看实际落地'),
       ('实际交付 · 计量与迁移','保留订阅，重做任务计量','我设计用量明细和旧权益迁移，参与改写回复扣费公式并测试上下限。把基础接待单独售卖，是我提出的方案。','核对经营结果'),
-      ('结果复盘 · 迁移前后','商家更愿意付费了吗？','按注册月比较，新客两周内首次订阅比例接近。试用消耗增加，没有转化为持续的付费增长。','重新体验')])
+      ('结果复盘 · 迁移前后','商家更愿意付费了吗？','7 月和 9 月外部注册账号的两周首订实付率均约 0.5%。试用消耗增加，首订率基本持平。','重新体验')])
 ]
 
 def render(ext):
@@ -43,8 +43,8 @@ def render(ext):
             if key=='billing' and i in (1,3):
                 options=[('全面降价',why),('按需求拆分','我测算了各项任务的成本。基础接待有降价空间，分析和跟进成本较高。我建议让只需接待的商家单独买。')] if i==1 else [
                     ('付费转化',why),
-                    ('首次续费','单渠道月付样本中，整体续扣上升，但老订阅占比也高了。只看新订阅第一次续费，两期差距很小。'),
-                    ('净收款','按月扣除退款后，两种货币的订阅净收款走势相反。扩大统计范围后，局部增长也消失了。') ]
+                    ('首次续费','单渠道月付整体续扣约 44% → 58%，但老订阅占比也升高了。首次续扣约 50% → 52%。'),
+                    ('净收款','9 月对比 7 月，外部账号两种货币的订阅净收款走势相反。雷亚尔约增 9%，美元约降 50%。') ]
                 switches=''.join(f'<button type="button" aria-pressed="{str(j==0).lower()}" data-reading="{note}">{label}</button>' for j,(label,note) in enumerate(options))
                 body=f'<div class="use-case"><strong>{event}</strong><div role="group" aria-label="{role}">{switches}</div><p aria-live="polite">{why}</p></div>'
             frames+=f'<section data-frame="{i}" data-go="{action}"{" hidden" if i else ""}><div class="role-line"><b>{role}</b><small>{i+1} / {len(steps)}</small></div>{body}</section>'
@@ -53,7 +53,7 @@ def render(ext):
         <div class="file-byline"><b>{product}</b><button type="button" class="sequence" aria-pressed="false">自动演示</button></div>
         <h3>{title}</h3><p>{text}</p>
         <div class="simulation" data-topic="{key}">
-          <div class="scenery"><span>{identity}</span><small>{"业务复盘 · 场景示意" if key=="billing" else "模拟体验"}</small></div>
+          <div class="scenery"><span>{identity}</span><small>{"脱敏复盘 · 场景示意" if key=="billing" else "模拟体验"}</small></div>
           <div class="scenes" aria-live="polite">{frames}</div>
           <div class="scene-controls"><button type="button" class="back-step" disabled>上一步</button><button type="button" class="go-step"><span>{steps[0][3]}</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
         </div><p>{outcome}</p>

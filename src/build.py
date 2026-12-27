@@ -26,7 +26,7 @@ build = f'''<section id="build" class="engineering"><div class="wrap">
 <div class="devgrid"><div class="devcopy"><h3>达人越来越多，机构怎样保证每个账号都接得住问价？</h3>
 <p>同一场品牌推广，达人发布的内容各不相同。逐个配置耗时，整套照搬又容易发错话术。我把品牌共用的销售目标、商品资料和接待规则放在项目里，批量分发后，由各账号核对自己的帖子和开场白。</p>
 <p>2026 年 8 月起，我复用 Dealism 的渠道授权与消息服务，独立完成原型、产品设计、前后端开发、维护与推广演示。机构可反复邀请新达人。品牌方通过只读报告比较每篇内容的私信和点击，无需获得运营权限。</p>
-<p><b>如何验证交付有效</b>　我把下发批次、接收账号和规则执行记录对应起来，确认同一批账号在后续两周都在运行下发的规则。我还修正了访问来源的重复计数，分别展示链接点击和站点访问。</p><div class="refs">{ext('team','Team 产品页')}{ext('manual','实际使用指南')}</div></div>
+<p><b>如何验证交付有效</b>　我把下发批次、接收账号和规则执行记录对应起来，在下发成功且观察满两周的接收账号里，约 56% 两周都跑通了同一条规则。我还修正了访问来源的重复计数，分别展示链接点击和站点访问。</p><div class="refs"><a href="../resume/#cv-agency">看使用数据 ↗</a><a href="../resume/#cv-attribution">协作和付费复盘 ↗</a>{ext('team','Team 产品页')}{ext('manual','实际使用指南')}</div></div>
 <div class="workbench"><aside>FLOW PREVIEW　/　模拟项目</aside><h3>山野露营 · 达人活动</h3>
 <div id="flow" aria-live="polite"></div><div class="flow-buttons"><button id="step" type="button">生成邀请</button><button id="reset" type="button">重新体验</button></div></div>
 </div>
@@ -51,7 +51,7 @@ def card(i,t):
     <strong>{title}</strong><small>{style} · {lang}</small></button>'''
 gallery=f'''<section id="films" class="films"><div class="wrap">
 {heading('MAKMOK　/　CODE TO VIDEO','用代码拍短片','11 支样片，三种语言。点击海报，直接观看有声版。')}
-<p class="filmdesc">我为 MakMok 提供 Code to Video 样片和配套制作工作流。以多语种版本为例，我保留角色动作和镜头，替换配音，再按语速调整字幕和镜头时长。</p>
+<p class="filmdesc">我为 MakMok 提供 Code to Video 样片和配套制作工作流。以多语种版本为例，我保留角色动作和镜头，替换配音，再按语速调整字幕和镜头时长。</p><div class="refs"><a href="../resume/#cv-makmok">看镜头与工作流拆解 ↗</a><a href="../resume/#cv-studio">另看 AIUGC 开发 ↗</a></div>
 <div class="filters" aria-label="按画风筛选">{''.join(f'<button aria-pressed="{str(i==0).lower()}">{label}</button>' for i,label in enumerate(['全部','动态漫画','三维模拟','二维卡通','低多边形','三维叙事']))}</div>
 <div class="shelf">{''.join(card(i,t) for i,t in enumerate(films))}</div>
 </div></section>
@@ -64,11 +64,11 @@ gallery=f'''<section id="films" class="films"><div class="wrap">
 gov=f'''<section id="gov" class="wrap public-work">
 {heading('PUBLIC SERVICES','把审查规则做成可用的工具','数字浙江 · 工福科技')}
 <div class="publicgrid"><div><h3>从一份文件，到一条可核查的疑点</h3>
-<p>基层审查人员需要知道哪一条规定可能存在问题，还要能找回判断依据。我把备案审查指引拆成审查事项，通过检索增强生成（RAG）匹配依据，再让模型对照原文给出疑点，留给审查人员复核。</p>
-<div class="refs">{ext('rd','人大会议报道')}{ext('rdnews','浙江在线')}</div></div>
+<p>基层审查人员需要知道哪一条规定可能存在问题，还要能找回判断依据。我把备案审查指引拆成审查事项，通过检索增强生成（RAG）匹配依据，再让模型对照原文给出疑点，留给审查人员复核。一期重点模块中，约半数事项达到目标，达标事项的审查精准率约 70%。</p>
+<div class="refs"><a href="../resume/#cv-review-ai">看验收结果 ↗</a>{ext('rd','人大会议报道')}{ext('rdnews','浙江在线')}</div></div>
 <div class="filedemo"><small>审查示意　/　虚构文件</small><blockquote>“申请人须在本地设立分支机构。”</blockquote><button id="audit" aria-expanded="false" aria-controls="review">查看疑点与复核步骤　＋</button><p id="review" hidden>定位到“本地设立”这一条件。先检索适用的准入规定，再核对文件的适用对象、上位依据和例外情形。系统保留原句和疑点，交由审查人员判断。</p></div></div>
-<div class="government-row"><h3>全域数字法治监督</h3><p>独立负责监督应用建设，从信访和政策文件中筛选线索，向业务处室汇报并组织全省培训。公开报道介绍了该应用与其他省级系统的协作。</p>{ext('court','浙江省检察院报道')}</div>
-<div class="government-row"><h3>浙江数字工会</h3><p>为浙江省、鄂州市总工会设计组织、会员和权限体系，重构审批流程并负责培训交付。在微信中搜索「浙江数字工会」可查看小程序。</p><div class="refs">{ext('union','省总工会案例')}{ext('zjapp','小程序入口说明')}</div></div>
+<div class="government-row"><h3>全域数字法治监督</h3><p>独立负责监督应用建设，从信访和政策文件中筛选线索，向业务处室汇报并组织全省培训。公开报道介绍了该应用与其他省级系统的协作。</p><div class="refs"><a href="../resume/#cv-supervision">看监督案例 ↗</a>{ext('court','浙江省检察院报道')}</div></div>
+<div class="government-row"><h3>浙江数字工会</h3><p>为浙江省、鄂州市总工会设计组织、会员和权限体系，重构审批流程并负责培训交付。在微信中搜索「浙江数字工会」可查看小程序。</p><div class="refs"><a href="../resume/#cv-permissions">看权限设计 ↗</a><a href="../resume/#cv-delivery">看两地交付 ↗</a>{ext('union','省总工会案例')}{ext('zjapp','小程序入口说明')}</div></div>
 </section>'''
 sections={'projects':projects,'build':build,'films':gallery,'gov':gov,'channel':(src/'accounts.html').read_text()}
 player=(src/'player.html').read_text()
@@ -99,9 +99,9 @@ for route,(label,role,tagline,about,cta,order) in routes.items():
         return f'../{folder}/#{target}'
     focus={
         'product':[('case6','Agent 评测','转人工越积极，客服效果就越好吗？'),('build','独立交付','接入多个账号后，机构还在用吗？'),('metrics','转化分析','更多人进入收银台，为何付费没变？')],
-        'build':[('build','独立开发','从达人授权到品牌复盘'),('case5','找到客户','筛选经营场景，自动跟进'),('case2','商业化','追踪首订、续费和净收款')],
-        'video':[('films','11 支样片','5 种画风，3 种语言'),('case3','AIUGC 工具','数字人制作与多语种预览'),('channel','个人账号','小红书 30 天曝光超 70 万')],
-        'gov':[('gov','智能审查','将文件疑点和原始依据关联'),('job-zhejiang','法治监督','从问题线索到全省培训'),('job-union','数字工会','如何设计跨层级的审批权限')]
+        'build':[('build','独立开发','从达人授权到品牌复盘'),('cv-agency','实际使用','约 56% 接收账号跨周运行同一规则'),('cv-attribution','商业验证','哪些记录能证明协作与付费？')],
+        'video':[('films','11 支样片','5 种画风，3 种语言'),('cv-studio','AIUGC 工具','数字人制作与多语种预览'),('channel','个人账号','小红书 30 天曝光超 70 万')],
+        'gov':[('gov','智能审查','将文件疑点和原始依据关联'),('cv-supervision','法治监督','从问题线索到全省培训'),('cv-permissions','数字工会','如何设计跨层级的审批权限')]
     }[view]
     proof=''.join(f'<a href="{destination(target)}"><small>0{i}</small><b>{name}</b><span>{desc}</span></a>' for i,(target,name,desc) in enumerate(focus,1))
     if route=='product':
@@ -155,9 +155,15 @@ page.write_text(f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8
 <div class="wrap cvhero"><small class="caption">项目档案　 /　杭州　 /　7 段经历　·　25 个工作案例</small>
 <h1>Flynn <em>左逸飞</em></h1><h2>AI 产品经理 · 出海 SaaS 与独立开发</h2>
 <p>八年多的产品经历，从消费订购、教育 SaaS、数字工会和政务 AI，到有赞 ZanAI 和交易哲学。我在 Dealism 负责销售 Agent、自动化和商业化，独立开发并推广 Team 版。</p>
-<div class="cvproof projects-five"><a href="#cv-agent"><b>Agent ↘</b>商家如何验证报价</a><a href="#cv-inbox"><b>Inbox ↘</b>人和 AI 谁来接手</a><a href="#cv-credits"><b>商业化 ↘</b>用量上涨，首订持平</a><a href="#cv-instagram"><b>Automation ↘</b>从创建到次周运行</a><a href="#cv-agency"><b>Team ↘</b>规则下发后谁在用</a></div>
+<div class="cvproof projects-five">
+<a href="#cv-benchmark"><b>Agent 评测 ↘</b><strong>约 60% → 78%</strong><span>客服离线通过率</span></a>
+<a href="#cv-inbox"><b>Inbox ↘</b><strong>约 14% → 20%</strong><span>注册当日激活率</span></a>
+<a href="#cv-credits"><b>商业化 ↘</b><strong>约 44% → 58%</strong><span>单渠道月付整体续扣率，首订持平</span></a>
+<a href="#cv-instagram"><b>Automation ↘</b><strong>提高约 14 个百分点</strong><span>新账号首周激活率</span></a>
+<a href="#cv-agency"><b>Team ↘</b><strong>约 56%</strong><span>接收账号跨周运行同一规则</span></a></div>
+<div class="read-note">数字已取整。点开案例可查看统计范围、比较对象和时间。</div>
 </div></div>
 <main id="directory" class="wrap cvgrid"><aside><div class="cvindex"><span class="caption">INDEX　/　履历目录</span>{toc}<a href="#creative"><time>＋</time>个人作品</a><button id="print-cv">打印履历</button><a href="#home">回到顶部 ↑</a></div></aside>
 <div class="cvmain"><div class="archive-bar"><div><b>项目经历</b><span>25 个工作案例 · 3 项个人实践</span></div><button id="expand-all" aria-expanded="false">全部展开 ＋</button></div>{career.render(ext, True)}
-<p class="cvnote">职责与决策由我本人陈述，公开报道用于核对项目背景。情境示例经过改写。公司项目展示交付与验证结论，个人账号数据按平台记录取整。</p></div>
+<p class="cvnote">职责与决策由我本人陈述，公开报道用于核对项目背景。情境示例经过改写。业务数据与个人账号数据按各自的时间和样本范围取整，交互演示所用虚构数据单独标注。</p></div>
 </main><footer><div class="wrap"><a href="../">Flynn · 作品首页</a><a href="#home">回到顶部 ↑</a></div></footer></body></html>''')

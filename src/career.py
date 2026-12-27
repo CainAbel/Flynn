@@ -1,4 +1,5 @@
-"""Public work examples. Private performance records live outside this repository."""
+"""Narrative, examples and public, rounded evidence for the case archive."""
+from results import results, reflections, evidence
 from typing import NamedTuple
 
 jobs = [
@@ -31,7 +32,7 @@ work = {
       '我用 Figma 设计两端的配置与试聊。PC 端可以对照知识来源边配边问，App 先收集经营目标和必要资料，允许稍后补充。试聊后提供继续测试和连接渠道两个出口。',
       '接待示例','顾客问租帐篷多少钱。先确认人数、日期，再按店内价目表报价。对方要求预留时，把已确认的规格和取货时间一起交给销售核库存，避免顾客再说一遍。',
       '我把配置助手里的消息和面向顾客的对话分开统计。已授权但没有接待时，再查是否有来信、是否开启回复、任务是否执行成功。',
-      (('#module-agent','体验接待流程'),('agent','销售 Agent 官网'),('#cv-knowledge','知识校验'))),
+      (('#module-agent','体验接待流程'),('agent','销售 Agent 官网'),('#cv-knowledge','知识校验'),('#cv-benchmark','看评测结果'))),
  Case('knowledge','知识库 · 试聊校验','品牌活动能不能当作这家店的报价依据？',
       '流失回访让我调整了优先级。我建议先解决商品归属、报价依据与转接，再扩大自主学习范围。',
       '商家反馈过错价和答出别家商品的问题。我把试聊原问、模型引用内容、商家配置和转人工原因放在一起看，发现资料丰富的店也可能缺少最关键的价格和适用条件。',
@@ -73,7 +74,7 @@ work = {
       '我测算基础接待、批量分析和老客跟进的成本，建议基础接待可单独购买。实际交付保留订阅，设计用量明细和旧权益迁移，参与改写回复扣费公式、测试边界。7 月调整系数，8 月分批迁移。',
       '试用路径示例','两家店同时用完额度，一家只导入了资料，另一家已经接到顾客。我把第一次生成面向顾客的回复单独标出来，再看商家是否进入付费页、完成首订。',
       '我对比迁移前后的注册组与单渠道月付样本。整体续扣上升时，老订阅占比也在上升。按币种看净收款方向不同。下一步会测试把有效咨询和余额一起展示，追踪实付、退款和首次续费。',
-      (('#module-billing','体验计量取舍'),('#case2','核对经营结果'),('credits','官方积分说明'),('pricing','用量估算'))),
+      (('#module-billing','体验计量取舍'),('#case2','核对经营结果'),('#cv-payments','巴西本地支付'),('credits','官方积分说明'),('pricing','用量估算'))),
  Case('payments','支付 · Stripe、dLocal 与 Pix','一笔款收到之后，权益何时生效？',
       '我负责 Stripe 和 dLocal 接入，支持巴西用户使用 Pix 付款，并梳理订阅取消、宽限、暂停与恢复。',
       '接入本地支付时，原有的绑卡试用路径不能直接套用。用户需要知道这次是否付款、下次何时扣款，以及当前权益可以使用多久。',
@@ -87,21 +88,21 @@ work = {
       '我改为同账号、同访客、同帖只开场一次。普通留言不占用机会，多条规则同时命中时只选范围更具体的一条。顾客点按钮后继续跟进，自然回复交给销售 Agent 或 Inbox。',
       '规则示例','一位顾客上周在婚摄作品下问报价，今天又在毕业照帖子下问价。虽然共用模板，两次咨询对应不同服务。新帖重新判断，同一帖子重复留言则不再打扰。',
       '我用 SQL 对照外部新注册账号的授权、创建、首次执行和次周运行。改善集中在授权后建规则。要继续追到付费，需要同时核对有效咨询与结账流失。',
-      (('#module-automation','试评论转私信'),('#metrics','漏斗演示'),('ig','产品功能'),('safety','触达规则'))),
+      (('#module-automation','试评论转私信'),('#metrics','漏斗演示'),('#cv-outreach','推广与获客'),('ig','产品功能'),('safety','触达规则'))),
  Case('outreach','Automation · 运维与推广','从失败日报到每天筛选重点商家',
       '我开发了失败日报和有条件的批量重试，也搭建了按经营场景筛客、查重和发邮件的每日流程。',
       '热门帖子可能产生密集咨询。运营既需要看失败集中在哪些账号，也要避免重复发送。推广时，只有粉丝规模无法判断商家是否真的需要 AI 销售。',
-      '我按渠道、动作和错误类型拆失败次数与受影响账号，重试前重新核对状态。用飞书多维表格记录粉丝过万、品类匹配或面向本地服务的候选账号，再看问价和预约需求，按语言查重发信。',
+      '我按渠道、动作和错误类型拆分失败次数和受影响账号，重试前复核状态。推广时，每天从粉丝过万的账号里选出适合 AI 销售或提供本地服务的商家，结合问价和预约需求，用飞书多维表格查重，按语言自动发信。',
       '操作示例','如果一名商家多次失败，故障次数很高，影响范围却可能很小。上一条消息只缺渠道确认时，先查回执再决定是否重试，防止顾客收到重复回复。',
       '我分别核对候选账号和完成发送的邮箱。两份台账的统计周期与去重单位不同。下一步需要用同一来源标记串起邮件、回复、注册和首次有效使用。',
       (('#case5','试筛三类商家'),('#cv-instagram','看产品激活'))),
  Case('agency','Dealism Team · 独立设计与开发','一个运营怎样同时服务多个达人账号？',
-      '我从原型做到前后端开发、客户演示、推广和维护。上线后追踪到同一条下发规则在多个账号跨周运行。',
+      '我从需求验证、原型设计做到前后端开发、客户演示、推广和维护。上线后追踪到同一条下发规则在多个账号跨周运行。',
       'UGC 营销机构每接一个品牌，就要逐个邀请达人、确认渠道、复制接待规则，最后再拼报表。账号加进项目也不一定代表渠道已经接通。',
       '2026 年 8 月起，我复用主产品的授权与消息服务，按品牌或活动组织项目。成员注册和渠道授权分开提示，链接可复用。品牌知识、Agent 和规则批量下发，各账号拿到可调整的副本。我用 Codex 和 Claude 辅助开发，并编写多语言指南。',
       '活动示例','同一场露营推广中，亲子号先问家庭人数，户外号先问出行场景。两边共用品牌价目表，各自核对帖子和话术。分发默认不开启，确认影响范围后可以选择直接启用。',
       '我把每条下发规则和对应接收账号匹配到后续执行记录。按两周看同一规则是否持续运行。一个人也能代管多个账号，多人交接还需另查操作者。',
-      (('#module-team','试多账号分发'),('#build','看独立交付'),('team','Team 官网'),('manual','产品指南'))),
+      (('#module-team','试多账号分发'),('#build','看独立交付'),('team','Team 官网'),('manual','产品指南'),('#cv-attribution','核对协作与付费'))),
  Case('attribution','Dealism Team · 效果归因','品牌看到的访问量，为什么会重复？',
       '我修正了同一访问被多篇内容重复认领的问题，增加可撤销的只读报告，让品牌能按帖子复核结果。',
       '机构要解释下一次投什么。帖子下的评论、私信、商品链接点击和站点访问来自不同环节。多个内容复用同一组 UTM 跟踪参数时，汇总可能重复。',
@@ -238,37 +239,8 @@ work = {
 ]}
 
 
-# The public version includes the observation unit and result, without company totals.
-checks={
-  'agent':('首次有效试聊','分开发给配置助手和面向顾客的消息'),
-  'knowledge':('知识适用性','核对门店、商品、价格和活动有效期'),
-  'inbox':('当日激活率提高','按新注册账号分组，和渠道授权分开观察'),
-  'benchmark':('客服专项通过率提高','固定相同多轮用例，单列商品题和应转人工题'),
-  'assistant':('PC 与 App 两端方案','从任务触发、生成报告到引用追问逐项验收'),
-  'evaluation':('3 类执行任务','分别核对创建记录、执行状态和最终结果'),
-  'credits':('首订与首次续费基本持平','新客观察两周，续费只对比可追踪的同渠道月付'),
-  'payments':('支持巴西 Pix','同渠道跨日再付与同订阅续扣分别核对'),
-  'instagram':('激活与次周运行改善','首周看新注册账号，次周追踪已激活账号的原规则'),
-  'outreach':('筛选与发送均可回查','候选按账号去重，发送记录按邮箱和消息标识核对'),
-  'agency':('多账号跨周运行','下发后观察两周，匹配同一接收账号和同一条规则'),
-  'attribution':('可撤销的品牌报告','分开记录私信、链接点击与站点访问'),
-  'studio':('多语种版本可追踪','按脚本、语种、音轨和成片版本核对'),
-  'makmok':('11 支样片','5 种画风，英语、西班牙语、葡萄牙语'),
-  'reception':('2 个接待场景','面向企微商家和内部 SDR 分别交付'),
-  'review-ai':('一期重点模块完成','覆盖范围与疑点精准度分开验收'),
-  'supervision':('完成全省培训与初验','发现公平竞争线索，交由业务部门核查'),
-  'solutions':('3 类方案','文件事前审查、执法问答、建设材料核查'),
-  'permissions':('2 个政务端','浙里办、浙政钉的发布与维护'),
-  'delivery':('2 套系统移交投用','浙江省总工会和鄂州市总工会分别交付'),
-  'schools':('教务激活率提高','美育机构首次启用与分模块留存分别观察'),
-  'merchant':('激活率与规模均提升','同时看新注册商家激活率和新增激活账号数'),
-  'homework':('从内测进入放量','分别核对累计用户、日活峰值和次周留存'),
-  'risk':('审核成本下降','限定内容审核环节，另查渠道分流'),
-  'ring':('订购率提高','另行核对人工选铃与配置的工作量变化'),
-  'bilibili':('代表作播放超 6 万','日常解剖室，个人账号快照'),
-  'social':('30 天曝光超 70 万','小红书观看约 10 万，封面点击率约 14%'),
-  'minip':('开发中','可体验选题分支，使用虚构素材示意')
-}
+assert set(results) == {case.id for cases in work.values() for case in cases}
+assert set(reflections) <= set(results)
 
 def destination(key):
     if key.startswith('#cv-'): return key
@@ -278,7 +250,7 @@ def destination(key):
     return '../'+folder+key
 
 def story(c, n, ext):
-    signal,scope=checks[c.id]
+    result=results[c.id]
     links=''
     for key,label in c.links:
         dest=destination(key)
@@ -288,10 +260,12 @@ def story(c, n, ext):
         <summary><span class="field"><span>{n:02d}</span>{c.field}</span>
         <span class="record-title" role="heading" aria-level="4">{c.title}</span>
         <span class="outcome">{c.outcome}</span>
-        <span class="toggle-label"><span>看决策与案例</span><span>收起详情</span></span></summary>
-        <div class="detail-body"><div class="scope-line"><strong>{signal}</strong><span>{scope}</span></div><p><b>遇到的问题</b>{c.problem}</p><p><b>我的决定与执行</b>{c.action}</p>
+        <span class="headline-result"><strong>{result.value}</strong><span>{result.metric}</span></span>
+        <span class="toggle-label"><span>看决策、数据与案例</span><span>收起详情</span></span></summary>
+        <div class="detail-body"><p><b>为什么做</b>{c.problem}</p><p><b>我怎么做</b>{c.action}</p>
         <div class="vignette"><b>{c.kind}</b><p>{c.example}</p></div>
-        <p class="evidence"><b>结果与复盘</b>{c.evidence}</p>
+        {evidence(c.id)}
+        <p class="evidence"><b>复盘与下一步</b>{reflections.get(c.id, c.evidence)}</p>
         <div class="refs">{links}</div></div>
       </details>
     </article>"""
