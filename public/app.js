@@ -217,7 +217,7 @@ const cases = [
     name: "AIUGC",
     job: "数字人生产与多语种工作流",
     text: "同一条口播要覆盖不同市场。我开发了数字人生产工具和运营看板，让团队可以切换脚本、配音和画面，保留不同语种版本的对应关系。",
-    link: '<a href="'+home+'video/#films">看后续的 MakMok 样片 →</a>',
+    link: '<a href="'+home+'resume/#cv-studio">看 AIUGC 工具介绍 →</a>',
     question: "同一段口播，如何适配三个市场？",
     hint: "切换语种，查看台词、配音与交付前的检查项。",
     tabs: ["巴西", "墨西哥", "美国"],

@@ -51,7 +51,7 @@ def card(i,t):
     <strong>{title}</strong><small>{style} · {lang}</small></button>'''
 gallery=f'''<section id="films" class="films"><div class="wrap">
 {heading('MAKMOK　/　CODE TO VIDEO','用代码拍短片','11 支样片，三种语言。点击海报，直接观看有声版。')}
-<p class="filmdesc">我负责从选题拆解、样片制作到工作流设计。把角色动作、镜头和配音对齐后，拆出每集要替换的台词和场景，保留可以复用的程序。</p>
+<p class="filmdesc">我为 MakMok 提供 Code to Video 样片和配套制作工作流。以多语种版本为例，我保留角色动作和镜头，替换配音，再按语速调整字幕和镜头时长。</p>
 <div class="filters" aria-label="按画风筛选">{''.join(f'<button aria-pressed="{str(i==0).lower()}">{label}</button>' for i,label in enumerate(['全部','动态漫画','三维模拟','二维卡通','低多边形','三维叙事']))}</div>
 <div class="shelf">{''.join(card(i,t) for i,t in enumerate(films))}</div>
 </div></section>
@@ -81,7 +81,7 @@ icon='''<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" hei
 routes={
 'product':('AI 产品','AI 产品经理 · 出海 SaaS','Dealism 的五项产品决策','我在 Dealism 负责销售 Agent、自动化和商业化，让商家把社媒问价变成可跟进的线索，并独立开发营销机构版 Team。','看决策复盘','projects'),
 'build':('独立开发','独立产品负责人','从达人接入到品牌复盘','我独立设计、开发并推广 Dealism Team。UGC 营销机构可以一次配置多个达人账号，保留各自的话术，再用内容表现向品牌解释下次该投什么。','体验活动交付','build'),
-'video':('内容创作','AI 内容产品经理','用代码讲故事','我开发数字人生产工具，独立负责 MakMok 的 Code to Video 工作流。这里有 11 支多语种样片，另附三个个人账号的作品与复盘。','播放样片','films channel'),
+'video':('内容创作','AI 内容产品经理','用代码讲故事','我为 MakMok 提供 Code to Video 样片和配套制作工作流。这里收录了 11 支样片。另有我开发的 AIUGC 数字人工具介绍，以及三个个人账号的作品与复盘。','播放样片','films channel'),
 'gov':('政企项目','政企产品经理','从文件审查到省级交付','在数字浙江和工福科技，我把一线人员使用的审查指引、组织权限和审批规则做进系统，负责业务汇报、试用反馈和培训交付。','看政企案例','gov')}
 (out/'index.html').write_text(studio.render(host, icon, player, gallery, films, card, cover.render(ext)))
 for route,(label,role,tagline,about,cta,order) in routes.items():
@@ -100,7 +100,7 @@ for route,(label,role,tagline,about,cta,order) in routes.items():
     focus={
         'product':[('case6','Agent 评测','转人工越积极，客服效果就越好吗？'),('build','独立交付','接入多个账号后，机构还在用吗？'),('metrics','转化分析','更多人进入收银台，为何付费没变？')],
         'build':[('build','独立开发','从达人授权到品牌复盘'),('case5','找到客户','筛选经营场景，自动跟进'),('case2','商业化','追踪首订、续费和净收款')],
-        'video':[('films','11 支样片','5 种画风，3 种语言'),('cv-studio','生产工具','从多语种口播到代码动画'),('channel','个人账号','小红书 30 天曝光超 70 万')],
+        'video':[('films','11 支样片','5 种画风，3 种语言'),('case3','AIUGC 工具','数字人制作与多语种预览'),('channel','个人账号','小红书 30 天曝光超 70 万')],
         'gov':[('gov','智能审查','将文件疑点和原始依据关联'),('job-zhejiang','法治监督','从问题线索到全省培训'),('job-union','数字工会','如何设计跨层级的审批权限')]
     }[view]
     proof=''.join(f'<a href="{destination(target)}"><small>0{i}</small><b>{name}</b><span>{desc}</span></a>' for i,(target,name,desc) in enumerate(focus,1))
@@ -164,7 +164,7 @@ page.write_text(f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8
 <article class="story"><small>个人项目　/　开发中</small><h4>minip · 多账号创作工具</h4><p>我把运营个人账号时反复做的选题和审稿放进同一块看板。按账号定位从同一份素材拆出不同方向，确认选题后生成待审稿，再逐镜修改。</p><div class="refs"><a class="external" href="../#minip">试试同一个选题的三种开场 →</a></div></article>
 <article class="story"><small>内容工作流</small><h4>从一个假设到一条能复盘的短片</h4>
 <p>我先筛选同类账号中表现突出的选题，把开场承诺、冲突和转折拆成镜头。历史推演用代码同步时间轴、地图和字幕。发布后，分别看封面带来的点击和作品观看，再决定下一轮要换题材还是重写开头。</p>
-<div class="refs"><a class="external" href="../video/#films">MakMok 11 支有声样片 →</a><a class="external" href="../video/#channel">看个人作品与数据 →</a></div></article>
+<div class="refs"><a class="external" href="../video/#channel">看个人作品与数据 →</a></div></article>
 <article class="story"><small>个人账号　/　2026 年 12 月</small><h4>日常解剖室 · 小红看综艺 · 梦梦茶话会</h4>
 <p>B 站发布 40 余条视频，历史推演代表作播放超 6 万，龙族推演播放超 3 万。小红书 11 月 20 日至 12 月 19 日曝光超 70 万、观看约 10 万，封面点击率约 14%。视频号可在微信内搜索「梦梦茶话会」。</p>
 <div class="refs"><a class="external" href="https://space.bilibili.com/18729120">B 站主页 ↗</a><a class="external" href="https://xhslink.com/o/AQJWA6J5LSS">小红书主页 ↗</a></div></article>

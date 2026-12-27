@@ -17,7 +17,7 @@ def render(host, icon, deck, gallery, films, card, cases):
       ('product/', 'Dealism', 'AI 销售产品', '从一句「多少钱」开始，帮商家问清需求、交给销售跟进。', '体验五个场景', 'M5 6h22v14H15l-8 6v-6H5zM11 12h1m4 0h1m4 0h1'),
       ('build/', 'Dealism Team', '独立开发', '机构一次配置多个达人账号，按帖子向品牌汇报私信与点击。', '看活动交付', 'M4 10l12-6 12 6-12 6zM4 16l12 6 12-6M4 22l12 6 12-6'),
       ('gov/', '数字浙江 · 工福科技', '政企服务', '从审查意见回到文件原句和法规依据，让审查人员逐项复核。', '看演示与报道', 'M18 28H6V4h15l4 4v5M11 10h7m-7 5h4m8 8 5 5M24 20a4 4 0 1 1-8 0 4 4 0 0 1 8 0'),
-      ('video/', 'AIUGC · MakMok', '内容生产', '从数字人口播到代码动画，给不同语言的角色、镜头和声音排好时间。', '看工作流与成片', 'M4 5h24v22H4zM4 10h24M4 22h24M9 5v5m7-5v5m7-5v5M9 22v5m7-5v5m7-5v5M14 13l5 3-5 3z')
+      ('video/', 'AIUGC · MakMok', '工具开发与样片制作', '我开发了 AIUGC 数字人工具和数据看板，为 MakMok 提供样片和制作工作流。', '看工作流与成片', 'M4 5h24v22H4zM4 10h24M4 22h24M9 5v5m7-5v5m7-5v5M9 22v5m7-5v5m7-5v5M14 13l5 3-5 3z')
     ]
     rows=''.join(f"""<a class="index-line" href="./{url}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="{glyph}"/></svg>
       <div><b>{title}</b><small>{role}</small></div><p>{summary}</p><span>{cta} <i>↗</i></span></a>"""
@@ -61,7 +61,7 @@ def render(host, icon, deck, gallery, films, card, cases):
 <div class="eyeline"><span></span>产品手记　/　DEALISM</div>{notebook}
 </div>{cases}</div></section>
 <section id="films" class="frame block"><div class="chapter"><h2>放映室</h2><small>MAKMOK　/　CODE TO VIDEO</small><a href="./video/#films">全部 {len(films)} 支 ↗</a></div>
-<p class="intro-line">这些是我为 MakMok 做的样片。先写镜头和动作，再用代码把雨声、车灯、脚步声放到同一条时间轴上。</p>
+<p class="intro-line">我为 MakMok 提供 Code to Video 样片和配套制作工作流。在《雨夜公交站》里，我用代码把雨声、车灯和脚步声排在同一条时间轴上。</p>
 <div class="picks">{''.join(card(i,t) for i,t in enumerate(picks))}</div>
 </section>{cinema}
 <section id="channel" class="frame block">
