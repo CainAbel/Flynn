@@ -1,6 +1,5 @@
 """Index the same portfolio by transferable skills and business domain."""
 from typing import NamedTuple
-from math import cos, sin, pi
 from results import results
 
 class Path(NamedTuple):
@@ -38,7 +37,7 @@ review = Path('growth','结果复盘','Instagram · 评论转私信','instagram'
     (('授权后建规则','9 月','11 月','约 41%','约 73%','分母是首周关联 Instagram 的外部新注册账号。'),
      ('首周激活','9 月','11 月','不足一成','约 23%','全部外部新注册账号中，首周在同一渠道完成关联、创建、执行的占比。'),
      ('次周运行','9 月','11 月','约 40%','约 59%','只看已经激活的账号，第二周是否还有原来的规则成功运行。')),
-    '改善主要集中在授权后建规则。按帖子去重解决的是另一件事，避免挡住顾客在新帖里的询价。首订没有同步改善。',
+    '改善集中在授权后建规则，首订没有同步改善。我又追到顾客端。11 月新规则首 14 天内，带跟进的开场私信中约 37% 记录到按钮触发，触发后约 96% 跟进成功。',
     (('homework','高途微师','我把大课带来的单日高峰与回访分开看。微师作业累计用户超 7 万，次周留存超过 25%。'),
      ('schools','有赞教育','我回访已经卖课却没开始用教务的机构，沿订单追到履约人。'),
      ('instagram','Dealism','我把首周第一次成功执行当作激活，再追同一条规则下一周是否还在跑。')),
@@ -63,7 +62,7 @@ build = Path('build','独立交付','Dealism Team · 从原型到推广','agency
     '机构想复用品牌知识，达人需要各自改话术。我沿用主产品的渠道和消息服务，把配置做成独立副本。Team 的需求验证、设计、前后端开发、演示推广和维护由我独立完成。',
     (('至少跑通一次','全部接收账号','双方均为外部账号','约 69%','约 91%','下发成功且观察满两周的接收账号。外部样本只含项目负责人和接收方均通过筛选的账号。'),
      ('两周都跑通','全部接收账号','双方均为外部账号','约 56%','约 83%','要求同一条下发规则连续两周都有成功记录。两列是不同样本，外部样本集中在少数项目。')),
-    '下发规则累计成功执行近 5 万次。我能确认多账号持续使用。要证明多人协作需要不同成员的交接记录，机构付费还得与项目订单对应。',
+    '约 48% 的接收账号在送达后 14 天里，至少有 7 天跑通同一条规则。样本含代建和测试。能证明配置持续在用，确认机构采购还需要关联项目订单。',
     (('supervision','数字浙江','我独立负责法治监督应用，跟进基层试用，完成全省培训和项目初验。'),
      ('agency','Dealism Team','我从客户演示用的原型开始做，写前后端和多语言指南，上线后继续维护。'),
      ('attribution','Dealism Team','我把加入项目、渠道授权、分发和执行分开记录，修正访问量重复归因，交付品牌只读报告。')),
@@ -144,60 +143,38 @@ sectors = [
 def field_for(key):
     return next(s for s in sectors if key in s.cases)
 
-def vertices(values, radius=161):
-    return [(280+sin(i*pi/3)*radius*v,215-cos(i*pi/3)*radius*v) for i,v in enumerate(values)]
-
-def points(xy):
-    return ' '.join(f'{x:.2f},{y:.2f}' for x,y in xy)
-
-def wheel():
-    counts=[len(p.cases) for p in paths]
-    n=max(counts)
-    unit=vertices([1]*6)
-    data=vertices([v/n for v in counts])
-    grid=''.join(f'<polygon points="{points(vertices([j/n]*6))}"/>' for j in range(1,n+1))
-    spokes=''.join(f'<line x1="280" y1="215" x2="{x:.1f}" y2="{y:.1f}"/>' for x,y in unit)
-    # Layered engraved lines converge on the six actual data points.
-    lines=''
-    for j in range(38):
-        f=j/38
-        shape=vertices([v/n*(1-.87*f) for v in counts])
-        lines+=f'<polygon transform="rotate({60*f*f:.2f} 280 215)" points="{points(shape)}"/>'
-    ticks=labels=''
-    for i,p in enumerate(paths):
-        x,y=data[i]
-        a,b=unit[i]
-        ticks+=f'<g class="tick" data-i="{i}"><path d="M{x:.1f} {y:.1f} L{a:.1f} {b:.1f}"/><circle cx="{x:.1f}" cy="{y:.1f}" r="8"/></g>'
-        labels+=f'<a class="axis" data-i="{i}" href="#skill-{p.key}" aria-haspopup="dialog"><strong>{p.title}</strong><small>{counts[i]} 个案例 ↗</small></a>'
-    return f"""<div id="skill-map" class="map-side"><div class="radar">
-      <svg viewBox="0 0 560 430" aria-hidden="true">
-        <defs><linearGradient id="ocean" x2=".73" y2=".98"><stop stop-color="#445bff"/><stop offset=".55" stop-color="#223dea"/><stop offset="1" stop-color="#13229e"/></linearGradient></defs>
-        <g class="radial-grid">{grid}{spokes}</g>
-        <g class="constellation"><polygon class="mass" points="{points(data)}" fill="url(#ocean)"/><g class="whorls">{lines}</g>{ticks}</g>
-      </svg>{labels}</div>
-      <div class="map-foot"><span>轴长代表案例数，同一案例可跨项</span><a href="./resume/">全部 {len(set.union(*(p.cases for p in paths)))} 个案例 ↗</a></div></div>"""
-
 def index():
-    cards=''.join(f"""<a class="jacket tint-{i}" href="#field-{s.key}" aria-haspopup="dialog" style="--i:{i}">
-        <span class="paper"><span class="jnum">0{i+1}</span><span class="jlabel"><strong>{s.title}</strong><small>{s.context}</small></span>
-        {motif(s.key if i==5 else paths[i].key)}<span class="jopen" aria-hidden="true">↗</span></span></a>""" for i,s in enumerate(sectors))
+    items = []
+    for idx,group in enumerate([paths,sectors]):
+        prefix,kind,area=('field','jacket','field-map') if idx else ('skill','axis','skill-map')
+        plates=''
+        for i,row in enumerate(group):
+            title=row.title
+            plates+=f"""<a class="{kind} facet{' selected' if i==2 else ''}" data-i="{i}" href="#{prefix}-{row.key}" aria-haspopup="dialog"
+                 style="--i:{i}" data-label="{row.context}" data-count="{len(row.cases)}">
+                 <span class="plate" aria-hidden="true"></span>
+                 <span class="legend"><small>0{i+1}</small><strong>{title}</strong><i></i></span></a>"""
+        items.append(f'<div id="{area}" class="optics"{" hidden" if idx else ""}><div class="layers">{plates}</div></div>')
     return f"""<div class="cabinet" id="skills">
-        <div class="capline"><div class="mode"><a href="#skills" aria-controls="skill-map" aria-current="true">通用能力</a><a href="#industries" aria-controls="field-map">业务能力</a></div><span id="mode-note">点选维度查看项目</span></div>
-        {wheel()}<div class="field-side" hidden id="field-map"><div class="jackets">{cards}</div></div>
+      <div class="capline"><div class="mode"><a href="#skills" aria-controls="skill-map" aria-current="true">通用能力</a><a href="#industries" aria-controls="field-map">业务能力</a></div><span id="mode-note">选择一层看案例</span></div>
+      {''.join(items)}
+      <div class="optics-line"><b>03 / 06</b><span>销售 Agent · 多轮对话</span><small>9 个案例</small></div>
       </div>"""
+
+
 def sheet(r,i):
     charts=''.join(f'<button type="button" aria-pressed="{str(j==0).lower()}" data-chart="{j}">{row[0]}</button>' for j,row in enumerate(r.comparison))
     stats=''.join(f"""<div class="vs"{' hidden' if j else ''}><div><small>{a}</small><b>{x}</b></div><div><small>{b}</small><b>{y}</b></div><p>{caption}</p></div>"""
                   for j,(_,a,b,x,y,caption) in enumerate(r.comparison))
-    steps=''.join(f'<a href="./resume/#cv-{key}"><b>{name} <i>↗</i></b><span>{text}</span></a>' for key,name,text in r.history)
-    others=''.join(f'<a href="./resume/#cv-{key}">{label} ↗</a>' for key,label in r.links)
+    steps=''.join(f'<a href="./resume/#cv-{key}"><b>{name} </b><span>{text}</span></a>' for key,name,text in r.history)
+    others=''.join(f'<a href="./resume/#cv-{key}">{label}</a>' for key,label in r.links)
     return f"""<article class="spread tint-{i}" id="skill-{r.key}" data-skill="{r.key}" hidden>
       <div class="spread-title"><span>0{i+1}</span><h2>{r.title}</h2>{motif(r.key)}</div>
       <div class="spread-body">
       <div class="judgment"><small>{r.context}</small><h3>{r.question}</h3><p>{r.decision}</p>
       <div class="card-comparison"><div class="switch-data" role="group" aria-label="选择对照项">{charts}</div>
       <div aria-live="polite">{stats}</div></div>
-      <p>{r.take}</p><div class="read-work"><a href="./resume/#cv-{r.case}">完整案例与数据 ↗</a><a href="./{r.work[0]}">{r.work[1]} ↗</a></div></div>
+      <p>{r.take}</p><div class="read-work"><a href="./resume/#cv-{r.case}">完整案例与数据</a><a href="./{r.work[0]}">{r.work[1]}</a></div></div>
       <div class="origins"><h3>这项能力是怎么练出来的</h3><div class="through">{steps}</div>
       <div class="related">{others}</div></div>
       </div></article>"""
@@ -206,13 +183,13 @@ def sector_sheet(s,i,work):
     entries=''
     for key in s.cases:
         r=results[key]
-        entries+=f'<a href="./resume/#cv-{key}"><div><b>{work[key].field}</b><small>{r.metric}</small></div><strong>{r.value} ↗</strong></a>'
+        entries+=f'<a href="./resume/#cv-{key}"><div><b>{work[key].field}</b><small>{r.metric}</small></div><strong>{r.value}</strong></a>'
     cta=f'./{s.work[0]}' if not s.work[0].startswith('#') else s.work[0]
     return f"""<article class="spread tint-{i}" id="field-{s.key}" data-field="{s.key}" hidden>
       <div class="spread-title"><span>0{i+1}</span><h2>{s.title}</h2>{motif(paths[i].key)}</div>
       <div class="spread-body sector-body">
       <div class="judgment"><small>{s.context}</small><h3>{s.question}</h3><p>{s.text}</p>
-        <div class="read-work"><a href="{cta}">{s.work[1]} ↗</a></div>
+        <div class="read-work"><a href="{cta}">{s.work[1]}</a></div>
       </div><div class="sector-list"><h3>项目与成果</h3>{entries}</div>
       </div></article>"""
 

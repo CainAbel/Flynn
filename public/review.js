@@ -41,7 +41,7 @@
     sale.querySelector('strong').textContent=label;
     sale.querySelector('.review-answer p').textContent=detail;
     const next=sale.querySelector('#next-sale');
-    next.textContent=action+' →';
+    next.textContent=action;
     next.onclick=()=>n===2?modes[1].click():receive(n+1);
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
       thread.querySelectorAll('span').forEach((el,i)=>el.animate([{opacity:.3,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:230,delay:i*110,fill:'backwards'}));
@@ -72,7 +72,7 @@
   run.addEventListener('click',()=>{
     out.hidden = !out.hidden;
     run.setAttribute('aria-expanded',String(!out.hidden));
-    run.textContent=out.hidden?'运行 6 条用例 ↗':'收起结果 ↑';
+    run.textContent=out.hidden?'运行 6 条用例':'收起结果';
     if(out.hidden)return;
     const rows=samples.map(trial);
     const hits=fn=>rows.filter(s=>fn(s)===s.expected).length;

@@ -10,8 +10,7 @@
  const tabs=[...cabinet.querySelectorAll('.mode a')];
  const picks=[...panel.querySelectorAll('.quick-pick')];
  const length=picks[0].children.length;
- const coords=[...cabinet.querySelectorAll('.tick')];
- const radar=cabinet.querySelector('.radar');
+
  const note=cabinet.querySelector('#mode-note');
  function mode(field, animate=false) {
     tabs.forEach((a,i)=>{
@@ -22,7 +21,8 @@
       area.hidden=!show;
       if(animate&&show&&!reduced.matches)area.animate([{opacity:.25,transform:'translateY(14px) scale(.97)'},{opacity:1,transform:'none'}],{duration:325,easing:ease});
     });
-    note.textContent=field?'按行业和领域看项目':'点选维度查看项目';
+    note.textContent=field?'按行业和领域浏览':'选择一层看案例';
+    if(animate)light(cabinet.querySelector('.optics:not([hidden]) .selected'));
  }
  function chooseMode(field) {
     history.replaceState(null,'',field?'#industries':'#skills');
@@ -34,23 +34,43 @@
    e.preventDefault();
    chooseMode(i===1);
  }));
- function light(i){
-   coords.forEach((g,j)=>g.classList.toggle('lit',j===i));
-   jackets.slice(0,length).forEach((a,j)=>a.classList.toggle('lit',j===i));
- }
- jackets.slice(0,length).forEach((a,i)=>{
-   for (const el of [a,coords[i]]){
-     el.onpointerenter=el.onfocus=()=>light(i);
-     el.onpointerleave=el.onblur=()=>light(-1);
+ const line=cabinet.querySelector('.optics-line');
+ function light(a,trace=false) {
+   const div=a.closest('.layers'), i=Number(a.dataset.i);
+   div.classList.toggle('tracing',trace);
+   for (const node of div.children){
+     node.classList.toggle('selected',a===node);
+     const delta=Number(node.dataset.i)-i;
+     node.style.setProperty('--displace',(delta===0?-3:Math.sign(delta)*Math.max(2,17-Math.abs(delta)*3))+'px');
    }
-   coords[i].onclick=()=>a.click();
+   line.querySelector('b').textContent='0'+(i+1)+' / 06';
+   line.querySelector('span').textContent=a.dataset.label;
+   line.querySelector('small').textContent=a.dataset.count+' 个案例';
+   if(!reduced.matches)line.querySelector('span').animate([{opacity:.25,translate:'0 5px'},{opacity:1,translate:'0'}],{duration:275});
+ }
+ for (const a of jackets){
+   a.addEventListener('pointerenter',e=>light(a,e.pointerType==='mouse'));
+   a.addEventListener('focus',()=>light(a,a.matches(':focus-visible')));
+ }
+ cabinet.querySelectorAll('.layers').forEach(deck=>{
+   deck.addEventListener('pointermove',e=>{
+     if(reduced.matches||e.pointerType!=='mouse')return;
+     const r=deck.getBoundingClientRect();
+     const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+     deck.style.setProperty('--yaw',8*(x-.5)+'deg');
+     deck.style.setProperty('--pitch',5*(.5-y)+'deg');
+     deck.style.setProperty('--glint',x*100+'%');
+   });
+   deck.onpointerleave=()=>{
+     deck.classList.remove('tracing');
+     for(const k of ['--yaw','--pitch','--glint'])deck.style.removeProperty(k);
+   };
+   deck.onfocusout=()=>deck.classList.remove('tracing');
  });
- radar.onpointermove=e=>{
-   if(reduced.matches||e.pointerType==='touch')return;
-   const r=radar.getBoundingClientRect();
-   radar.style.setProperty('--tilt',((e.clientX-r.left)/r.width-.5)*16+'deg');
- };
- radar.onpointerleave=()=>radar.style.setProperty('--tilt','0deg');
+ if(window.anime && !reduced.matches){
+   anime({targets:'.axis .plate',opacity:[0,1],translateY:[-28,0],duration:720,delay:anime.stagger(55,{direction:'reverse'}),easing:'easeOutQuint',complete:()=>document.querySelectorAll('.axis .plate').forEach(el=>el.style.removeProperty('transform'))});
+ }
+
  const keyOf = hash => spreads.findIndex(s=> '#'+s.id===hash);
  let index=-1, trigger, inside=false, copyTimer, initialY;
  const ease='cubic-bezier(.19,.88,.28,1)';
@@ -65,6 +85,7 @@
      return;
    }
    mode(n>=length);
+   light(jackets[n]);
    picks.forEach((el,i)=>el.hidden=i!==Number(n>=length));
    const current=spreads[n], start=!panel.open, prev=index;
    index=n;
@@ -144,11 +165,12 @@
  panel.addEventListener('click',e=>{if(e.target===panel)leave()});
  const restore=()=>{
     if(location.hash==='#skill-creative')history.replaceState(null,'','#field-creators');
+    const wasOpen=panel.open;
     const n=keyOf(location.hash);
     if(n!==index)display(n);
     if(location.hash==='#industries'||location.hash==='#skills'){
        mode(location.hash==='#industries');
-       if(location.hash==='#industries' && !inside)cabinet.scrollIntoView({block:'start',behavior:'instant'});
+       if(location.hash==='#industries' && !wasOpen)cabinet.scrollIntoView({block:'start',behavior:'instant'});
     }
  };
  addEventListener('hashchange',restore);

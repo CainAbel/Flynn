@@ -1,0 +1,147 @@
+/* Interior pages. Keep the archive's typographic print layout independent of the screen. */
+@media screen {
+body:is(.cvpage,[data-view]:not([data-view=studio])) {
+ --blue:#102cff; --ink:#09090b; --late:#101012; --sub:#44454d; --line:#d1d2d6;
+ --paper:#f5f6f8; --accent:#102cff; --mono:"SFMono-Regular",Menlo,Consolas,monospace;
+ --font:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+ background:#fff;color:var(--ink);font-variant-numeric:tabular-nums;
+}
+::selection{background:#102cff;color:white}
+body[data-view] .intro.signal, body.cvpage .intro{background:white;--lime:#102cff}
+#signals,.signal::before,.signal .playback,.quick a::before,.focus a::after{display:none}
+.intro.signal header,.intro header,.signal .quick{color:#09090b;border-color:#101012}
+.intro header .brand{gap:10px;letter-spacing:-.06em}
+.intro .brand img,.reader-brand img{filter:brightness(0)}
+.intro .brand img{width:35px}
+.reader{background:#fffffff7;border-bottom:1px solid #c8c9cf;box-shadow:none}
+.reader:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;transform:scaleX(var(--read,0));transform-origin:left;background:var(--blue)}
+.signal .hero .lead :is(h1,h2,.eyebrow,.ctas .text){color:var(--ink);text-shadow:none}
+.signal .hero .lead .eyebrow i{box-shadow:none}
+.signal .hero .lead>p,.signal .hero #module-lead,.signal .hero #module-evidence{color:#35363a;text-shadow:none}
+.signal .hero .lead #module-detail{color:var(--blue)}
+.signal .hero .lead h2{font-weight:700;letter-spacing:-.04em}
+body[data-view] .signal .hero .lead h1{font-size:clamp(58px,7.6vw,114px);line-height:1.07;letter-spacing:-.075em;font-weight:850;animation:none;margin:20px 0 26px -.04em}
+.signal .ctas .solid,.signal .lead .focus a,.signal .module-picks a,.signal .project-record,.signal .review-panel,.signal #module-stage,.filedemo,.workbench,#step,.demo[data-id],.labchart,.poster,.filters button{border-radius:0;box-shadow:none}
+.signal .ctas .solid{background:var(--ink);color:white;padding:13px 21px}
+.signal .ctas .solid:hover{background:var(--blue);color:white}
+.intro .ctas .text:hover,.intro .lead #module-evidence:hover{color:var(--blue)}
+.signal .lead .focus a{background:transparent;border:0;border-top:1px solid var(--line);padding:11px 0;align-items:center}
+.signal .lead .focus a:last-child{border-bottom:1px solid var(--line)}
+.signal .lead .focus b{color:var(--ink)}
+.signal .lead .focus small{font:13px var(--mono);color:var(--blue)}
+.signal .lead .focus span{color:#46464d}
+.signal .lead .focus a:hover{background:#f4f5ff}
+.signal .lead .focus a:hover b{color:var(--blue)}
+.signal .lead .module-picks{gap:0;display:flex;flex-wrap:wrap;border-bottom:1px solid #c5c6ca;margin-bottom:16px}
+.signal .lead .module-picks a{background:transparent;color:var(--ink);border:0;justify-content:center;align-items:center;min-height:46px;flex:1 auto;padding:0 6px;position:relative}
+.signal .lead .module-picks a span{display:none}
+.signal .lead .module-picks a[aria-current],.signal .lead .module-picks a:hover{color:var(--blue)}
+.signal .lead .module-picks a[aria-current]::after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--blue)}
+.signal .module-picks a b{font-size:15px;font-weight:650}
+.signal .project-record{counter-reset:entry;background:#0d0d0f;color:white}
+.signal .project-record h2{background:transparent;border-bottom:1px solid #ffffff3b;font-weight:700}
+.signal .project-record>div{counter-increment:entry;border-color:#ffffff3b}
+.project-record h3:before{content:counter(entry,decimal-leading-zero);font:14px var(--mono);letter-spacing:0;margin-right:15px;color:#aebcff}
+.signal .project-record .external{color:#cad4ff}
+.signal .project-record p{color:#e1e1e4}
+.signal .project-record small{color:white;background:var(--blue);font-size:14px}
+.signal .project-record a:focus-visible,.films a:focus-visible{outline-color:white}
+.signal #agent{border:1px solid var(--ink)}
+.signal #agent .review-top,.winhead,.signal #module-stage,.intro .instrument,.films{background:#09090b}
+.signal #agent :is(.sample-thread,.sale-picks,.review-choices,.sales-mode,button),.instrument-inner :is(.mode-pick,.instrument-log,button),#demo :is(.window,.miniTabs,button){border-radius:0;box-shadow:none}
+.signal #agent .sample-thread,.signal #agent .sale-picks,.signal #agent .review-choices,#demo .miniTabs,.engineering,.demo[data-id],.filedemo{background:var(--paper)}
+#agent .review-top i{background:#7386ff;box-shadow:none}
+#agent .sales-mode button{color:#dddfe7}
+#agent .sales-mode [aria-pressed=true]{background:white;color:var(--ink)}
+#agent .sale-picks [aria-pressed=true],#agent .sample-thread>div:nth-child(2) span,#demo .reply,#module-stage .instrument-log .outgoing p{background:var(--blue);color:white}
+#sale .review-answer strong,.cvpage .cvindex .caption{color:var(--blue)}
+.winhead{color:#fff}
+.winhead span{color:#dddfe9}
+#module-stage .advance{text-align:center;margin-top:12px;padding:10px 12px}
+#module-stage .instrument-log,.instrument-inner .mode-pick{background:#1d1d20}
+#module-stage .mode-pick [aria-pressed=true],#module-stage .advance{background:var(--blue);color:white}
+#module-stage .mode-pick:after{background:#99a9ff}
+#module-stage :is(.instrument-note strong,.instrument-inner small){color:#a9b7ff}
+body .films .refs a{color:white;border-bottom:1px solid #64656b;margin-bottom:18px}
+.films .film small,.films p{color:#d5d6dd}
+main .title h2{letter-spacing:-.058em;font-weight:800}
+body .workbench,.filedemo{border-top:2px solid var(--blue);border-left:0}
+.ability-paths a,.chapter-links a,.cvmain .record .refs a{color:var(--blue)}
+/* A linked, five-column results index with a ledger below. */
+.cvpage .cvhero h1{font:850 clamp(82px,9.8vw,146px)/1 "Helvetica Neue",Arial,sans-serif;margin:14px 0 22px -.06em;letter-spacing:-.085em}
+.cvpage .cvhero h1 em{font-family:var(--font);font-size:.31em;letter-spacing:-.06em;color:var(--ink)}
+.cvpage .cvhero p{color:#414145;max-width:48em}
+.cvpage .cvhero .caption,.cvindex .caption{font:13px/1.55 var(--mono);letter-spacing:0;color:#313139}
+.cvpage .cvhero .cvproof{border-color:#141416;padding-top:0}
+.cvpage .cvhero .cvproof a{position:relative;padding-top:17px;isolation:isolate}
+.cvpage .cvhero .cvproof a b{color:var(--blue)}
+.cvpage .cvhero .cvproof a strong{font-weight:750}
+.cvpage .cvhero .cvproof a:before{position:absolute;content:"";inset:-2px 0 auto;height:3px;background:var(--blue);transform:scaleX(0);transform-origin:left}
+.cvpage .cvhero .cvproof a:is(:hover,:focus-visible):before{transform:scaleX(1)}
+.cvpage .cvindex button{border-radius:0;background:var(--ink);color:#fff}
+.cvpage .cvindex button:hover{background:var(--blue)}
+.cvpage .cvmain .record:has(details[open]){border-color:var(--blue)}
+.cvmain .field>span{border:0;padding:0;font:14px var(--mono);color:var(--blue)}
+.cvmain .field>span:before{content:"["}
+.cvmain .field>span:after{content:"]"}
+.cvmain .field{color:var(--blue)}
+.cvmain .record-title{font-weight:720;letter-spacing:-.035em;color:var(--ink)}
+.cvmain .toggle-label:after{border:0;border-radius:0;font:normal 24px/1 var(--mono);color:var(--ink)}
+.cvmain .record-detail[open] .toggle-label:after,.cvmain summary:hover .toggle-label:after{background:var(--blue);color:#fff}
+.cvmain .record-detail[open] .toggle-label{color:var(--blue)}
+.cvmain .headline-result strong{font-weight:750;color:var(--blue)}
+.cvmain :is(.headline-result span,.toggle-label,.outcome,.job-lead){color:#42434b}
+.cvmain .vignette{background:var(--paper);border-color:#111}
+.cvmain .scope-line{background:#f1f4ff;border-color:var(--blue)}
+.cvmain .scope-line b,.cvmain .scope-line tbody td:last-child{color:#1026db}
+.cvmain .scope-line td{position:relative;padding-bottom:10px}
+.cvmain .scope-line td[data-proportion]:after{content:"";position:absolute;right:0;bottom:0;height:3px;background:#8a94b7;width:var(--proportion);transform-origin:right}
+.cvmain .scope-line td[data-proportion]:last-child:after{background:var(--blue)}
+.cvmain .record .refs{border-top:1px solid var(--line);padding-top:7px}
+.cvmain .vignette p,.cvmain .detail-body>p,.cvmain .scope-line p{color:#25262d}
+@media(min-width:1061px){
+ .cvpage .cvgrid{grid-template-columns:190px minmax(0,1fr)}
+ .cvpage .cvmain .record .detail-body>p{display:grid;grid-template-columns:8.5rem 1fr;gap:10px}
+ .cvpage .cvmain .detail-body>p>b{font-size:14px;line-height:2.05}
+ .cvpage .cvmain .detail-body{max-width:58rem}
+ .cvpage .cvindex a{border-top:1px solid var(--line);padding-inline:5px}
+ .cvpage .cvindex a[aria-current]{background:#f1f4ff}
+}
+@media(max-width:960px){
+ .signal .module-picks a b{font-size:14px}
+ .signal .lead .module-picks a{min-height:42px;padding:0 5px}
+}
+@media(max-width:760px){
+ body[data-view] .signal .hero .lead h1{font-size:clamp(52px,15vw,78px);margin:15px 0 17px -.04em}
+ .cvpage .cvhero h1{font-size:clamp(66px,19vw,93px);margin:14px 0}
+ .cvpage .cvhero .caption{font-size:11px}
+ .cvpage .cvhero .cvproof a{padding-block:9px}
+ .signal .hero .lead>p{font-size:15px}
+ .signal .lead .module-picks a{padding-inline:4px}
+ .cvmain .toggle-label:after{font-size:20px}
+ .cvmain .record-detail summary{padding-bottom:18px}
+ .cvmain .headline-result span{line-height:1.6}
+ .cvmain .record .refs :is(button,a){min-height:44px}
+ .intro header .brand img{width:30px}
+}
+@media(max-width:370px){
+ .signal .lead .module-picks a b{font-size:12px}
+ .signal .lead .module-picks a{padding-inline:3px}
+ .signal .project-record a.external{font-size:12px}
+ .signal .project-record h3:before{font-size:12px;margin-right:7px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .cvpage .cvhero .cvproof a:before{transition:transform .33s cubic-bezier(.16,.8,.34,1)}
+ .cvmain .toggle-label:after{transition:color .2s,background-color .2s}
+ .signal .module-picks [aria-current]:after{animation:mark-tab .28s ease-out both;transform-origin:left}
+ .signal .project-record>div:hover h3:before{color:#fff}
+ .record-detail[open] .scope-line td[data-proportion]:after{animation:mark-tab .6s cubic-bezier(.21,.78,.29,1) both}
+ @keyframes mark-tab{from{transform:scaleX(.05)}to{transform:scaleX(1)}}
+}
+}
+@media print{
+ .reader,.cvpage .cvindex,.ability-paths,.read-note{display:none!important}
+ .cvpage .cvmain .record,.scope-line table,.scope-line .vignette{break-inside:avoid}
+ .cvpage .record-title{color:#000}
+ .cvpage .scope-line td[data-proportion]:after{display:none}
+}

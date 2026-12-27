@@ -27,7 +27,7 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory public
 - `src/links.json`、`src/player.html`、`src/accounts.html` 分别维护项目参考、无边框竖屏播放器和个人账号。
 - `public/app.js` 实现产品模拟、筛选、单片分享和播放互斥。
 - `public/style.css` 与 `public/portfolio.css` 管理布局、排版及移动端交互。站点尊重系统的减少动画偏好。
-- `src/abilities.py`、`public/abilities.js` 和 `public/abilities.css` 维护[通用能力六边图](https://flynn-works.pages.dev/#skills)和[业务领域索引](https://flynn-works.pages.dev/#industries)。六条轴按关联案例数等比例绘制，可跨项引用。同一案例在业务领域只归档一次。
+- `src/abilities.py`、`public/abilities.js` 和 `public/abilities.css` 维护[通用能力分层图](https://flynn-works.pages.dev/#skills)和[业务领域索引](https://flynn-works.pages.dev/#industries)。六层六边形玻璃可分别打开详情，标注的案例数允许跨能力引用。同一案例在业务领域只归档一次。
 - `public/phone.js` 和 `public/phone.css` 实现 9:16 播放器、手势换片、声音和进度控制。
 - `public/media/films/` 保存网页播放版本。首页和视频专题直接使用三支原比例样片，单片分享跳转到完整片库。
 
@@ -38,3 +38,9 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory public
 修改源文件后运行 `npm run build`。在已登录对应 Cloudflare 账号的环境中运行 `npm run deploy`，只发布 public 目录。GitHub 推送与发布分开执行。
 
 作品用于个人履历展示。公开项目报道仅供了解背景。视频与图像素材未授予第三方转载或商业使用许可。
+
+## 交互
+
+- 首页使用 `media/clear.webp` 和 `media/cobalt.webp` 两张无字玻璃材质，每层都是真实链接，支持触控与键盘操作。
+- `src/screening.py` 读取统一的样片清单，`screening.js` 负责选片、说明和单片分享。播放器位于 `src/player.html` 和 `phone.js`。
+- `src/offhours.html`、`offhours.css` 和 `offhours.js` 管理个人账号印样和 minip 交互。内页统一使用 `edition.css` 和 `edition.js`。

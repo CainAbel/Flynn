@@ -7,14 +7,14 @@
 <link rel="icon" href="../mark.svg"/><link rel="stylesheet" href="../style.css"/><link rel="stylesheet" href="../portfolio.css"/><link rel="stylesheet" href="../cv.css"/><link rel="stylesheet" href="../review.css"/>
 <link rel="stylesheet" href="../showcase.css"/><link rel="stylesheet" href="../cover.css"/><link rel="stylesheet" href="../interaction.css"/><link rel="stylesheet" href="../signal.css"/><link rel="stylesheet" href="../reel.css"/>
 <script defer src="../vendor/anime.min.js"></script><script defer src="../showcase.js"></script><script defer src="../app.js"></script><script defer src="../review.js"></script>
-<script defer src="../interaction.js"></script><script defer src="../signal.js"></script><script defer src="../reel.js"></script><script defer src="../reader.js"></script></head>
+<script defer src="../interaction.js"></script><script defer src="../reel.js"></script><script defer src="../reader.js"></script><link rel="stylesheet" href="../edition.css"/><script defer src="../edition.js"></script></head>
 <body data-view="product" data-base="../" data-url="https://flynn-works.pages.dev/product/"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
 <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m6 4 13 8-13 8Z"/></symbol></defs></svg>
-<div class="intro signal" id="home"><canvas id="signals" aria-hidden="true"></canvas><header class="wrap"><a class="brand" href="../"><img src="../mark.svg" width="42" height="40" alt=""/>Flynn</a>
-<nav aria-label="按方向浏览"><a href="../product/" aria-current="page">AI 产品</a><a href="../build/">独立开发</a><a href="../video/">内容创作</a><a href="../gov/">政企项目</a></nav><button id="share-page" data-copy><svg><use href="#out"/></svg>复制本页链接</button></header>
+<div class="intro signal" id="home"><header class="wrap"><a class="brand" href="../"><img src="../mark.svg" width="42" height="40" alt=""/>Flynn</a>
+<nav aria-label="按方向浏览"><a href="../product/" aria-current="page">AI 产品</a><a href="../build/">独立开发</a><a href="../video/">内容创作</a><a href="../gov/">政企项目</a></nav><button id="share-page" data-copy>复制本页链接</button></header>
 <div class="wrap hero"><div class="lead"><div class="eyebrow"><i></i>Flynn 左逸飞　/　作品</div>
 <h1>AI 产品</h1><h2>Dealism 的五项产品决策</h2><p data-bio>我在 Dealism 负责销售 Agent、自动化和商业化，让商家把社媒问价变成可跟进的线索，并独立开发营销机构版 Team。</p><div class="project-selector"><div class="module-picks" aria-label="选择 Dealism 项目">
   <a href="#module-agent"><b>Agent</b><span>问价到意向</span></a>
@@ -23,7 +23,7 @@
   <a href="#module-automation"><b>Automation</b><span>评论变成咨询</span></a>
   <a href="#module-team"><b>Team</b><span>达人项目交付</span></a>
 </div>
-<p id="module-lead">选择上方项目，体验关键操作。</p><a href="../resume/#cv-agent" id="module-detail">读项目详情 ↗</a><a id="module-evidence" href="https://dealism.ai/products/dealonca" target="_blank" rel="noopener noreferrer">官方产品页 ↗</a><span hidden><i id="module-agent"></i><i id="module-inbox"></i><i id="module-billing"></i><i id="module-automation"></i><i id="module-team"></i></span></div><div class="ctas"><a class="solid" href="#projects">看决策复盘<svg><use href="#arrow"/></svg></a><a class="text" href="../resume/">完整经历 <span aria-hidden="true">↗</span></a></div></div>
+<p id="module-lead">选择上方项目，体验关键操作。</p><a href="../resume/#cv-agent" id="module-detail">读项目详情</a><a id="module-evidence" href="https://dealism.ai/products/dealonca" target="_blank" rel="noopener noreferrer">官方产品页</a><span hidden><i id="module-agent"></i><i id="module-inbox"></i><i id="module-billing"></i><i id="module-automation"></i><i id="module-team"></i></span></div><div class="ctas"><a class="solid" href="#projects">看决策复盘</a><a class="text" href="../resume/">完整经历 <span aria-hidden="true"></span></a></div></div>
 <div class="review-panel" id="agent" aria-label="销售 Agent 的接待和跟进演示">
   <div class="review-top"><span><i></i>销售 Agent</span><div class="sales-mode" role="group" aria-label="接待或跟进"><button type="button" aria-pressed="true">新客接待</button><button type="button" aria-pressed="false">跟进评测</button></div></div>
   <div id="sale">
@@ -34,7 +34,7 @@
      <div class="sale-picks" role="group" aria-label="查看不同阶段"><button type="button">问清需求</button><button type="button">推荐报价</button><button type="button">交接销售</button></div>
    </div>
    <div class="review-answer"><strong></strong><p></p></div>
-   <div class="review-more"><a href="#case6">看为什么要调整转接策略 ↓</a><button type="button" id="next-sale">下一步</button></div>
+   <div class="review-more"><a href="#case6">看为什么要调整转接策略</a><button type="button" id="next-sale">下一步</button></div>
   </div>
   <div id="returning" hidden>
   <div class="review-body">
@@ -55,12 +55,11 @@
     <span class="review-verdict" id="verdict">拦截</span>
     <p id="explain">报价后客户已回复。只按昨天的询价名单发送，会重复打扰已预约的客户。</p>
   </div>
-  <div class="review-more"><a href="#case4">查看三类任务的验收方法 ↓</a><button type="button" id="run-tests">运行 6 条用例 ↗</button></div>
+  <div class="review-more"><a href="#case4">查看三类任务的验收方法</a><button type="button" id="run-tests">运行 6 条用例</button></div>
   <div id="test-output" aria-live="polite" hidden></div>
 </div>
 </div>
 <div id="module-stage" hidden></div></div>
-<div class="wrap playback"><button type="button" id="freeze" aria-label="暂停背景动画" hidden><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 5v10M13 5v10"/></svg><span>暂停动画</span></button></div>
 <div class="wrap quick" aria-label="更多作品"><a href="#projects">产品决策</a><a href="../#skill-ai">看相关能力</a><a href="../#minip">minip</a><a href="../#channel">个人账号</a><a href="../#about">关于我</a></div></div>
 <main><section class="wrap projects" id="projects">
 <div class="title"><div><small class="caption">PRODUCT CASES</small><h2>从一条询价，到商家愿意付费</h2></div><p>各案例附决策与复盘。交互示例使用虚构场景。</p></div>
@@ -81,6 +80,6 @@
   </div>
 </section>
 </section></main>
-<nav class="wrap onward" aria-label="继续浏览"><a href="../">← 个人主页</a><a href="../build/">独立开发 ↗</a><a href="../video/">内容创作 ↗</a><a href="../gov/">政企项目 ↗</a><a href="../resume/">完整经历 ↗</a></nav>
-<footer><div class="wrap"><a href="#home" class="brand"><img src="../mark.svg" alt="" width="40" height="35"/>Flynn</a><a class="external" href="https://github.com/CainAbel/Flynn" target="_blank" rel="noopener noreferrer">本站源码 ↗</a><a href="#home">回到顶部 ↑</a></div></footer>
+<nav class="wrap onward" aria-label="继续浏览"><a href="../">个人主页</a><a href="../build/">独立开发</a><a href="../video/">内容创作</a><a href="../gov/">政企项目</a><a href="../resume/">完整经历</a></nav>
+<footer><div class="wrap"><a href="#home" class="brand"><img src="../mark.svg" alt="" width="40" height="35"/>Flynn</a><a class="external" href="https://github.com/CainAbel/Flynn" target="_blank" rel="noopener noreferrer">本站源码</a><a href="#home">回到顶部</a></div></footer>
 <div id="announce" role="status" hidden></div></body></html>

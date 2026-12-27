@@ -7,13 +7,13 @@ const view = document.body.dataset.view,
   home = document.body.dataset.base,
   url = document.body.dataset.url;
 const anchor = (u, l) =>
-  '<a class="external" rel="noopener noreferrer" target="_blank" href="' + u + '">' + l + " ↗</a>";
+  '<a class="external" rel="noopener noreferrer" target="_blank" href="' + u + '">' + l + "</a>";
 const cases = [
   {
     name: "Instagram Automation",
     job: "从问价评论到第一条私信",
     text: "商家只想接住评论里的问价。我把第一版做成开场模板，让商家填关键词和首条私信，等顾客点按钮再继续。Inbox 保留原会话，便于判断是规则没触发，还是顾客没回复。",
-    link: '<a href="'+home+'resume/#cv-instagram">看激活与次周运行 →</a>' +
+    link: '<a href="'+home+'resume/#cv-instagram">看激活与次周运行</a>' +
       anchor("https://dealism.ai/products/automation", "产品功能") +
       anchor("https://dealism.ai/help/connect-instagram-to-dealism", "授权说明"),
     question: "什么情况下应该给顾客发私信？",
@@ -40,7 +40,7 @@ const cases = [
     name: "Dealism Team",
     job: "批量分发后，达人是否真正用起来",
     text: "机构要复用同一套品牌策略，达人又要保留各自的话术。我选择批量分发独立副本。验收时用接收账号和具体规则追踪后续执行，避免把其他活动的流量算作本次交付。",
-    link: '<a href="'+home+'resume/#cv-agency">看实际采用情况 →</a>' +
+    link: '<a href="'+home+'resume/#cv-agency">看实际采用情况</a>' +
       anchor("https://dealism.ai/team", "Team 官网") +
       anchor("https://dealism.ai/help/dealism-team-version-guide", "操作指南"),
     question: "下发成功后，规则真的在工作吗？",
@@ -57,14 +57,14 @@ const cases = [
     name: "商业化改造",
     job: "新客会买吗，老客会续吗，收入增加了吗？",
     text: "涨价后付费率回落，我把试用价值和价格门槛分开排查，按任务成本提出分层建议。落地计量和权益迁移后，我用不同人群、周期和币种复核了三项结果。",
-    link: '<a href="'+home+'resume/#cv-credits">读完整商业化复盘 →</a>'+anchor("https://dealism.ai/help/understand-dealism-credits", "积分说明"),
+    link: '<a href="'+home+'resume/#cv-credits">读完整商业化复盘</a>'+anchor("https://dealism.ai/help/understand-dealism-credits", "积分说明"),
     question: "迁移前后，哪些结果经得起复查？",
     hint: "6 月接手，7 月调整计费系数，8 月分批迁移。选择一项结果查看比较方法。",
     tabs: ["付费转化","月付续费","订阅净收款"],
     title: "经营复盘",
     items: [
       ["7 月与 9 月外部注册组的两周首订均约 0.5%。8 月分批迁移，样本较小。单看迁移月峰值会夸大改善。","首次订阅没有持续上升","下次我会在试用期内展示已接待的有效咨询，比较新客实际付款和退款。"],
-      ["单渠道同一订阅到期续扣约 44% → 58%，首次续扣约 50% → 52%。后期样本中已续过费的订阅占比更高。","首个续费周期变化较小","仅看首次订阅后的下一次扣款，差距明显缩小。还需要检验不同的扣款重试时间。"],
+      ["单渠道同一订阅到期续扣约 44% 至 58%，首次续扣约 50% 至 52%。后期样本中已续过费的订阅占比更高。","首个续费周期变化较小","仅看首次订阅后的下一次扣款，差距明显缩小。还需要检验不同的扣款重试时间。"],
       ["9 月对比 7 月，外部账号订阅净收款中，雷亚尔约增 9%，美元约降 50%。把全部生产订单纳入，雷亚尔也约降 3%。","无法确认整体增收","我会优先复查账号范围和渠道变化。加量包单列，不同币种未经折算不能直接相加。"]
     ],
   },
@@ -72,7 +72,7 @@ const cases = [
     name: "AIUGC",
     job: "数字人生产与多语种工作流",
     text: "同一条口播要覆盖不同市场。我开发了数字人生产工具和运营看板，让团队可以切换脚本、配音和画面，保留不同语种版本的对应关系。",
-    link: '<a href="'+home+'resume/#cv-studio">看 AIUGC 工具介绍 →</a>',
+    link: '<a href="'+home+'resume/#cv-studio">看 AIUGC 工具介绍</a>',
     question: "同一段口播，如何适配三个市场？",
     hint: "切换语种，查看台词、配音与交付前的检查项。",
     tabs: ["巴西", "墨西哥", "美国"],
@@ -87,7 +87,7 @@ const cases = [
     name: "Agent 评测",
     job: "定时任务、对话分析和老客跟进",
     text: "我为 DealOnca 设计定时任务功能。接入 Agent 执行框架后，我把验收分成三类，分别检查执行时间、分析依据和跟进对象。下方是我为作品集编写的失败样例。",
-    link: '<a href="'+home+'resume/#cv-evaluation">看实测与误判 →</a><a href="'+home+'product/#agent">运行老客跟进用例 →</a>'+anchor("https://dealism.ai/products/dealonca","DealOnca 官网"),
+    link: '<a href="'+home+'resume/#cv-evaluation">看实测与误判</a><a href="'+home+'product/#agent">运行老客跟进用例</a>'+anchor("https://dealism.ai/products/dealonca","DealOnca 官网"),
     question: "Agent 说“已完成”，怎样验收？",
     hint: "选择一条失败样例，看哪些证据会改变验收结论。",
     tabs: ["定时任务", "对话分析", "老客跟进"],
@@ -102,7 +102,7 @@ const cases = [
     name: "客户运营",
     job: "重点客户筛选与邮件自动化",
     text:"Automation 上线后，我把客户筛选做成每日工作流。先筛粉丝过万的账号，再判断能否用 AI 承接销售咨询或本地服务预约。按语种生成邮件，查重后自动发送。",
-    link:'<a href="'+home+'resume/#cv-outreach">看筛选与发送记录 →</a>',
+    link:'<a href="'+home+'resume/#cv-outreach">看筛选与发送记录</a>',
     question:"哪些客户值得优先跟进？",
     hint:"以下三个虚构账号都通过了规模筛选。点击查看下一步判断。",
     tabs:["健身工作室","摄影账号","美容门店"],
@@ -117,7 +117,7 @@ const cases = [
     name: "销售 Agent 的转人工策略",
     job: "更常转人工，服务就更好吗？",
     text: "我用同一批多轮用例比较三版策略。强化转接让销售反复回答有明确依据的商品问题。我推动先核对知识和权限，商品题通过率从约 13% 回到 80%，应转命中却从约 96% 降到 85%。上线前我会单独复核投诉和退款。",
-    link: '<a href="'+home+'resume/#cv-benchmark">看三版对照数据 →</a>'+anchor("https://dealism.ai/products/ai-agent","销售 Agent 产品页"),
+    link: '<a href="'+home+'resume/#cv-benchmark">看三版对照数据</a>'+anchor("https://dealism.ai/products/ai-agent","销售 Agent 产品页"),
     question: "能回答、要追问，还是交给人工？",
     hint: "切换三条模拟咨询，看看信息是否充分、处理权限是否足够。",
     tabs: ["商品信息", "履约时间", "重复扣款"],

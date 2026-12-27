@@ -37,7 +37,7 @@
 @media(max-width:760px){.module-picks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.module-picks a{grid-column:span 2;min-height:43px;padding:2px}.module-picks a:nth-child(n+4){grid-column:span 3}}
 .pathway{display:flex;gap:5px;align-items:stretch;flex-wrap:wrap;margin:14px 0 17px}
 .pathway span{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#eaf0ff;border-radius:8px;line-height:1.5;color:#29457a;font-size:14px}
-.pathway span:not(:last-child)::after{content:'→';color:#5674b0}
+.pathway span:not(:last-child)::after{content:'·';color:#5674b0}
 .pathway span:last-child{background:#17325c;color:white}
 @media(max-width:500px){.pathway span{padding:7px 8px;font-size:12px;gap:5px}}
 

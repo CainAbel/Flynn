@@ -7,16 +7,16 @@
 <link rel="icon" href="../mark.svg"/><link rel="stylesheet" href="../style.css"/><link rel="stylesheet" href="../portfolio.css"/><link rel="stylesheet" href="../cv.css"/><link rel="stylesheet" href="../review.css"/>
 <link rel="stylesheet" href="../showcase.css"/><link rel="stylesheet" href="../cover.css"/><link rel="stylesheet" href="../interaction.css"/><link rel="stylesheet" href="../signal.css"/><link rel="stylesheet" href="../reel.css"/>
 <script defer src="../vendor/anime.min.js"></script><script defer src="../showcase.js"></script><script defer src="../app.js"></script><script defer src="../review.js"></script>
-<script defer src="../interaction.js"></script><script defer src="../signal.js"></script><script defer src="../reel.js"></script><script defer src="../reader.js"></script><link rel="stylesheet" href="../phone.css"/><script defer src="../phone.js"></script></head>
+<script defer src="../interaction.js"></script><script defer src="../reel.js"></script><script defer src="../reader.js"></script><link rel="stylesheet" href="../phone.css"/><script defer src="../phone.js"></script><link rel="stylesheet" href="../edition.css"/><script defer src="../edition.js"></script></head>
 <body data-view="video" data-base="../" data-url="https://flynn-works.pages.dev/video/"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
 <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m6 4 13 8-13 8Z"/></symbol></defs></svg>
-<div class="intro signal" id="home"><canvas id="signals" aria-hidden="true"></canvas><header class="wrap"><a class="brand" href="../"><img src="../mark.svg" width="42" height="40" alt=""/>Flynn</a>
-<nav aria-label="按方向浏览"><a href="../product/">AI 产品</a><a href="../build/">独立开发</a><a href="../video/" aria-current="page">内容创作</a><a href="../gov/">政企项目</a></nav><button id="share-page" data-copy><svg><use href="#out"/></svg>复制本页链接</button></header>
+<div class="intro signal" id="home"><header class="wrap"><a class="brand" href="../"><img src="../mark.svg" width="42" height="40" alt=""/>Flynn</a>
+<nav aria-label="按方向浏览"><a href="../product/">AI 产品</a><a href="../build/">独立开发</a><a href="../video/" aria-current="page">内容创作</a><a href="../gov/">政企项目</a></nav><button id="share-page" data-copy>复制本页链接</button></header>
 <div class="wrap hero"><div class="lead"><div class="eyebrow"><i></i>Flynn 左逸飞　/　作品</div>
-<h1>内容创作</h1><h2>用代码讲故事</h2><p data-bio>我为 MakMok 提供 Code to Video 样片和配套制作工作流。这里收录了 11 支样片。另有我开发的 AIUGC 数字人工具介绍，以及三个个人账号的作品与复盘。</p><div class="focus"><a href="#films"><small>01</small><b>11 支样片</b><span>5 种画风，3 种语言</span></a><a href="../resume/#cv-studio"><small>02</small><b>AIUGC 工具</b><span>数字人制作与多语种预览</span></a><a href="#channel"><small>03</small><b>个人账号</b><span>小红书 30 天曝光超 70 万</span></a></div><div class="ctas"><a class="solid" href="#films">播放样片<svg><use href="#arrow"/></svg></a><a class="text" href="../resume/">完整经历 <span aria-hidden="true">↗</span></a></div></div>
+<h1>内容创作</h1><h2>用代码讲故事</h2><p data-bio>我为 MakMok 提供 Code to Video 样片和配套制作工作流。这里收录了 11 支样片。另有我开发的 AIUGC 数字人工具介绍，以及三个个人账号的作品与复盘。</p><div class="focus"><a href="#films"><small>01</small><b>11 支样片</b><span>5 种画风，3 种语言</span></a><a href="../resume/#cv-studio"><small>02</small><b>AIUGC 工具</b><span>数字人制作与多语种预览</span></a><a href="#channel"><small>03</small><b>个人账号</b><span>小红书 30 天曝光超 70 万</span></a></div><div class="ctas"><a class="solid" href="#films">播放样片</a><a class="text" href="../resume/">完整经历 <span aria-hidden="true"></span></a></div></div>
 <div class="phone" id="screen" role="group" aria-label="竖屏样片，可左右滑动或按方向键切换">
   <video id="reel" muted playsinline preload="none" data-key="bus" data-title="雨夜公交站" data-duration="00:34" poster="../media/films/bus.jpg" src="../media/films/bus.mp4" aria-label="雨夜公交站"></video>
   <video hidden muted playsinline preload="none" data-key="key" data-title="那把钥匙" data-duration="01:18" poster="../media/films/key.jpg" src="../media/films/key.mp4" aria-label="那把钥匙"></video>
@@ -56,11 +56,10 @@
   <span class="phone-error" role="status" hidden>未能加载，轻点重试</span>
 </div>
 </div>
-<div class="wrap playback"><button type="button" id="freeze" aria-label="暂停背景动画" hidden><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 5v10M13 5v10"/></svg><span>暂停动画</span></button></div>
 <div class="wrap quick" aria-label="更多作品"><a href="#films">样片库</a><a href="#channel">个人账号</a><a href="../#skill-build">看相关能力</a><a href="../#minip">minip</a><a href="../#about">关于我</a></div></div>
 <main><section id="films" class="films"><div class="wrap">
 <div class="title"><div><small class="caption">MAKMOK　/　CODE TO VIDEO</small><h2>用代码拍短片</h2></div><p>11 支样片，三种语言。点击海报，直接观看有声版。</p></div>
-<p class="filmdesc">我为 MakMok 提供 Code to Video 样片和配套制作工作流。以多语种版本为例，我保留角色动作和镜头，替换配音，再按语速调整字幕和镜头时长。</p><div class="refs"><a href="../resume/#cv-makmok">看镜头与工作流拆解 ↗</a><a href="../resume/#cv-studio">另看 AIUGC 开发 ↗</a></div>
+<p class="filmdesc">我为 MakMok 提供 Code to Video 样片和配套制作工作流。以多语种版本为例，我保留角色动作和镜头，替换配音，再按语速调整字幕和镜头时长。</p><div class="refs"><a href="../resume/#cv-makmok">看镜头与工作流拆解</a><a href="../resume/#cv-studio">另看 AIUGC 开发</a></div>
 <div class="filters" aria-label="按画风筛选"><button aria-pressed="true">全部</button><button aria-pressed="false">动态漫画</button><button aria-pressed="false">三维模拟</button><button aria-pressed="false">二维卡通</button><button aria-pressed="false">低多边形</button><button aria-pressed="false">三维叙事</button></div>
 <div class="shelf"><button type="button" class="film" data-film="key" data-genre="动态漫画" data-info="把钥匙、箱子与人物表情分层，用雨夜的光线变化和手部动作推进悬疑。" aria-haspopup="dialog" aria-label="播放《那把钥匙》">
     <span class="poster"><img src="../media/films/key.jpg" loading="lazy" width="504" height="896" alt="" /><i><svg><use href="#play"/></svg></i><time>01:18</time></span>
@@ -90,7 +89,7 @@
 <video id="film-player" playsinline controls preload="none"></video>
 <div class="film-notes"><button id="film-close" autofocus aria-label="关闭播放器">关闭　×</button>
 <small class="caption" id="film-number"></small><h2 id="film-title"></h2><p id="film-desc"></p>
-<div class="flow-buttons"><button id="film-next">下一支　→</button><button data-copy id="film-share">复制单片链接</button></div></div>
+<div class="flow-buttons"><button id="film-next">下一支</button><button data-copy id="film-share">复制单片链接</button></div></div>
 </div></dialog><section id="channel" class="channel">
       <div class="wrap">
         <div class="title">
@@ -132,7 +131,7 @@
               rel="noopener noreferrer"
               ><b>日常解剖室</b></a
             >
-            <p>哔哩哔哩　40 余条视频，200 余位粉丝</p><a class="ext" href="../resume/#cv-bilibili">看选题与制作复盘 ↗</a>
+            <p>哔哩哔哩　40 余条视频，200 余位粉丝</p><a class="ext" href="../resume/#cv-bilibili">看选题与制作复盘</a>
             <div class="bars">
               <h4>四条代表作的播放量</h4>
               <a
@@ -169,7 +168,7 @@
                   rel="noopener noreferrer"
                   ><b>小红看综艺</b></a
                 >
-                <p>小红书 · 近 400 位粉丝，逾 4 千次获赞与收藏</p><p>11 月 20 日至 12 月 19 日，曝光超 70 万、观看约 10 万，封面点击率约 14%。</p><a class="ext" href="../resume/#cv-social">看封面与开场复盘 ↗</a>
+                <p>小红书 · 近 400 位粉丝，逾 4 千次获赞与收藏</p><p>11 月 20 日至 12 月 19 日，曝光超 70 万、观看约 10 万，封面点击率约 14%。</p><a class="ext" href="../resume/#cv-social">看封面与开场复盘</a>
               </div>
               <div>
                 <b>梦梦茶话会</b>
@@ -181,6 +180,6 @@
       </div>
     </section>
 </main>
-<nav class="wrap onward" aria-label="继续浏览"><a href="../">← 个人主页</a><a href="../product/">AI 产品 ↗</a><a href="../build/">独立开发 ↗</a><a href="../gov/">政企项目 ↗</a><a href="../resume/">完整经历 ↗</a></nav>
-<footer><div class="wrap"><a href="#home" class="brand"><img src="../mark.svg" alt="" width="40" height="35"/>Flynn</a><a class="external" href="https://github.com/CainAbel/Flynn" target="_blank" rel="noopener noreferrer">本站源码 ↗</a><a href="#home">回到顶部 ↑</a></div></footer>
+<nav class="wrap onward" aria-label="继续浏览"><a href="../">个人主页</a><a href="../product/">AI 产品</a><a href="../build/">独立开发</a><a href="../gov/">政企项目</a><a href="../resume/">完整经历</a></nav>
+<footer><div class="wrap"><a href="#home" class="brand"><img src="../mark.svg" alt="" width="40" height="35"/>Flynn</a><a class="external" href="https://github.com/CainAbel/Flynn" target="_blank" rel="noopener noreferrer">本站源码</a><a href="#home">回到顶部</a></div></footer>
 <div id="announce" role="status" hidden></div></body></html>

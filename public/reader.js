@@ -8,7 +8,7 @@
   bar.hidden = true;
   bar.innerHTML = `<div><a class="reader-brand" href="${home ? "#home" : base}"><img width="23" height="22" alt="" src="${base}mark.svg">Flynn</a>
     <a href="${base}#skills">能力</a><a href="${cv ? "#directory" : base + "resume/"}">${cv ? "履历目录" : "完整经历"}</a>
-    <button type="button" aria-live="polite">复制链接 ↗</button></div>`;
+    <button type="button" aria-live="polite">复制链接</button></div>`;
   document.body.append(bar);
   const share = bar.querySelector("button");
   const sections = [...document.querySelectorAll("main section[id], main article[id],.cvmain .story[id]")];
@@ -39,7 +39,7 @@
       await navigator.clipboard.writeText(link);
       share.textContent = "已复制 ✓";
       clearTimeout(timer);
-      timer = setTimeout(() => share.textContent = "复制链接 ↗", 1800);
+      timer = setTimeout(() => share.textContent = "复制链接", 1800);
     } catch { window.prompt("复制链接", link); }
   };
   const header = document.querySelector("header");

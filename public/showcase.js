@@ -78,8 +78,8 @@
     links.forEach((a,j)=>j===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
     lead.textContent=description;
     detail.setAttribute('href',base+'resume/#cv-'+slug);
-    detail.textContent='读项目详情 ↗';
-    evidence.href=sources[i][0];evidence.textContent=sources[i][1]+' ↗';
+    detail.textContent='读项目详情';
+    evidence.href=sources[i][0];evidence.textContent=sources[i][1]+'';
     agent.hidden=i!==0;stage.hidden=i===0;
     if(!i){agent.dispatchEvent(new CustomEvent('agentview',{detail:location.hash==='#agent'}));return;}
     if(stage.dataset.study!==String(i)){
@@ -104,7 +104,7 @@
         <span>${status}</span>${entry(first)}${entry(second)}
       </div>
       <div class="instrument-note"><strong>${badge}</strong><p>${why}</p></div>`;
-    stage.querySelector('.advance').textContent=next?'下一步　'+next+' →':'从头再看 ↺';
+    stage.querySelector('.advance').textContent=next?'下一步　'+next:'从头再看';
 
   }
   function route(scroll){

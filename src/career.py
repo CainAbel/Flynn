@@ -255,11 +255,11 @@ def story(c, n, ext):
     links=''
     for key,label in c.links:
         dest=destination(key)
-        links+=f'<a class="external" href="{dest}">{label} →</a>' if dest else ext(key,label)
+        links+=f'<a class="external" href="{dest}">{label}</a>' if dest else ext(key,label)
     sector=field_for(c.id)
-    links+=f'<a href="../#field-{sector.key}">领域 · {sector.title} ↗</a>'
+    links+=f'<a href="../#field-{sector.key}">领域 · {sector.title}</a>'
     for path in (r for r in paths if c.id in r.cases):
-        links+=f'<a href="../#skill-{path.key}">能力 · {path.title} ↗</a>'
+        links+=f'<a href="../#skill-{path.key}">能力 · {path.title}</a>'
     return f"""<article class="story record" id="cv-{c.id}">
       <details class="record-detail">
         <summary><span class="field"><span>{n:02d}</span>{c.field}</span>
