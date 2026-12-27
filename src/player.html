@@ -1,44 +1,38 @@
-<div class="device" aria-label="交互式播放器">
-          <div class="hardware" id="deck">
-            <img
-              src="./media/deck.png"
-              width="1500"
-              height="1250"
-              fetchpriority="high"
-              alt="一台蓝色的便携播放器，画面和机身按键可以互动"
-            />
-            <div class="screen" id="screen">
-              <video id="reel" poster="./media/reel.jpg" src="./media/reel.mp4" muted loop playsinline preload="none" aria-label="MakMok 样片混剪"></video>
-              <video
-                id="preview"
-                src="./media/timeline.mp4"
-                poster="./media/timeline.jpg"
-                muted
-                loop
-                playsinline
-                preload="none"
-                hidden
-              ></video>
-              <div class="peek" hidden>
-                <div class="blip">D</div>
-                <b>Dealism Team</b><span>多账号协作</span>
-                <div class="pchart"></div>
-              </div>
-              <div class="glass"></div>
-              <button id="pressScreen" aria-label="暂停播放器"></button>
-              <span id="osd" hidden></span>
-            </div>
-            <div id="keys"></div>
-          </div>
-          <div class="remote">
-            <button aria-label="上一频道" data-switch="-1">
-              <svg class="flip"><use href="#arrow" /></svg>
-            </button>
-            <button class="status" id="status" aria-label="暂停动画">
-              <svg><use href="#pause" /></svg></button
-            ><span id="channelName" aria-live="polite">MakMok / 样片精选</span
-            ><button aria-label="下一频道" data-switch="1">
-              <svg><use href="#arrow" /></svg>
-            </button>
-          </div>
-        </div>
+<div class="phone" id="screen" role="group" aria-label="竖屏样片，可左右滑动或按方向键切换">
+  <video id="reel" muted playsinline preload="none" data-key="bus" data-title="雨夜公交站" data-duration="00:34" poster="./media/films/bus.jpg" src="./media/films/bus.mp4" aria-label="雨夜公交站"></video>
+  <video hidden muted playsinline preload="none" data-key="key" data-title="那把钥匙" data-duration="01:18" poster="./media/films/key.jpg" src="./media/films/key.mp4" aria-label="那把钥匙"></video>
+  <video hidden muted playsinline preload="none" data-key="station" data-title="信号站第一夜" data-duration="00:52" poster="./media/films/station.jpg" src="./media/films/station.mp4" aria-label="信号站第一夜"></video>
+  <button type="button" id="pressScreen" aria-label="播放样片"></button>
+  <div class="phone-head">
+    <button type="button" id="channelName" aria-haspopup="dialog" aria-label="放大播放《雨夜公交站》">
+      <span aria-live="polite">雨夜公交站</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M4 14v6h6M14 10l6-6M4 20l6-6"/></svg>
+    </button>
+    <button type="button" class="sound-toggle" aria-label="打开声音">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+        <path class="muted" d="m16 10 5 5m0-5-5 5"/>
+        <path class="audible" d="M16 9q3 3 0 6m3-9q6 6 0 12"/>
+      </svg>
+    </button>
+  </div>
+  <div class="phone-controls">
+    <div class="phone-track">
+      <span class="elapsed">00:00</span>
+      <input aria-label="播放进度" type="range" min="0" max="34" value="0" step="0.1" disabled/>
+      <span class="length">00:34</span>
+    </div>
+    <div class="phone-actions">
+      <button type="button" data-switch="-1" aria-label="上一支">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M19 5 9 12l10 7Z"/></svg>
+      </button>
+      <button type="button" id="status" aria-label="播放样片">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#play"/></svg>
+      </button>
+      <button type="button" data-switch="1" aria-label="下一支">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg>
+      </button>
+    </div>
+  </div>
+  <span class="phone-error" role="status" hidden>未能加载，轻点重试</span>
+</div>

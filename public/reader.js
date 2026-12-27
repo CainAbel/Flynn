@@ -7,7 +7,7 @@
   bar.className = "reader";
   bar.hidden = true;
   bar.innerHTML = `<div><a class="reader-brand" href="${home ? "#home" : base}"><img width="23" height="22" alt="" src="${base}mark.svg">Flynn</a>
-    <a href="${base}#projects">作品</a><a href="${cv ? "#directory" : base + "resume/"}">${cv ? "履历目录" : "完整经历"}</a>
+    <a href="${base}#skills">能力</a><a href="${cv ? "#directory" : base + "resume/"}">${cv ? "履历目录" : "完整经历"}</a>
     <button type="button" aria-live="polite">复制链接 ↗</button></div>`;
   document.body.append(bar);
   const share = bar.querySelector("button");
@@ -19,6 +19,7 @@
       return r.height && r.top <= target && r.bottom > 0;
     });
     const section = visible.at(-1);
+    if (section?.dataset.skill) return section.id;
     if (section?.id === "notes") return section.querySelector("article:not([hidden])").id;
     if (section?.id === "projects" && view === "product") {
       const current = document.querySelector(".case .desc:not([hidden])");

@@ -1,18 +1,13 @@
 """Flynn's front page. Case details, links and films come from the existing archive."""
 from textwrap import dedent
+import abilities
 
 
 def render(host, icon, deck, gallery, films, card, cases):
     picks = [next(f for f in films if f[0] == k) for k in ('bus','key','station','buttons')]
-    previews = ''.join(
-        f'<video {tag} data-key="{k}" data-name="{title} · {dur}" '
-        f'src="./media/loops/{k}.mp4" poster="./media/loops/{k}.jpg" '
-        f'aria-label="《{title}》静音预览" muted playsinline loop preload="none"></video>'
-        for (k,title,_,_,dur,_),tag in zip(picks, ['id="reel"', 'id="preview" hidden','class="peek" hidden']))
-    deck = deck[:deck.index('<video')] + previews + deck[deck.index('<div class="glass"'):]
-    deck = deck[:deck.index('<span id="channelName"')] + '''<button id="channelName" aria-live="polite" aria-haspopup="dialog">雨夜公交站 · 00:34</button>''' + deck[deck.index('<button aria-label="下一频道"'):]
+    teasers=''.join(card(i,t).replace('</button>', f'<span class="cut-note">{t[5]}</span><span class="cut-watch">播放 <svg aria-hidden="true"><use href="#play"/></svg></span></button>') for i,t in enumerate(picks))
     cinema = gallery[gallery.index('<dialog'):]
-    bio = '我是左逸飞，做 AI 产品，也用代码拍短片。在这里看 Dealism 的产品决策、我独立开发的 Team、MakMok 样片、个人账号和我在做的 minip。'
+    bio = '我是 Flynn，做海外 AI 销售产品，独立设计、开发和推广 Dealism Team。按 AI 评测、激活留存、商业化、独立开发和内容创作浏览我的经历与作品。'
     projects = [
       ('product/', 'Dealism', 'AI 销售产品', '从一句「多少钱」开始，帮商家问清需求、交给销售跟进。', '体验五个场景', 'M5 6h22v14H15l-8 6v-6H5zM11 12h1m4 0h1m4 0h1'),
       ('build/', 'Dealism Team', '独立开发', '机构一次配置多个达人账号，按帖子向品牌汇报私信与点击。', '看活动交付', 'M4 10l12-6 12 6-12 6zM4 16l12 6 12-6M4 22l12 6 12-6'),
@@ -34,51 +29,51 @@ def render(host, icon, deck, gallery, films, card, cases):
         <div class="case-trail">{case_links}</div></div>"""
     notes = [
         ('team','规则发给达人后，<br>下周还有谁在用？','我独立完成 Team 的设计、开发和推广。把每次下发和后续执行对起来，我看到约 69% 的接收账号跑通过一次，约 56% 连续两周跑通同一条规则。一个人也能管多个账号，所以我另外核对了成员协作。','resume/#cv-agency','看 Team 使用数据'),
-        ('agent','任务建好了，<br>就算做对了吗？','一次老客跟进评测里，系统给了通过。我复核时发现，收件人还没确定。于是把收件人、内容、时间和授权逐项核对，把这条用例改判为失败。','resume/#cv-evaluation','看复测记录与验收标准'),
+        ('agent','顾客问价，<br>AI 该在哪一步停下？','有价目表，可以直接答价格。缺人数和时间，就先问。顾客要预留库存，AI 不能替店员承诺。我把这三种判断写进多轮评测，既查该答的有没有答，也查该交给人的有没有漏。','resume/#cv-benchmark','看三个版本的评测结果'),
         ('billing','为什么我没建议<br>给所有商家降价？','有的商家只是导入了历史对话，就已经用完额度。对他们，先要知道 AI 有没有接到过真实顾客。对只想自动接待的商家，我测算了接待、分析和跟进的成本，建议把基础接待拆出来单卖。','resume/#cv-credits','读商业化复盘')
     ]
     notebook=''.join(f'<div data-note="{k}"{"" if n==0 else " hidden"}><h2>{heading}</h2><p>{body}</p><a class="line-link" href="./{url}">{label} ↗</a></div>' for n,(k,heading,body,url,label) in enumerate(notes))
     return dedent(f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<title>Flynn 左逸飞 — AI 产品、独立开发与短片</title>
+<title>Flynn 左逸飞 · AI 产品经理与独立开发者</title>
 <meta name="description" content="{bio}"/><meta name="theme-color" content="#f7f7f2"/>
-<meta property="og:title" content="Flynn 左逸飞 — 产品与作品"/><meta property="og:description" content="{bio}"/>
-<meta property="og:image" content="{host}media/loops/bus.jpg"/><meta property="og:url" content="{host}"/>
+<meta property="og:title" content="Flynn 左逸飞 · AI 产品经理与独立开发者"/><meta property="og:description" content="{bio}"/>
+<meta property="og:image" content="{host}media/flynn.jpg"/><meta property="og:url" content="{host}"/>
 <meta name="referrer" content="no-referrer"/><link rel="icon" href="./mark.svg"/>
 <link rel="stylesheet" href="./style.css"/><link rel="stylesheet" href="./portfolio.css"/>
-<link rel="stylesheet" href="./cover.css"/><link rel="stylesheet" href="./signal.css"/><link rel="stylesheet" href="./studio.css"/>
+<link rel="stylesheet" href="./cover.css"/><link rel="stylesheet" href="./signal.css"/><link rel="stylesheet" href="./studio.css"/><link rel="stylesheet" href="./abilities.css"/><link rel="stylesheet" href="./phone.css"/>
 <script defer src="./vendor/anime.min.js"></script><script defer src="./app.js"></script>
-<script defer src="./reader.js"></script><script defer src="./studio.js"></script><script defer src="./cover.js"></script></head>
+<script defer src="./reader.js"></script><script defer src="./studio.js"></script><script defer src="./abilities.js"></script><script defer src="./phone.js"></script><script defer src="./cover.js"></script></head>
 <body data-view="studio" data-base="./" data-url="{host}" id="home">{icon}
 <header class="frame mast"><a class="brand" href="#home"><img src="./mark.svg" width="33" height="31" alt=""/>左逸飞</a>
-<nav aria-label="个人主页"><a href="#projects">作品</a><a href="#films">放映室</a><a href="#channel">个人账号</a><a href="#minip">minip<sup></sup></a><a href="#about">关于我</a></nav>
+<nav aria-label="个人主页"><a href="#skills">能力</a><a href="#projects">项目</a><a href="#films">短片</a><a href="#channel">个人账号</a><a href="#minip">minip<sup></sup></a><a href="#about">经历</a></nav>
 <div class="here"><span>杭州 <time id="local-time"></time></span><button id="share-page" aria-label="复制当前链接" title="复制当前链接"><svg><use href="#out"/></svg></button></div>
 </header>
 <main>
 <section class="frame opening"><div class="hello">
-<div class="eyeline"><span></span>AI 产品经理　/　独立开发者</div>
+<div class="eyeline"><span></span>AI 产品经理　·　8 年产品经验</div>
 <h1>Flynn<svg class="spark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 1v98M1 50h98M16 16l68 68M16 84l68-68"/></svg></h1>
-<h2>做 AI 产品，也用代码拍短片。</h2>
-<p>八年产品经验。在 <a href="./product/">Dealism</a> 做销售 Agent、自动化和商业化，独立开发并推广机构版 <a href="./build/">Team</a>。我也运营三个内容账号，正在做创作工具 <a href="#minip">minip</a>。</p>
-<div class="highlights" role="group" aria-label="代表成果，点击查看案例与统计范围">
-<a href="./resume/#cv-benchmark"><span>AI 客服离线评测通过率</span><strong>约 60% → 78%</strong><i>↗</i></a>
-<a href="./resume/#cv-instagram"><span>评论自动化首周激活率</span><strong>提高约 14 个百分点</strong><i>↗</i></a>
-<a href="./resume/#cv-agency"><span>Team 同一规则跨周执行率</span><strong>约 56%</strong><i>↗</i></a>
+<h2>我为海外商家做 AI 销售助手。</h2>
+<p>在 <a href="./product/">Dealism</a>，我设计 AI 如何接待顾客、何时交给销售，也负责计费与支付。我还独立设计、开发并推广了面向营销机构的 <a href="./build/">Team</a> 版。</p>
+<div class="highlights" role="group" aria-label="重点成果与案例">
+<a href="./resume/#cv-benchmark"><span>调整回答与转人工策略<small>客服专项离线通过率</small></span><strong>约 60% → 78%</strong><i>↗</i></a>
+<a href="./resume/#cv-instagram"><span>简化首条自动化规则配置<small>同期新账号首周激活率</small></span><strong>提高约 14 个百分点</strong><i>↗</i></a>
+<a href="./resume/#cv-agency"><span>让机构批量分发接待规则<small>接收账号中，两周都跑通同一规则的占比</small></span><strong>约 56%</strong><i>↗</i></a>
 </div>
-<div class="enter"><a class="primary" href="./resume/">全部 28 个案例 <span>↗</span></a><a class="line-link" href="#projects">看作品与演示 ↓</a></div>
+<div class="enter"><a class="primary" href="#skill-ai" aria-haspopup="dialog">看我的 AI 产品决策 <span>↗</span></a><a class="line-link" href="./resume/">全部经历与作品 ↗</a></div>
 </div>
-<div class="machine"><svg viewBox="0 0 640 430" class="wire" aria-hidden="true"><path d="M321 225C558 195 539 105 600 93C660 81 681 197 601 188C545 181 625 18 778 36"/></svg>
-{deck}</div></section>
+{abilities.index()}</section>
+{abilities.reader()}
 <section id="projects" class="frame block"><div class="chapter"><h2>精选作品</h2><small>SELECTED WORK</small><a href="#notes">产品手记 ↓</a></div>
 {rows}</section>
 <section id="notes" class="dark"><div class="frame notes"><div class="margin-note">
 <div class="eyeline"><span></span>产品手记　/　DEALISM</div>{notebook}
 </div>{cases}</div></section>
 <section id="films" class="frame block"><div class="chapter"><h2>放映室</h2><small>MAKMOK　/　CODE TO VIDEO</small><a href="./video/#films">全部 {len(films)} 支 ↗</a></div>
-<p class="intro-line">我为 MakMok 提供 Code to Video 样片和配套制作工作流。在《雨夜公交站》里，我用代码把雨声、车灯和脚步声排在同一条时间轴上。</p>
-<div class="picks">{''.join(card(i,t) for i,t in enumerate(picks))}</div>
-</section>{cinema}
+<p class="intro-line">我为 MakMok 提供 Code to Video 样片和配套工作流。左右滑动可以换片，点片名可放大播放。</p>
+<div class="film-stage">{deck}<div class="picks">{teasers}<a href="./resume/#cv-makmok" class="cut-study">看镜头设计与多语种工作流 ↗</a></div>
+</div></section>{cinema}
 <section id="channel" class="frame block">
 <div class="chapter"><h2>我运营的账号</h2><small>OFF THE CLOCK</small><a href="./video/#channel">看代表作与数据 ↗</a></div>
 <div class="socials">

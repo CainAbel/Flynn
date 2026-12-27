@@ -1,0 +1,161 @@
+/* Preserve every frame of a 9:16 source, with no hardware imagery or border. */
+.phone {
+  --inset: clamp(10px, 1.1vw, 16px);
+  position: relative;
+  isolation: isolate;
+  justify-self: center;
+  align-self: center;
+  width: min(100%, 388px, 42svh);
+  aspect-ratio: 9/16;
+  overflow: hidden;
+  border-radius: clamp(20px, 2.2vw, 34px);
+  color: white;
+  background: #070b15;
+  box-shadow: 0 16px 44px -19px rgb(11 18 49 / 38%);
+  margin: 0 auto;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+[data-view="video"] .hero .phone {
+  width: min(85%, 352px, 37svh);
+  box-shadow: 0 26px 70px -20px rgb(0 0 0 / 68%);
+}
+.phone video, .phone #pressScreen {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  touch-action: pan-y pinch-zoom;
+}
+.phone button {
+  color: inherit;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 100px;
+  text-shadow: 0 1px 4px #0007;
+}
+.phone #pressScreen {border-radius: inherit}
+.phone button:focus-visible, .phone input:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+}
+.phone svg {width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.9}
+.phone .phone-head, .phone .phone-controls {
+  position: absolute;
+  inset-inline: 0;
+  padding-inline: var(--inset);
+  transition: opacity .23s ease;
+}
+.phone .phone-head {
+  top: 0;
+  padding-block: 8px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(to bottom, #000a, transparent);
+}
+.phone #channelName {
+  padding-inline: 7px;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.phone #channelName svg {width: 17px; height: 17px}
+.phone .sound-toggle {background: rgb(0 0 0 / 24%); backdrop-filter: blur(12px)}
+.phone:not(.with-audio) .audible, .phone.with-audio .muted {display:none}
+.phone .phone-controls {
+  bottom: 0;
+  padding-block: 28px 12px;
+  background: linear-gradient(to top, #000b, #0007 52%, transparent);
+}
+.phone-track, .phone-actions {display:flex; align-items:center; justify-content:center}
+.phone-actions {gap: min(10%, 38px)}
+.phone-actions #status {background: #fff; color: #191a1c}
+.phone-actions #status svg {stroke-width: 0}
+.phone-track {
+  gap: 11px;
+  padding-inline: 6px;
+  font: 12px/1.1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 4px black;
+}
+.phone-track input {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+  height: 40px;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(to right, white var(--played,0%), #fff5 var(--played,0%)) center / 100% 3px no-repeat;
+  touch-action:none;
+}
+.phone-track input::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  appearance:none;
+  -webkit-appearance:none;
+  background:white;
+  border-radius:50%;
+}
+.phone-track input::-moz-range-thumb {width:12px;height:12px;border:0;background:white;border-radius:50%}
+.phone .phone-error {
+  position: absolute;
+  inset: 44% 0 auto;
+  text-align: center;
+  background: #000a;
+  padding: 12px;
+  font-size: 14px;
+  pointer-events: none;
+}
+.phone.calm:not(:has(:focus-visible)) :is(.phone-head,.phone-controls) {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (hover:hover) {
+  .phone button:not(#pressScreen):not(#status):hover {background:#0007}
+  .phone-actions #status:hover {background:#d6efdd}
+}
+@media (max-width:760px) {
+  .phone, [data-view="video"] .hero .phone {width: min(100%, 382px, 43svh)}
+  [data-view="video"] .hero .phone {margin-top: 26px}
+  .phone .phone-head {padding-top: 6px}
+  .phone .phone-controls {padding-bottom: 9px}
+}
+@media (orientation:landscape) and (max-height:520px) {
+  .phone, [data-view="video"] .hero .phone {width: min(100%, max(211px, 44svh))}
+  .phone #channelName {font-size: 14px}
+  .phone-actions {gap: 5%}
+}
+@media (prefers-reduced-motion:reduce) {
+  .phone .phone-head, .phone .phone-controls {transition:none}
+}
+@media (max-width:760px) and (orientation:portrait) {
+  #cinema {
+    width: min(96vw, 42dvh, 440px);
+    background: transparent;
+    border-radius: 0;
+  }
+  #cinema .cinema-frame {padding:0}
+  #cinema #film-player {
+    width:100%;
+    height:auto;
+    aspect-ratio:9/16;
+    border-radius: 20px;
+  }
+  #cinema #film-close {top:8px;right:8px}
+  #cinema .film-notes {padding: 12px 2px}
+  #cinema .film-notes .caption {position:static}
+}

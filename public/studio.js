@@ -42,13 +42,4 @@
       if (!node.hidden) enter(node);
     });
   });
-  const machine = $(".machine"), device = $("#deck");
-  machine.addEventListener("pointermove", e => {
-    if (e.pointerType !== "mouse" || reduceMotion.matches) return;
-    const rect = machine.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - .5;
-    const y = (e.clientY - rect.top) / rect.height - .5;
-    device.style.transform = "perspective(1000px) rotateX(" + (-y*10) + "deg) rotateY(" + (x*12) + "deg) rotate(-1deg)";
-  });
-  machine.addEventListener("pointerleave", () => device.style.transform = "");
 })();

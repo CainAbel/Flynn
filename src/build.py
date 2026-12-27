@@ -3,6 +3,7 @@ from pathlib import Path
 import sys
 sys.dont_write_bytecode = True
 import career
+import abilities
 import cover
 import studio
 import json
@@ -30,7 +31,7 @@ build = f'''<section id="build" class="engineering"><div class="wrap">
 <div class="workbench"><aside>FLOW PREVIEW　/　模拟项目</aside><h3>山野露营 · 达人活动</h3>
 <div id="flow" aria-live="polite"></div><div class="flow-buttons"><button id="step" type="button">生成邀请</button><button id="reset" type="button">重新体验</button></div></div>
 </div>
-<div class="sourcebar"><b>这个作品站也可以拆开看</b><div>{ext('model','Blender 播放器建模')}{ext('code','交互逻辑')}{ext('src','GitHub 仓库')}</div></div>
+<div class="sourcebar"><b>这个作品站也可以拆开看</b><div>{ext('phone','竖屏播放器')}{ext('paths','能力索引交互')}{ext('src','GitHub 仓库')}</div></div>
 </div></section>'''
 films = [
 ('key','那把钥匙','动态漫画','英语','01:18','把钥匙、箱子与人物表情分层，用雨夜的光线变化和手部动作推进悬疑。'),
@@ -109,8 +110,10 @@ for route,(label,role,tagline,about,cta,order) in routes.items():
         proof+='<span hidden>'+''.join(f'<i id="module-{m}"></i>' for m in ['agent','inbox','billing','automation','team'])+'</span>'
     short_links=''.join(f'<a href="#{k}">'+{'projects':'产品决策','build':'独立交付','films':'样片库','channel':'个人账号','gov':'政企案例'}[k]+'</a>' for k in seq)
     siblings=''.join(f'<a href="../{k}/">{v[0]} ↗</a>' for k,v in routes.items() if k!=route)
-    picture = host+('media/reel.jpg' if view=='video' else 'mark.svg')
+    viewer='<link rel="stylesheet" href="../phone.css"/><script defer src="../phone.js"></script>' if view=='video' else ''
+    picture = host+('media/reel.jpg' if view=='video' else 'media/flynn.jpg')
     feature=cover.featured_work(view,ext) if view in ('gov','build') else player
+    lens={'product':'ai','gov':'ai','video':'creative','build':'build'}[view]
     hero=f'''<div class="wrap hero"><div class="lead"><div class="eyebrow"><i></i>Flynn 左逸飞　/　作品</div>
 <h1>{label}</h1><h2>{tagline}</h2><p data-bio>{about}</p><div class="{"project-selector" if view=="product" else "focus"}">{proof}</div><div class="ctas"><a class="solid" href="#{seq[0]}">{cta}<svg><use href="#arrow"/></svg></a>{action}</div></div>
 {review + '<div id="module-stage" hidden></div>' if view == 'product' else feature}</div>'''
@@ -123,13 +126,13 @@ for route,(label,role,tagline,about,cta,order) in routes.items():
 <link rel="icon" href="{base}mark.svg"/><link rel="stylesheet" href="{base}style.css"/><link rel="stylesheet" href="{base}portfolio.css"/><link rel="stylesheet" href="{base}cv.css"/><link rel="stylesheet" href="{base}review.css"/>
 <link rel="stylesheet" href="{base}showcase.css"/><link rel="stylesheet" href="{base}cover.css"/><link rel="stylesheet" href="{base}interaction.css"/><link rel="stylesheet" href="{base}signal.css"/><link rel="stylesheet" href="{base}reel.css"/>
 <script defer src="{base}vendor/anime.min.js"></script><script defer src="{base}showcase.js"></script><script defer src="{base}app.js"></script><script defer src="{base}review.js"></script>
-<script defer src="{base}interaction.js"></script><script defer src="{base}signal.js"></script><script defer src="{base}reel.js"></script><script defer src="{base}reader.js"></script></head>
+<script defer src="{base}interaction.js"></script><script defer src="{base}signal.js"></script><script defer src="{base}reel.js"></script><script defer src="{base}reader.js"></script>{viewer}</head>
 <body data-view="{view}" data-base="{base}" data-url="{pageurl}">{icon}
 <div class="intro signal" id="home"><canvas id="signals" aria-hidden="true"></canvas><header class="wrap"><a class="brand" href="{base}"><img src="{base}mark.svg" width="42" height="40" alt=""/>Flynn</a>
 <nav aria-label="按方向浏览">{nav}</nav><button id="share-page" data-copy><svg><use href="#out"/></svg>复制本页链接</button></header>
 {hero}
 <div class="wrap playback"><button type="button" id="freeze" aria-label="暂停背景动画" hidden><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 5v10M13 5v10"/></svg><span>暂停动画</span></button></div>
-<div class="wrap quick" aria-label="更多作品">{short_links}<a href="../#minip">minip</a>{'' if view=='video' else '<a href="../#channel">个人账号</a>'}<a href="../#about">关于我</a></div></div>
+<div class="wrap quick" aria-label="更多作品">{short_links}<a href="../#skill-{lens}">看相关能力</a><a href="../#minip">minip</a>{'' if view=='video' else '<a href="../#channel">个人账号</a>'}<a href="../#about">关于我</a></div></div>
 <main>{contents}</main>
 <nav class="wrap onward" aria-label="继续浏览"><a href="../">← 个人主页</a>{siblings}<a href="../resume/">完整经历 ↗</a></nav>
 <footer><div class="wrap"><a href="#home" class="brand"><img src="{base}mark.svg" alt="" width="40" height="35"/>Flynn</a>{ext('src','本站源码')}<a href="#home">回到顶部 ↑</a></div></footer>
@@ -145,7 +148,7 @@ toc=''.join(f'<a href="#job-{j[0]}"><time>{j[1][:4]}</time>{name}</a>' for name,
 page.write_text(f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Flynn 左逸飞 · 项目经历与作品</title><meta name="description" content="AI 产品、独立开发和推广。查看左逸飞的七段工作经历、产品决策、作品和相关报道。"/>
-<meta property="og:image" content="{host}mark.svg"/><meta property="og:title" content="Flynn 左逸飞 · 项目经历与作品"/>
+<meta property="og:image" content="{host}media/flynn.jpg"/><meta property="og:title" content="Flynn 左逸飞 · 项目经历与作品"/>
 <link rel="icon" href="../mark.svg"/><link rel="stylesheet" href="../style.css"/><link rel="stylesheet" href="../portfolio.css"/><link rel="stylesheet" href="../cv.css"/><link rel="stylesheet" href="../review.css"/>
 <link rel="stylesheet" href="../showcase.css"/><link rel="stylesheet" href="../archive.css"/><script defer src="../cv.js"></script><script defer src="../reader.js"></script></head>
 <body class="cvpage" data-base="../" data-url="{host}resume/"><div class="intro" id="home">
@@ -154,14 +157,15 @@ page.write_text(f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8
 <button id="share-cv">复制履历链接 ↗</button></header>
 <div class="wrap cvhero"><small class="caption">项目档案　 /　杭州　 /　7 段经历　·　25 个工作案例</small>
 <h1>Flynn <em>左逸飞</em></h1><h2>AI 产品经理 · 出海 SaaS 与独立开发</h2>
-<p>八年多的产品经历，从消费订购、教育 SaaS、数字工会和政务 AI，到有赞 ZanAI 和交易哲学。我在 Dealism 负责销售 Agent、自动化和商业化，独立开发并推广 Team 版。</p>
+<p>八年多的产品经历，从消费订购、教育 SaaS、数字工会和政务 AI，到有赞 ZanAI 和交易哲学。我负责 Dealism 销售 Agent、自动化和商业化的产品设计，独立开发并推广 Team 版。</p>
 <div class="cvproof projects-five">
 <a href="#cv-benchmark"><b>Agent 评测 ↘</b><strong>约 60% → 78%</strong><span>客服离线通过率</span></a>
 <a href="#cv-inbox"><b>Inbox ↘</b><strong>约 14% → 20%</strong><span>注册当日激活率</span></a>
 <a href="#cv-credits"><b>商业化 ↘</b><strong>约 44% → 58%</strong><span>单渠道月付整体续扣率，首订持平</span></a>
 <a href="#cv-instagram"><b>Automation ↘</b><strong>提高约 14 个百分点</strong><span>新账号首周激活率</span></a>
 <a href="#cv-agency"><b>Team ↘</b><strong>约 56%</strong><span>接收账号跨周运行同一规则</span></a></div>
-<div class="read-note">数字已取整。点开案例可查看统计范围、比较对象和时间。</div>
+<div class="read-note">数据已取整，点开项目可查看样本范围与对照条件。</div>
+<div class="ability-paths"><b>按能力浏览</b>{''.join(f'<a href="../#skill-{r.key}">{r.title} ↗</a>' for r in abilities.paths)}</div>
 </div></div>
 <main id="directory" class="wrap cvgrid"><aside><div class="cvindex"><span class="caption">INDEX　/　履历目录</span>{toc}<a href="#creative"><time>＋</time>个人作品</a><button id="print-cv">打印履历</button><a href="#home">回到顶部 ↑</a></div></aside>
 <div class="cvmain"><div class="archive-bar"><div><b>项目经历</b><span>25 个工作案例 · 3 项个人实践</span></div><button id="expand-all" aria-expanded="false">全部展开 ＋</button></div>{career.render(ext, True)}

@@ -3,151 +3,6 @@ const $ = (s) => document.querySelector(s),
   $$ = (s) => Array.from(document.querySelectorAll(s));
 const compact = matchMedia("(max-width:760px)");
 let sync=()=>{};
-if ($("#deck")) {
-const deck = $("#deck"),
-  screenEl = $("#screen"),
-  vid = $("#preview"),
-  reel = $("#reel"),
-  peek = $(".peek");
-const reduce = matchMedia("(prefers-reduced-motion:reduce)");
-function fit() {
-  screenEl.style.transform =
-    "scale(" +
-    deck.clientWidth / 1500 +
-    ") matrix3d(1.032905055062,-.163909707322,0,-.000058306427,.32143165424,1.126454060935,0,.000041497329,0,0,1,0,88.01,472.2,0,1)";
-}
-new ResizeObserver(fit).observe(deck);
-fit();
-
-const scenes = [reel, vid, peek];
-const videos = scenes.filter(el => el.tagName === "VIDEO");
-const names = videos.length === 3 ? scenes.map(el => el.dataset.name)
-  : ["MakMok / 样片精选", "架空推演 / 视频节选", "Dealism Team / 产品"];
-if (videos.length === 3) {
-  $("#channelName").onclick = () => {
-    if (!on) return toggle();
-    document.querySelector('[data-film="' + scenes[ch].dataset.key + '"]').click();
-  };
-}
-let ch = document.body.dataset.view === "build" ? 2 : document.body.dataset.view === "gov" ? 1 : 0,
-  on = true,
-  running = !reduce.matches,
-  rate = 1,
-  vis = true,
-  osdTimer;
-function note(t) {
-  clearTimeout(osdTimer);
-  $("#osd").textContent = t;
-  $("#osd").hidden = false;
-  osdTimer = setTimeout(() => ($("#osd").hidden = true), 1100);
-}
-sync = function() {
-  const moving = running && on;
-  scenes.forEach((el, i) => (el.hidden = i !== ch));
-  screenEl.classList.toggle("off", !on);
-  $("#channelName").textContent = on ? names[ch] : "播放器已关闭";
-  $("#status use").setAttribute("href", moving ? "#pause" : "#play");
-  ["#pressScreen", "#status", "#control-play"].forEach((s) =>
-    $(s)?.setAttribute("aria-label", moving ? "暂停播放器" : "播放"),
-  );
-  for (const media of videos) {
-    if (moving && !media.hidden && vis && !document.hidden && !document.querySelector("#cinema[open]")) {
-      media.playbackRate = rate;
-      media.play().catch(() => {
-        if (
-          !media.hidden &&
-          media.paused &&
-          vis &&
-          running &&
-          !document.hidden &&
-          !document.querySelector("#cinema[open]")
-        ) {
-          running = false;
-          sync();
-        }
-      });
-    } else media.pause();
-  }
-  $$(".pchart i").forEach((el) => (el.style.animationPlayState = moving ? "running" : "paused"));
-}
-function change(d) {
-  ch = (ch + d + 3) % 3;
-  on = true;
-  running = !reduce.matches;
-  sync();
-}
-function toggle() {
-  running = !on || !running;
-  on = true;
-  sync();
-}
-function speed(x) {
-  rate = Math.max(0.5, Math.min(2, rate + x));
-  on = running = true;
-  sync();
-  note(rate + "×");
-}
-$("#pressScreen").onclick = toggle;
-$("#status").onclick = toggle;
-$$("[data-switch]").forEach((btn) => (btn.onclick = () => change(Number(btn.dataset.switch))));
-if ($(".pchart")) $(".pchart").innerHTML = [22, 41, 31, 55, 39, 64, 52, 73, 82, 57, 93, 74, 99, 90, 100]
-  .map((v, i) => '<i style="height:' + v + "%;animation-delay:-" + i * 123 + 'ms"></i>')
-  .join("");
-const keys = [
-  ["play", 1174, 605, "播放", toggle, 112],
-  ["prev", 1100, 611, "上一频道", () => change(-1)],
-  ["next", 1254, 593, "下一频道", () => change(1)],
-  ["faster", 1158, 525, "提高播放速度", () => speed(0.25)],
-  ["slower", 1196, 679, "降低播放速度", () => speed(-0.25)],
-  [
-    "stop",
-    1168,
-    762,
-    "停止播放",
-    () => {
-      running = false;
-      videos.forEach(el => el.currentTime = 0);
-      sync();
-    },
-  ],
-  ["menu", 1262, 752, "作品目录", () => ($("#projects") || $("#films")).scrollIntoView()],
-  [
-    "power",
-    1131,
-    351,
-    "开关电源",
-    () => {
-      on = !on;
-      sync();
-    },
-    120,
-  ],
-];
-for (const [key, x, y, title, fn, w = 77] of keys) {
-  const btn = document.createElement("button");
-  btn.style.cssText =
-    "left:" +
-    x / 15 +
-    "%;top:" +
-    y / 12.5 +
-    "%;width:" +
-    w / 15 +
-    "%;height:" +
-    (key === "power" ? 5 : w / 12.5) +
-    "%";
-  btn.setAttribute("aria-label", title);
-  btn.title = title;
-  btn.id = "control-" + key;
-  btn.onclick = fn;
-  $("#keys").appendChild(btn);
-}
-new IntersectionObserver(([e]) => {
-  vis = e.isIntersecting;
-  sync();
-}).observe(deck);
-document.addEventListener("visibilitychange", sync);
-sync();
-}
 const view = document.body.dataset.view,
   home = document.body.dataset.base,
   url = document.body.dataset.url;
@@ -169,8 +24,8 @@ const cases = [
       [
         "两人帐篷怎么租，多少钱？",
         "命中「多少钱」，触发首条私信。",
-        "双人帐篷一天 128 元。需要看营地空位吗？",
-        "顾客点击「查空位」后，Agent 继续确认入住日期。",
+        "想看双人帐租金吗？点击「看报价」。",
+        "顾客点击「看报价」后，AI 回复双人帐一天 99 元，再确认取用日期。",
       ],
       [
         "公司 50 人团建，能单独报价吗？",
@@ -193,7 +48,7 @@ const cases = [
     tabs: ["规则下发", "实际运行", "跨周运行"],
     title: "活动复盘 · 接收账号",
     items: [
-      ["亲子号和户外号都收到了活动规则的副本。","两份规则已送达","分别核对帖子和话术。规则送到后，还要由达人启用。"],
+      ["亲子号和户外号都收到了活动规则的副本。","两份规则已送达","分别核对帖子和话术。默认由达人确认后启用，也可在分发前确认范围并直接启用。"],
       ["两个账号都收到问价评论，并成功发出了开场私信。","首周都有实际接待","按账号核对发出私信的规则，排除其他活动的触发记录。"],
       ["次周只有户外号再次触发了这次下发的规则。","哪位达人还在用？","先查亲子号的帖子是否还有新问价。没有触发记录，可能是没有新咨询，也可能是规则被停用。"]
     ],
@@ -260,8 +115,8 @@ const cases = [
   },
   {
     name: "销售 Agent 的转人工策略",
-    job: "高分方案为什么没被选中？",
-    text: "我用同一批多轮对话对比客服策略。积极转人工的版本平均分更高，却把有答案的商品问题也交给了销售。改为先查依据和权限后，商品问答表现回升，该转人工的场景却更容易被漏掉。我的放行条件是先单独复核投诉与退款等高风险场景。",
+    job: "更常转人工，服务就更好吗？",
+    text: "我用同一批多轮用例比较三版策略。强化转接让销售反复回答有明确依据的商品问题。我推动先核对知识和权限，商品题通过率从约 13% 回到 80%，应转命中却从约 96% 降到 85%。上线前我会单独复核投诉和退款。",
     link: '<a href="'+home+'resume/#cv-benchmark">看三版对照数据 →</a>'+anchor("https://dealism.ai/products/ai-agent","销售 Agent 产品页"),
     question: "能回答、要追问，还是交给人工？",
     hint: "切换三条模拟咨询，看看信息是否充分、处理权限是否足够。",
@@ -372,7 +227,7 @@ async function copy(v) {
   }
 }
 $("#share-page").onclick = () => {
-  const target = /^#(?:file-|module-|case[0-6]|job-|cv-|agent$|metrics$|about$|projects$|minip$|notes$|films$|channel$|build$|gov$)/.test(location.hash);
+  const target = /^#(?:skill-|skills$|file-|module-|case[0-6]|job-|cv-|agent$|metrics$|about$|projects$|minip$|notes$|films$|channel$|build$|gov$)/.test(location.hash);
   copy(url + (target ? location.hash : ""));
 };
 if (dialog) $("#film-share").onclick = () => copy(new URL("video/", new URL(home, url)).href + "#film-" + selected.dataset.film);

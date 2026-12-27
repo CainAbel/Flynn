@@ -7,7 +7,7 @@
 <link rel="icon" href="../mark.svg"/><link rel="stylesheet" href="../style.css"/><link rel="stylesheet" href="../portfolio.css"/><link rel="stylesheet" href="../cv.css"/><link rel="stylesheet" href="../review.css"/>
 <link rel="stylesheet" href="../showcase.css"/><link rel="stylesheet" href="../cover.css"/><link rel="stylesheet" href="../interaction.css"/><link rel="stylesheet" href="../signal.css"/><link rel="stylesheet" href="../reel.css"/>
 <script defer src="../vendor/anime.min.js"></script><script defer src="../showcase.js"></script><script defer src="../app.js"></script><script defer src="../review.js"></script>
-<script defer src="../interaction.js"></script><script defer src="../signal.js"></script><script defer src="../reel.js"></script><script defer src="../reader.js"></script></head>
+<script defer src="../interaction.js"></script><script defer src="../signal.js"></script><script defer src="../reel.js"></script><script defer src="../reader.js"></script><link rel="stylesheet" href="../phone.css"/><script defer src="../phone.js"></script></head>
 <body data-view="video" data-base="../" data-url="https://flynn-works.pages.dev/video/"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
 <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
@@ -17,52 +17,47 @@
 <nav aria-label="按方向浏览"><a href="../product/">AI 产品</a><a href="../build/">独立开发</a><a href="../video/" aria-current="page">内容创作</a><a href="../gov/">政企项目</a></nav><button id="share-page" data-copy><svg><use href="#out"/></svg>复制本页链接</button></header>
 <div class="wrap hero"><div class="lead"><div class="eyebrow"><i></i>Flynn 左逸飞　/　作品</div>
 <h1>内容创作</h1><h2>用代码讲故事</h2><p data-bio>我为 MakMok 提供 Code to Video 样片和配套制作工作流。这里收录了 11 支样片。另有我开发的 AIUGC 数字人工具介绍，以及三个个人账号的作品与复盘。</p><div class="focus"><a href="#films"><small>01</small><b>11 支样片</b><span>5 种画风，3 种语言</span></a><a href="../resume/#cv-studio"><small>02</small><b>AIUGC 工具</b><span>数字人制作与多语种预览</span></a><a href="#channel"><small>03</small><b>个人账号</b><span>小红书 30 天曝光超 70 万</span></a></div><div class="ctas"><a class="solid" href="#films">播放样片<svg><use href="#arrow"/></svg></a><a class="text" href="../resume/">完整经历 <span aria-hidden="true">↗</span></a></div></div>
-<div class="device" aria-label="交互式播放器">
-          <div class="hardware" id="deck">
-            <img
-              src="../media/deck.png"
-              width="1500"
-              height="1250"
-              fetchpriority="high"
-              alt="一台蓝色的便携播放器，画面和机身按键可以互动"
-            />
-            <div class="screen" id="screen">
-              <video id="reel" poster="../media/reel.jpg" src="../media/reel.mp4" muted loop playsinline preload="none" aria-label="MakMok 样片混剪"></video>
-              <video
-                id="preview"
-                src="../media/timeline.mp4"
-                poster="../media/timeline.jpg"
-                muted
-                loop
-                playsinline
-                preload="none"
-                hidden
-              ></video>
-              <div class="peek" hidden>
-                <div class="blip">D</div>
-                <b>Dealism Team</b><span>多账号协作</span>
-                <div class="pchart"></div>
-              </div>
-              <div class="glass"></div>
-              <button id="pressScreen" aria-label="暂停播放器"></button>
-              <span id="osd" hidden></span>
-            </div>
-            <div id="keys"></div>
-          </div>
-          <div class="remote">
-            <button aria-label="上一频道" data-switch="-1">
-              <svg class="flip"><use href="#arrow" /></svg>
-            </button>
-            <button class="status" id="status" aria-label="暂停动画">
-              <svg><use href="#pause" /></svg></button
-            ><span id="channelName" aria-live="polite">MakMok / 样片精选</span
-            ><button aria-label="下一频道" data-switch="1">
-              <svg><use href="#arrow" /></svg>
-            </button>
-          </div>
-        </div></div>
+<div class="phone" id="screen" role="group" aria-label="竖屏样片，可左右滑动或按方向键切换">
+  <video id="reel" muted playsinline preload="none" data-key="bus" data-title="雨夜公交站" data-duration="00:34" poster="../media/films/bus.jpg" src="../media/films/bus.mp4" aria-label="雨夜公交站"></video>
+  <video hidden muted playsinline preload="none" data-key="key" data-title="那把钥匙" data-duration="01:18" poster="../media/films/key.jpg" src="../media/films/key.mp4" aria-label="那把钥匙"></video>
+  <video hidden muted playsinline preload="none" data-key="station" data-title="信号站第一夜" data-duration="00:52" poster="../media/films/station.jpg" src="../media/films/station.mp4" aria-label="信号站第一夜"></video>
+  <button type="button" id="pressScreen" aria-label="播放样片"></button>
+  <div class="phone-head">
+    <button type="button" id="channelName" aria-haspopup="dialog" aria-label="放大播放《雨夜公交站》">
+      <span aria-live="polite">雨夜公交站</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M4 14v6h6M14 10l6-6M4 20l6-6"/></svg>
+    </button>
+    <button type="button" class="sound-toggle" aria-label="打开声音">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+        <path class="muted" d="m16 10 5 5m0-5-5 5"/>
+        <path class="audible" d="M16 9q3 3 0 6m3-9q6 6 0 12"/>
+      </svg>
+    </button>
+  </div>
+  <div class="phone-controls">
+    <div class="phone-track">
+      <span class="elapsed">00:00</span>
+      <input aria-label="播放进度" type="range" min="0" max="34" value="0" step="0.1" disabled/>
+      <span class="length">00:34</span>
+    </div>
+    <div class="phone-actions">
+      <button type="button" data-switch="-1" aria-label="上一支">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M19 5 9 12l10 7Z"/></svg>
+      </button>
+      <button type="button" id="status" aria-label="播放样片">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#play"/></svg>
+      </button>
+      <button type="button" data-switch="1" aria-label="下一支">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg>
+      </button>
+    </div>
+  </div>
+  <span class="phone-error" role="status" hidden>未能加载，轻点重试</span>
+</div>
+</div>
 <div class="wrap playback"><button type="button" id="freeze" aria-label="暂停背景动画" hidden><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 5v10M13 5v10"/></svg><span>暂停动画</span></button></div>
-<div class="wrap quick" aria-label="更多作品"><a href="#films">样片库</a><a href="#channel">个人账号</a><a href="../#minip">minip</a><a href="../#about">关于我</a></div></div>
+<div class="wrap quick" aria-label="更多作品"><a href="#films">样片库</a><a href="#channel">个人账号</a><a href="../#skill-creative">看相关能力</a><a href="../#minip">minip</a><a href="../#about">关于我</a></div></div>
 <main><section id="films" class="films"><div class="wrap">
 <div class="title"><div><small class="caption">MAKMOK　/　CODE TO VIDEO</small><h2>用代码拍短片</h2></div><p>11 支样片，三种语言。点击海报，直接观看有声版。</p></div>
 <p class="filmdesc">我为 MakMok 提供 Code to Video 样片和配套制作工作流。以多语种版本为例，我保留角色动作和镜头，替换配音，再按语速调整字幕和镜头时长。</p><div class="refs"><a href="../resume/#cv-makmok">看镜头与工作流拆解 ↗</a><a href="../resume/#cv-studio">另看 AIUGC 开发 ↗</a></div>

@@ -147,3 +147,8 @@
  .scope-line th,.scope-line td{padding:3px 0}
  .headline-result,.scope-line table{margin:4px 0}
 }
+.ability-paths{display:flex;align-items:center;gap:0 22px;flex-wrap:wrap;margin-top:12px;font-size:14px}
+.ability-paths a{min-height:40px;color:var(--blue);display:flex;align-items:center}
+.ability-paths a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.ability-paths{font-size:13px;gap:0 15px}.ability-paths b{width:100%;margin-bottom:3px}.ability-paths a{min-height:36px}}
+@media print{.ability-paths{display:none}}
