@@ -201,3 +201,12 @@ body[data-view] .intro.signal {
  .compare-list strong,.use-case strong{font-size:15px}
  .compare-list>div span{text-align:center}
 }
+
+/* Section pages have their own titles and link back into the rest of the site. */
+body[data-view] .signal .lead h1 {font-size:clamp(50px,5.9vw,88px);margin:18px 0;line-height:1.15}
+body[data-view] .signal .lead h2 {font-size:clamp(21px,2vw,30px)}
+nav.onward {position:static;transform:none;display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;padding-block:30px}
+@media(max-width:760px){
+ body[data-view] .signal .lead h1{font-size:clamp(38px,11vw,55px);margin:12px 0}
+ nav.onward{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;height:auto}
+}

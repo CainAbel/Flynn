@@ -17,7 +17,7 @@ studies=[
       ('销售接手 · 先查库存再承诺','好，下午四点能给我留一顶吗？','周六下午四点取双人帐，租一天。我现在查库存，有货再跟您确认预留。','重新体验')]),
     ('billing','商业化','Dealism · 商业化复盘','涨价后付费回落，应该降价吗？',
      '我复盘试用漏斗，发现用完额度却没看过付费页的商家，平均用量反而更高。AI 开始做批量分析后，按回复条数也难以反映成本。',
-     '我建议基础接待单卖，参与计费开发和旧权益迁移。迁移前后，新客首次订阅和单渠道首次续费基本持平，订阅净收款按币种看有升有降。',
+     '最终保留订阅，按任务扣积分。我设计了用量明细和旧权益迁移。迁移前后，新客首订和单渠道首次续费基本持平，分币种净收款有升有降，尚不能确认整体增收。',
      'credits','读改造决策与复盘','credits','官方积分说明',
      [('业务问题 · 试用到付费','用完额度，商家得到了什么？','一家店把额度花在导入资料上，另一家用它接待了顾客。两家都用完了额度，续用的理由却不同。','比较两种方案'),
       ('我的取舍 · 成本与购买意愿','只需要自动接待的商家，该怎么买？','降低门槛能吸引价格敏感的商家。但对还没接到顾客的人，降价也没有回答“为什么值得买”。','看实际落地'),
@@ -67,17 +67,7 @@ def render(ext):
      <g id="scene-clock"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>
      <g id="scene-locked"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></g>
     </defs></svg>"""
-    return f"""<div class="wrap hero hiring">
-      <div class="lead"><div class="eyebrow"><i></i>杭州　·　求职方向　高级 AI 产品经理</div>
-      <h1>Flynn <span>左逸飞</span></h1>
-      <h2>销售 Agent 与出海 SaaS</h2>
-      <p>8 年以上产品经验。2025 年从有赞 ZanAI 加入交易哲学，负责 Dealism 的销售 Agent、自动化和商业化。</p>
-      <p>我帮海外商家把社媒问价变成可跟进的销售线索，也独立开发并推广了面向营销机构的 Team 版。</p>
-      <div class="ctas"><a class="solid" href="./resume/">完整履历<svg><use href="#arrow"/></svg></a><a class="text" href="./product/">体验五个产品场景 ↗</a></div>
-      <div class="extra-work"><a href="./gov/">政企智能审查</a><a href="./video/#films">11 支视频样片</a><a href="./video/#channel">个人账号</a></div>
-      </div>
-      <div class="casefile">{symbols}<div class="file-tabs" role="group" aria-label="选择项目经历">{selector}</div><div class="file-body" aria-live="polite">{panels}</div></div>
-    </div>"""
+    return f"""<div class="casefile">{symbols}<div class="file-tabs" role="group" aria-label="选择项目经历">{selector}</div><div class="file-body" aria-live="polite">{panels}</div></div>"""
 
 def featured_work(view, ext):
     if view == 'gov':

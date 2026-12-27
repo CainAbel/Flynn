@@ -84,6 +84,8 @@
     }
     const index=panels.findIndex(el=>location.hash==='#'+el.id);
     if(index>=0 || active<0 || !location.hash) show(Math.max(index,0));
+    // Hidden tabs have no layout until show() runs. Align after swapping the panel.
+    if(index>=0) requestAnimationFrame(()=>file.scrollIntoView({block:"start",behavior:"instant"}));
   }
   tabs.forEach((tab,i)=>{
     tab.onclick=()=>{

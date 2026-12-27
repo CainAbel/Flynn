@@ -18,8 +18,17 @@ function fit() {
 }
 new ResizeObserver(fit).observe(deck);
 fit();
-const names = ["MakMok / 样片精选", "架空推演 / 视频节选", "Dealism Team / 产品"];
+
 const scenes = [reel, vid, peek];
+const videos = scenes.filter(el => el.tagName === "VIDEO");
+const names = videos.length === 3 ? scenes.map(el => el.dataset.name)
+  : ["MakMok / 样片精选", "架空推演 / 视频节选", "Dealism Team / 产品"];
+if (videos.length === 3) {
+  $("#channelName").onclick = () => {
+    if (!on) return toggle();
+    document.querySelector('[data-film="' + scenes[ch].dataset.key + '"]').click();
+  };
+}
 let ch = document.body.dataset.view === "build" ? 2 : document.body.dataset.view === "gov" ? 1 : 0,
   on = true,
   running = !reduce.matches,
@@ -41,7 +50,7 @@ sync = function() {
   ["#pressScreen", "#status", "#control-play"].forEach((s) =>
     $(s)?.setAttribute("aria-label", moving ? "暂停播放器" : "播放"),
   );
-  for (const media of [reel, vid]) {
+  for (const media of videos) {
     if (moving && !media.hidden && vis && !document.hidden && !document.querySelector("#cinema[open]")) {
       media.playbackRate = rate;
       media.play().catch(() => {
@@ -81,7 +90,7 @@ function speed(x) {
 $("#pressScreen").onclick = toggle;
 $("#status").onclick = toggle;
 $$("[data-switch]").forEach((btn) => (btn.onclick = () => change(Number(btn.dataset.switch))));
-$(".pchart").innerHTML = [22, 41, 31, 55, 39, 64, 52, 73, 82, 57, 93, 74, 99, 90, 100]
+if ($(".pchart")) $(".pchart").innerHTML = [22, 41, 31, 55, 39, 64, 52, 73, 82, 57, 93, 74, 99, 90, 100]
   .map((v, i) => '<i style="height:' + v + "%;animation-delay:-" + i * 123 + 'ms"></i>')
   .join("");
 const keys = [
@@ -97,12 +106,11 @@ const keys = [
     "停止播放",
     () => {
       running = false;
-      reel.currentTime = 0;
-      vid.currentTime = 0;
+      videos.forEach(el => el.currentTime = 0);
       sync();
     },
   ],
-  ["menu", 1262, 752, "产品目录", () => $("#projects").scrollIntoView()],
+  ["menu", 1262, 752, "作品目录", () => ($("#projects") || $("#films")).scrollIntoView()],
   [
     "power",
     1131,
@@ -209,7 +217,7 @@ const cases = [
     name: "AIUGC",
     job: "数字人生产与多语种工作流",
     text: "同一条口播要覆盖不同市场。我开发了数字人生产工具和运营看板，让团队可以切换脚本、配音和画面，保留不同语种版本的对应关系。",
-    link: '<a href="#films">看后续的 MakMok 样片 ↓</a>',
+    link: '<a href="'+home+'video/#films">看后续的 MakMok 样片 →</a>',
     question: "同一段口播，如何适配三个市场？",
     hint: "切换语种，查看台词、配音与交付前的检查项。",
     tabs: ["巴西", "墨西哥", "美国"],
@@ -269,13 +277,13 @@ const cases = [
 const demo = $("#demo"),
   list = $("#cases");
 let active = view === "build" ? 1 : view === "video" ? 3 : 0;
-list.innerHTML = cases
+if (list) list.innerHTML = cases
   .map(
     (c, n) =>
       `<div class="case"><button id="case${n}" aria-controls="desc${n}"><span>${c.name}<small>${c.job}</small></span><span class="indicator" aria-hidden="true"></span></button><div class="desc" id="desc${n}" hidden><p>${c.text}</p><div class="refs">${c.link}</div></div></div>`,
   )
   .join("");
-if(view==="product") {
+if(view==="product" && list) {
   for(const k of [6,4,0,1,2,5,3])list.appendChild($("#case"+k).parentNode);
   active=6;
 }
@@ -313,8 +321,10 @@ $$(".case>button").forEach(
         (compact.matches ? b : $(".work")).scrollIntoView({ block: "start" });
     }),
 );
-compact.addEventListener("change", mount);
-selectProject(active);
+if (list) {
+  compact.addEventListener("change", mount);
+  selectProject(active);
+}
 const flowStates = [
   ["品牌活动","待接入","机构为山野露营建项目，把同一条邀请链接发给亲子达人和户外达人。","发出项目邀请"],
   ["亲子号与户外号","待授权","两位达人已注册，仍需各自授权 Instagram。机构无需索要账号密码。","模拟达人授权"],
@@ -328,10 +338,12 @@ function setFlow(i) {
   $("#flow").innerHTML = `<div class="flow-row"><b>${who}</b><span>${status}</span></div><p>${copy}</p>`;
   $("#step").textContent = btn;
 }
+if ($("#step")) {
 $("#step").onclick = () => setFlow((flow + 1) % flowStates.length);
 $("#reset").onclick = () => setFlow(0);
 setFlow(0);
-$("#audit").onclick = () => {
+}
+if ($("#audit")) $("#audit").onclick = () => {
   const open = $("#review").hidden;
   $("#review").hidden = !open;
   $("#audit").setAttribute("aria-expanded", open);
@@ -351,7 +363,7 @@ function announce(txt) {
 async function copy(v) {
   try {
     await navigator.clipboard.writeText(v);
-    if (dialog.open) {
+    if (dialog?.open) {
       $("#film-share").textContent = "已复制链接";
       setTimeout(() => ($("#film-share").textContent = "复制单片链接"), 1800);
     } else announce("链接已复制");
@@ -360,10 +372,10 @@ async function copy(v) {
   }
 }
 $("#share-page").onclick = () => {
-  const target = /^#(?:file-|module-|case[0-6]|job-|cv-|agent$|metrics$|films$|channel$|build$|gov$)/.test(location.hash);
+  const target = /^#(?:file-|module-|case[0-6]|job-|cv-|agent$|metrics$|about$|projects$|minip$|notes$|films$|channel$|build$|gov$)/.test(location.hash);
   copy(url + (target ? location.hash : ""));
 };
-$("#film-share").onclick = () => copy(url + "#film-" + selected.dataset.film);
+if (dialog) $("#film-share").onclick = () => copy(new URL("video/", new URL(home, url)).href + "#film-" + selected.dataset.film);
 function playFilm(card, autoplay = true) {
   selected = card;
   const k = card.dataset.film;
@@ -387,7 +399,7 @@ function playFilm(card, autoplay = true) {
       if (dialog.open && movie.paused && selected === card) announce("点击播放键继续");
     });
 }
-movie.addEventListener("error", () => {
+movie?.addEventListener("error", () => {
   if (dialog.open) announce("视频暂时无法加载，请稍后重试");
 });
 cards.forEach((c) => (c.onclick = () => playFilm(c)));
@@ -395,6 +407,7 @@ function stepClip(delta) {
   const visible = cards.filter((c) => !c.hidden);
   playFilm(visible[(visible.indexOf(selected) + delta + visible.length) % visible.length]);
 }
+if (dialog) {
 $("#film-next").onclick = () => stepClip(1);
 $("#film-close").onclick = () => dialog.close();
 dialog.addEventListener("click", (e) => {
@@ -425,6 +438,7 @@ function onHash() {
 }
 window.addEventListener("hashchange", onHash);
 onHash();
+}
 
 // Demonstration only. The two cohorts and all counts below are fictional.
 const demoGroups = [
@@ -457,7 +471,7 @@ function showMetrics(i) {
   $("#inference").textContent=why;
 }
 $$("#metric-switch button").forEach((b,n)=>b.onclick=()=>showMetrics(n));
-showMetrics(2);
+if ($("#chart")) showMetrics(2);
 function showSection() {
   const match = location.hash.match(/^#case([0-6])$/);
   const node = document.getElementById(location.hash.slice(1));
@@ -475,3 +489,25 @@ document.addEventListener("click", e => {
   if (a?.hash && a.href===location.href) showSection();
 });
 showSection();
+
+// Saved links can point to sections that used to appear on every page.
+function followArchiveLink() {
+  const key = location.hash.slice(1);
+  if (!key || document.getElementById(key)) return;
+  const routes = [
+    [/^(job-|cv-|journey$|creative$)/, "resume/"],
+    [/^(case[0-6]$|module-|projects$|metrics$|agent$)/, "product/"],
+    [/^(films$|film-|channel$)/, "video/"],
+    [/^build$/, "build/"], [/^gov$/, "gov/"],
+    [/^(file-|minip$|about$|notes$)/, ""]
+  ];
+  for (const [test, path] of routes) {
+    if (!test.test(key)) continue;
+    const next = new URL(home + path, location.href);
+    next.hash = key === "journey" ? "" : key;
+    if (next.pathname !== location.pathname) location.replace(next.href);
+    return;
+  }
+}
+window.addEventListener("hashchange", followArchiveLink);
+followArchiveLink();

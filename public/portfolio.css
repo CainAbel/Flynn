@@ -895,3 +895,21 @@ body.locked {
     animation: none !important;
   }
 }
+
+/* Deep links keep navigation and the current case ready to share. */
+html{scroll-padding-top:68px}
+.reader{position:fixed;z-index:9;inset:0 0 auto;color:#17191d;background:#fafaf6f5;border-bottom:1px solid #10152621;backdrop-filter:blur(13px)}
+.reader>div{display:flex;align-items:center;gap:26px;width:min(87%,1260px);margin:auto;height:54px;font-size:14px;font-weight:550}
+.reader a,.reader button{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.reader-brand{margin-right:auto;font:bold 20px Arial;letter-spacing:-.05em}
+.reader :is(button,a:hover){color:#2242d0}
+body.cvpage .cvindex{top:74px}
+@media(max-width:760px){
+ .reader>div{width:90%;gap:14px;font-size:13px;height:48px}
+ .reader-brand{font-size:17px;gap:3px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .reader{animation:arriveReader .2s ease-out}
+ @keyframes arriveReader{from{transform:translateY(-100%)}}
+}
+@media print{.reader{display:none!important}}

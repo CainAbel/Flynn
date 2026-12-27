@@ -4,6 +4,7 @@ import sys
 sys.dont_write_bytecode = True
 import career
 import cover
+import studio
 import json
 src = Path(__file__).resolve().parent
 out = src.parent / "public"
@@ -69,8 +70,7 @@ gov=f'''<section id="gov" class="wrap public-work">
 <div class="government-row"><h3>全域数字法治监督</h3><p>独立负责监督应用建设，从信访和政策文件中筛选线索，向业务处室汇报并组织全省培训。公开报道介绍了该应用与其他省级系统的协作。</p>{ext('court','浙江省检察院报道')}</div>
 <div class="government-row"><h3>浙江数字工会</h3><p>为浙江省、鄂州市总工会设计组织、会员和权限体系，重构审批流程并负责培训交付。在微信中搜索「浙江数字工会」可查看小程序。</p><div class="refs">{ext('union','省总工会案例')}{ext('zjapp','小程序入口说明')}</div></div>
 </section>'''
-history=career.render(ext)
-sections={'projects':projects,'build':build,'films':gallery,'gov':gov,'channel':(src/'accounts.html').read_text(),'journey':history}
+sections={'projects':projects,'build':build,'films':gallery,'gov':gov,'channel':(src/'accounts.html').read_text()}
 player=(src/'player.html').read_text()
 review=(src/'review.html').read_text()
 icon='''<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
@@ -79,37 +79,40 @@ icon='''<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" hei
 <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m6 4 13 8-13 8Z"/></symbol></defs></svg>'''
 routes={
-'product':('AI 产品','AI 产品经理 · 出海 SaaS','Dealism 的五项产品决策','8 年以上产品经验。我在 Dealism 负责销售 Agent、自动化和商业化，让商家把社媒问价变成可跟进的线索，并独立开发营销机构版 Team。','看决策复盘','projects build gov journey films channel'),
-'build':('独立开发','独立产品负责人','从达人接入到品牌复盘','我独立设计、开发并推广 Dealism Team。UGC 营销机构可以一次配置多个达人账号，保留各自的话术，再用内容表现向品牌解释下次该投什么。','体验活动交付','build projects films channel gov journey'),
-'video':('内容创作','AI 内容产品经理','用代码讲故事','我开发数字人生产工具，独立负责 MakMok 的 Code to Video 工作流。这里有 11 支多语种样片，另附三个个人账号的作品与复盘。','播放样片','films channel projects build gov journey'),
-'gov':('政企项目','政企产品经理','从业务规则到系统交付','在数字浙江和工福科技，我把一线人员使用的审查指引、组织权限和审批规则做进系统，负责业务汇报、试用反馈和培训交付。','看政企案例','gov journey projects build films channel')}
-for route in ['',*routes]:
-    view=route or 'product'
-    label,role,tagline,about,cta,order=routes[view]
+'product':('AI 产品','AI 产品经理 · 出海 SaaS','Dealism 的五项产品决策','我在 Dealism 负责销售 Agent、自动化和商业化，让商家把社媒问价变成可跟进的线索，并独立开发营销机构版 Team。','看决策复盘','projects'),
+'build':('独立开发','独立产品负责人','从达人接入到品牌复盘','我独立设计、开发并推广 Dealism Team。UGC 营销机构可以一次配置多个达人账号，保留各自的话术，再用内容表现向品牌解释下次该投什么。','体验活动交付','build'),
+'video':('内容创作','AI 内容产品经理','用代码讲故事','我开发数字人生产工具，独立负责 MakMok 的 Code to Video 工作流。这里有 11 支多语种样片，另附三个个人账号的作品与复盘。','播放样片','films channel'),
+'gov':('政企项目','政企产品经理','从文件审查到省级交付','在数字浙江和工福科技，我把一线人员使用的审查指引、组织权限和审批规则做进系统，负责业务汇报、试用反馈和培训交付。','看政企案例','gov')}
+(out/'index.html').write_text(studio.render(host, icon, player, gallery, films, card, cover.render(ext)))
+for route,(label,role,tagline,about,cta,order) in routes.items():
+    view=route
     seq=order.split()
-    base='../' if route else './'
+    base='../'
     nav=''.join(f'<a href="{base}{k}/"'+(' aria-current="page"' if k==route else '')+'>'+v[0]+'</a>' for k,v in routes.items())
-    pageurl=host+(route+'/' if route else '')
-    title=f'Flynn 左逸飞 · {role} | {tagline}'
-    if not route:
-        title='Flynn 左逸飞 · 高级 AI 产品经理求职作品集'
-        about='8 年以上产品经验。从有赞 ZanAI 到 Dealism，负责销售 Agent、海外 SaaS 商业化与机构版独立交付。'
+    pageurl=host+route+'/'
+    title=f'Flynn 左逸飞 · {label} | {tagline}'
     contents=''.join(sections[k] for k in seq).replace('@BASE@',base)
-    action=f'<a class="text" href="{base}resume/">完整履历 <span aria-hidden="true">↗</span></a>'
+    action=f'<a class="text" href="{base}resume/">完整经历 <span aria-hidden="true">↗</span></a>'
+    def destination(target):
+        if target in seq: return '#'+target
+        folder='resume' if target.startswith(('job-', 'cv-')) else 'product' if target.startswith('case') else target
+        return f'../{folder}/#{target}'
     focus={
         'product':[('case6','Agent 评测','转人工越积极，客服效果就越好吗？'),('build','独立交付','接入多个账号后，机构还在用吗？'),('metrics','转化分析','更多人进入收银台，为何付费没变？')],
-        'build':[('build','独立开发','从达人授权到品牌复盘'),('case5','找到客户','筛选经营场景，自动跟进'),('case2','本地支付','让巴西用户可以用 Pix 付款')],
-        'video':[('films','11 支样片','5 种画风，3 种语言'),('case3','生产工具','从多语种口播到代码动画'),('channel','个人账号','小红书 30 天曝光超 70 万')],
+        'build':[('build','独立开发','从达人授权到品牌复盘'),('case5','找到客户','筛选经营场景，自动跟进'),('case2','商业化','追踪首订、续费和净收款')],
+        'video':[('films','11 支样片','5 种画风，3 种语言'),('cv-studio','生产工具','从多语种口播到代码动画'),('channel','个人账号','小红书 30 天曝光超 70 万')],
         'gov':[('gov','智能审查','将文件疑点和原始依据关联'),('job-zhejiang','法治监督','从问题线索到全省培训'),('job-union','数字工会','如何设计跨层级的审批权限')]
     }[view]
-    proof=''.join(f'<a href="#{target}"><small>0{i}</small><b>{name}</b><span>{desc}</span></a>' for i,(target,name,desc) in enumerate(focus,1))
+    proof=''.join(f'<a href="{destination(target)}"><small>0{i}</small><b>{name}</b><span>{desc}</span></a>' for i,(target,name,desc) in enumerate(focus,1))
     if route=='product':
         proof=(src/'showcase.html').read_text()+'<p id="module-lead">选择上方项目，体验关键操作。</p><a href="'+base+'resume/#cv-agent" id="module-detail">读项目详情 ↗</a><a id="module-evidence" href="'+links["onca"]+'" target="_blank" rel="noopener noreferrer">官方产品页 ↗</a>'
         proof+='<span hidden>'+''.join(f'<i id="module-{m}"></i>' for m in ['agent','inbox','billing','automation','team'])+'</span>'
+    short_links=''.join(f'<a href="#{k}">'+{'projects':'产品决策','build':'独立交付','films':'样片库','channel':'个人账号','gov':'政企案例'}[k]+'</a>' for k in seq)
+    siblings=''.join(f'<a href="../{k}/">{v[0]} ↗</a>' for k,v in routes.items() if k!=route)
     picture = host+('media/reel.jpg' if view=='video' else 'mark.svg')
     feature=cover.featured_work(view,ext) if view in ('gov','build') else player
-    hero=cover.render(ext) if not route else f'''<div class="wrap hero"><div class="lead"><div class="eyebrow"><i></i>{'杭州　·　求职方向　高级 AI 产品经理' if view=='product' else '杭州　·　开放合作与工作机会'}</div>
-<h1>Flynn <span>左逸飞</span></h1><h2>{role}</h2><p data-bio>{about}</p><div class="{"project-selector" if view=="product" else "focus"}">{proof}</div><div class="ctas"><a class="solid" href="#{seq[0]}">{cta}<svg><use href="#arrow"/></svg></a>{action}</div></div>
+    hero=f'''<div class="wrap hero"><div class="lead"><div class="eyebrow"><i></i>Flynn 左逸飞　/　作品</div>
+<h1>{label}</h1><h2>{tagline}</h2><p data-bio>{about}</p><div class="{"project-selector" if view=="product" else "focus"}">{proof}</div><div class="ctas"><a class="solid" href="#{seq[0]}">{cta}<svg><use href="#arrow"/></svg></a>{action}</div></div>
 {review + '<div id="module-stage" hidden></div>' if view == 'product' else feature}</div>'''
     html=f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
@@ -119,22 +122,23 @@ for route in ['',*routes]:
 <meta name="theme-color" content="#080e1e"/><meta name="referrer" content="no-referrer"/>
 <link rel="icon" href="{base}mark.svg"/><link rel="stylesheet" href="{base}style.css"/><link rel="stylesheet" href="{base}portfolio.css"/><link rel="stylesheet" href="{base}cv.css"/><link rel="stylesheet" href="{base}review.css"/>
 <link rel="stylesheet" href="{base}showcase.css"/><link rel="stylesheet" href="{base}cover.css"/><link rel="stylesheet" href="{base}interaction.css"/><link rel="stylesheet" href="{base}signal.css"/><link rel="stylesheet" href="{base}reel.css"/>
-<script defer src="{base}vendor/anime.min.js"></script><script defer src="{base}cover.js"></script><script defer src="{base}showcase.js"></script><script defer src="{base}app.js"></script><script defer src="{base}review.js"></script>
-<script defer src="{base}interaction.js"></script><script defer src="{base}signal.js"></script><script defer src="{base}reel.js"></script></head>
+<script defer src="{base}vendor/anime.min.js"></script><script defer src="{base}showcase.js"></script><script defer src="{base}app.js"></script><script defer src="{base}review.js"></script>
+<script defer src="{base}interaction.js"></script><script defer src="{base}signal.js"></script><script defer src="{base}reel.js"></script><script defer src="{base}reader.js"></script></head>
 <body data-view="{view}" data-base="{base}" data-url="{pageurl}">{icon}
 <div class="intro signal" id="home"><canvas id="signals" aria-hidden="true"></canvas><header class="wrap"><a class="brand" href="{base}"><img src="{base}mark.svg" width="42" height="40" alt=""/>Flynn</a>
 <nav aria-label="按方向浏览">{nav}</nav><button id="share-page" data-copy><svg><use href="#out"/></svg>复制本页链接</button></header>
 {hero}
 <div class="wrap playback"><button type="button" id="freeze" aria-label="暂停背景动画" hidden><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 5v10M13 5v10"/></svg><span>暂停动画</span></button></div>
-<div class="wrap quick" aria-label="页内目录">{''.join(f'<a href="#{k}">'+{'projects':'产品决策','build':'独立交付','films':'样片库','channel':'个人账号','gov':'政企案例','journey':'完整履历'}[k]+'</a>' for k in seq)}</div></div>
+<div class="wrap quick" aria-label="更多作品">{short_links}<a href="../#minip">minip</a>{'' if view=='video' else '<a href="../#channel">个人账号</a>'}<a href="../#about">关于我</a></div></div>
 <main>{contents}</main>
+<nav class="wrap onward" aria-label="继续浏览"><a href="../">← 个人主页</a>{siblings}<a href="../resume/">完整经历 ↗</a></nav>
 <footer><div class="wrap"><a href="#home" class="brand"><img src="{base}mark.svg" alt="" width="40" height="35"/>Flynn</a>{ext('src','本站源码')}<a href="#home">回到顶部 ↑</a></div></footer>
 <div id="announce" role="status" hidden></div></body></html>'''
     page=out/route/'index.html'
     page.parent.mkdir(exist_ok=True)
     page.write_text(html.replace('="./media/','="'+base+'media/'))
 
-# Printable long-form version. The four entry points use this same underlying copy.
+# Printable long-form version.
 page=out/'resume'/'index.html'
 page.parent.mkdir(exist_ok=True)
 toc=''.join(f'<a href="#job-{j[0]}"><time>{j[1][:4]}</time>{name}</a>' for name,j in zip(['交易哲学','有赞 ZanAI','数字浙江','工福科技','有赞教育','高途微师','科大讯飞'],career.jobs))
@@ -143,8 +147,8 @@ page.write_text(f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8
 <title>Flynn 左逸飞 · 完整履历与作品</title><meta name="description" content="AI 产品、独立开发和推广。查看左逸飞的七段工作经历、产品决策、作品和相关报道。"/>
 <meta property="og:image" content="{host}mark.svg"/><meta property="og:title" content="Flynn 左逸飞 · 完整履历与作品"/>
 <link rel="icon" href="../mark.svg"/><link rel="stylesheet" href="../style.css"/><link rel="stylesheet" href="../portfolio.css"/><link rel="stylesheet" href="../cv.css"/><link rel="stylesheet" href="../review.css"/>
-<link rel="stylesheet" href="../showcase.css"/><script defer src="../cv.js"></script></head>
-<body class="cvpage"><div class="intro" id="home">
+<link rel="stylesheet" href="../showcase.css"/><script defer src="../cv.js"></script><script defer src="../reader.js"></script></head>
+<body class="cvpage" data-base="../" data-url="{host}resume/"><div class="intro" id="home">
 <header class="wrap"><a class="brand" href="../"><img src="../mark.svg" width="42" height="40" alt=""/>Flynn</a>
 <nav aria-label="作品方向"><a href="../product/">AI 产品</a><a href="../build/">独立开发</a><a href="../video/">内容创作</a><a href="../gov/">政企项目</a></nav>
 <button id="share-cv">复制履历链接 ↗</button></header>
@@ -157,6 +161,7 @@ page.write_text(f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8
 <main class="wrap cvgrid"><aside><div class="cvindex"><span class="caption">INDEX　/　履历目录</span>{toc}<a href="#creative"><time>＋</time>个人作品</a><button id="print-cv">打印履历</button><a href="#home">回到顶部 ↑</a></div></aside>
 <div class="cvmain">{career.render(ext, True)}
 <section id="creative"><h2>个人创作与作品</h2>
+<article class="story"><small>个人项目　/　开发中</small><h4>minip · 多账号创作工具</h4><p>我把运营个人账号时反复做的选题和审稿放进同一块看板。按账号定位从同一份素材拆出不同方向，确认选题后生成待审稿，再逐镜修改。</p><div class="refs"><a class="external" href="../#minip">试试同一个选题的三种开场 →</a></div></article>
 <article class="story"><small>内容工作流</small><h4>从一个假设到一条能复盘的短片</h4>
 <p>我先筛选同类账号中表现突出的选题，把开场承诺、冲突和转折拆成镜头。历史推演用代码同步时间轴、地图和字幕。发布后，分别看封面带来的点击和作品观看，再决定下一轮要换题材还是重写开头。</p>
 <div class="refs"><a class="external" href="../video/#films">MakMok 11 支有声样片 →</a><a class="external" href="../video/#channel">看个人作品与数据 →</a></div></article>
