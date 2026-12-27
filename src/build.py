@@ -113,7 +113,7 @@ for route,(label,role,tagline,about,cta,order) in routes.items():
     viewer='<link rel="stylesheet" href="../phone.css"/><script defer src="../phone.js"></script>' if view=='video' else ''
     picture = host+('media/reel.jpg' if view=='video' else 'media/flynn.jpg')
     feature=cover.featured_work(view,ext) if view in ('gov','build') else player
-    lens={'product':'ai','gov':'ai','video':'creative','build':'build'}[view]
+    lens={'product':'ai','gov':'ai','video':'build','build':'build'}[view]
     hero=f'''<div class="wrap hero"><div class="lead"><div class="eyebrow"><i></i>Flynn 左逸飞　/　作品</div>
 <h1>{label}</h1><h2>{tagline}</h2><p data-bio>{about}</p><div class="{"project-selector" if view=="product" else "focus"}">{proof}</div><div class="ctas"><a class="solid" href="#{seq[0]}">{cta}<svg><use href="#arrow"/></svg></a>{action}</div></div>
 {review + '<div id="module-stage" hidden></div>' if view == 'product' else feature}</div>'''
@@ -165,7 +165,8 @@ page.write_text(f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8
 <a href="#cv-instagram"><b>Automation ↘</b><strong>提高约 14 个百分点</strong><span>新账号首周激活率</span></a>
 <a href="#cv-agency"><b>Team ↘</b><strong>约 56%</strong><span>接收账号跨周运行同一规则</span></a></div>
 <div class="read-note">数据已取整，点开项目可查看样本范围与对照条件。</div>
-<div class="ability-paths"><b>按能力浏览</b>{''.join(f'<a href="../#skill-{r.key}">{r.title} ↗</a>' for r in abilities.paths)}</div>
+<div class="ability-paths"><b>通用能力</b>{''.join(f'<a href="../#skill-{r.key}">{r.title} ↗</a>' for r in abilities.paths)}</div>
+<div class="ability-paths"><b>业务能力</b>{''.join(f'<a href="../#field-{r.key}">{r.title} ↗</a>' for r in abilities.sectors)}</div>
 </div></div>
 <main id="directory" class="wrap cvgrid"><aside><div class="cvindex"><span class="caption">INDEX　/　履历目录</span>{toc}<a href="#creative"><time>＋</time>个人作品</a><button id="print-cv">打印履历</button><a href="#home">回到顶部 ↑</a></div></aside>
 <div class="cvmain"><div class="archive-bar"><div><b>项目经历</b><span>25 个工作案例 · 3 项个人实践</span></div><button id="expand-all" aria-expanded="false">全部展开 ＋</button></div>{career.render(ext, True)}

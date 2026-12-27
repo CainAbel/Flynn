@@ -1,11 +1,56 @@
 (() => {
  const panel=document.querySelector('#folio');
- const spreads=[...panel.querySelectorAll('[data-skill]')];
- const jackets=[...document.querySelectorAll('.jacket')];
+ const spreads=[...panel.querySelectorAll('.spread')];
+ const jackets=[...document.querySelectorAll('.axis,.jacket')];
  const choices=[...panel.querySelectorAll('.quick-pick a')];
  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
  const closer=panel.querySelector('.leave');
  const share=panel.querySelector('.share-skill');
+ const cabinet=document.querySelector('#skills');
+ const tabs=[...cabinet.querySelectorAll('.mode a')];
+ const picks=[...panel.querySelectorAll('.quick-pick')];
+ const length=picks[0].children.length;
+ const coords=[...cabinet.querySelectorAll('.tick')];
+ const radar=cabinet.querySelector('.radar');
+ const note=cabinet.querySelector('#mode-note');
+ function mode(field, animate=false) {
+    tabs.forEach((a,i)=>{
+      const show=Number(field)===i;
+      const area=document.getElementById(a.getAttribute('aria-controls'));
+      if(show) a.setAttribute('aria-current','true');
+      else a.removeAttribute('aria-current');
+      area.hidden=!show;
+      if(animate&&show&&!reduced.matches)area.animate([{opacity:.25,transform:'translateY(14px) scale(.97)'},{opacity:1,transform:'none'}],{duration:325,easing:ease});
+    });
+    note.textContent=field?'按行业和领域看项目':'点选维度查看项目';
+ }
+ function chooseMode(field) {
+    history.replaceState(null,'',field?'#industries':'#skills');
+    mode(field,true);
+    if(cabinet.getBoundingClientRect().top<0)cabinet.scrollIntoView({block:'start'});
+ }
+ tabs.forEach((a,i)=>a.addEventListener('click',e=>{
+   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();
+   chooseMode(i===1);
+ }));
+ function light(i){
+   coords.forEach((g,j)=>g.classList.toggle('lit',j===i));
+   jackets.slice(0,length).forEach((a,j)=>a.classList.toggle('lit',j===i));
+ }
+ jackets.slice(0,length).forEach((a,i)=>{
+   for (const el of [a,coords[i]]){
+     el.onpointerenter=el.onfocus=()=>light(i);
+     el.onpointerleave=el.onblur=()=>light(-1);
+   }
+   coords[i].onclick=()=>a.click();
+ });
+ radar.onpointermove=e=>{
+   if(reduced.matches||e.pointerType==='touch')return;
+   const r=radar.getBoundingClientRect();
+   radar.style.setProperty('--tilt',((e.clientX-r.left)/r.width-.5)*16+'deg');
+ };
+ radar.onpointerleave=()=>radar.style.setProperty('--tilt','0deg');
  const keyOf = hash => spreads.findIndex(s=> '#'+s.id===hash);
  let index=-1, trigger, inside=false, copyTimer, initialY;
  const ease='cubic-bezier(.19,.88,.28,1)';
@@ -19,6 +64,8 @@
      trigger=null;inside=false;
      return;
    }
+   mode(n>=length);
+   picks.forEach((el,i)=>el.hidden=i!==Number(n>=length));
    const current=spreads[n], start=!panel.open, prev=index;
    index=n;
    spreads.forEach((s,i)=>{s.hidden=i!==n});
@@ -45,13 +92,13 @@
  }
  function leave(){
    if(inside && history.state?.folio){history.back();return}
-   history.replaceState(null,'',location.pathname+location.search+'#skills');
+   history.replaceState(null,'',location.pathname+location.search+(index>=length?'#industries':'#skills'));
    const target=jackets[index];
    display(-1);
    document.getElementById('skills').scrollIntoView({block:'center',behavior:'instant'});
    target?.focus({preventScroll:true});
  }
- document.querySelectorAll('a[href^="#skill-"]').forEach(link=>link.addEventListener('click',e=>{
+ document.querySelectorAll('a[href^="#skill-"],a[href^="#field-"]').forEach(link=>link.addEventListener('click',e=>{
    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
    const n=keyOf(link.hash);
    if(n<0)return;
@@ -67,11 +114,15 @@
      if(n===i && !reduced.matches)row.animate([{transform:'translateY(5px)',opacity:.15},{transform:'none',opacity:1}],{duration:230,easing:ease});
    });
  });
+ panel.querySelectorAll('a[href="#channel"]').forEach(a=>a.onclick=()=>display(-1));
+ function sibling(delta){
+    return Math.floor(index/length)*length+(index+delta+length)%length;
+ }
  panel.addEventListener('keydown',e=>{
     if(e.key!=='ArrowRight' && e.key!=='ArrowLeft')return;
     if(e.altKey||e.ctrlKey||e.metaKey)return;
     e.preventDefault();
-    select((index+(e.key==='ArrowLeft'?-1:1)+spreads.length)%spreads.length);
+    select(sibling(e.key==='ArrowLeft'?-1:1));
     choices[index].focus({preventScroll:true});
  });
  panel.addEventListener('touchstart',e=>{
@@ -81,7 +132,7 @@
    if(!initialY)return;
    const dx=e.changedTouches[0].clientX-initialY[0],dy=e.changedTouches[0].clientY-initialY[1];
    initialY=null;
-   if(Math.abs(dx)>78&&Math.abs(dx)>Math.abs(dy)*2)select((index+(dx>0?-1:1)+spreads.length)%spreads.length);
+   if(Math.abs(dx)>78&&Math.abs(dx)>Math.abs(dy)*2)select(sibling(dx>0?-1:1));
  },{passive:true});
  share.onclick=async()=>{
     const link=document.body.dataset.url+'#'+spreads[index].id;
@@ -91,7 +142,15 @@
  closer.onclick=leave;
  panel.addEventListener('cancel',e=>{e.preventDefault();leave()});
  panel.addEventListener('click',e=>{if(e.target===panel)leave()});
- const restore=()=>{const n=keyOf(location.hash);if(n!==index)display(n)};
+ const restore=()=>{
+    if(location.hash==='#skill-creative')history.replaceState(null,'','#field-creators');
+    const n=keyOf(location.hash);
+    if(n!==index)display(n);
+    if(location.hash==='#industries'||location.hash==='#skills'){
+       mode(location.hash==='#industries');
+       if(location.hash==='#industries' && !inside)cabinet.scrollIntoView({block:'start',behavior:'instant'});
+    }
+ };
  addEventListener('hashchange',restore);
  addEventListener('pageshow',restore);
  restore();

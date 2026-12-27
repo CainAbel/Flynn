@@ -1,13 +1,14 @@
 """Flynn's front page. Case details, links and films come from the existing archive."""
 from textwrap import dedent
 import abilities
+import career
 
 
 def render(host, icon, deck, gallery, films, card, cases):
     picks = [next(f for f in films if f[0] == k) for k in ('bus','key','station','buttons')]
     teasers=''.join(card(i,t).replace('</button>', f'<span class="cut-note">{t[5]}</span><span class="cut-watch">播放 <svg aria-hidden="true"><use href="#play"/></svg></span></button>') for i,t in enumerate(picks))
     cinema = gallery[gallery.index('<dialog'):]
-    bio = '我是 Flynn，做海外 AI 销售产品，独立设计、开发和推广 Dealism Team。按 AI 评测、激活留存、商业化、独立开发和内容创作浏览我的经历与作品。'
+    bio = '我是 Flynn，做海外 AI 销售产品，独立设计、开发和推广 Dealism Team。从业务洞察、产品决策到交付复盘，按通用能力或行业领域查看我的 28 个案例。'
     projects = [
       ('product/', 'Dealism', 'AI 销售产品', '从一句「多少钱」开始，帮商家问清需求、交给销售跟进。', '体验五个场景', 'M5 6h22v14H15l-8 6v-6H5zM11 12h1m4 0h1m4 0h1'),
       ('build/', 'Dealism Team', '独立开发', '机构一次配置多个达人账号，按帖子向品牌汇报私信与点击。', '看活动交付', 'M4 10l12-6 12 6-12 6zM4 16l12 6 12-6M4 22l12 6 12-6'),
@@ -61,10 +62,10 @@ def render(host, icon, deck, gallery, films, card, cases):
 <a href="./resume/#cv-instagram"><span>简化首条自动化规则配置<small>同期新账号首周激活率</small></span><strong>提高约 14 个百分点</strong><i>↗</i></a>
 <a href="./resume/#cv-agency"><span>让机构批量分发接待规则<small>接收账号中，两周都跑通同一规则的占比</small></span><strong>约 56%</strong><i>↗</i></a>
 </div>
-<div class="enter"><a class="primary" href="#skill-ai" aria-haspopup="dialog">看我的 AI 产品决策 <span>↗</span></a><a class="line-link" href="./resume/">全部经历与作品 ↗</a></div>
+<div class="enter"><a class="primary" href="#skill-ai" aria-haspopup="dialog">看 AI 落地案例 <span>↗</span></a><a class="line-link" href="./resume/">全部经历与作品 ↗</a></div>
 </div>
 {abilities.index()}</section>
-{abilities.reader()}
+{abilities.reader(career.work)}
 <section id="projects" class="frame block"><div class="chapter"><h2>精选作品</h2><small>SELECTED WORK</small><a href="#notes">产品手记 ↓</a></div>
 {rows}</section>
 <section id="notes" class="dark"><div class="frame notes"><div class="margin-note">

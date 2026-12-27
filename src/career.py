@@ -1,6 +1,6 @@
 """Narrative, examples and public, rounded evidence for the case archive."""
 from results import results, reflections, evidence
-from abilities import paths
+from abilities import paths, field_for
 from typing import NamedTuple
 
 jobs = [
@@ -256,8 +256,10 @@ def story(c, n, ext):
     for key,label in c.links:
         dest=destination(key)
         links+=f'<a class="external" href="{dest}">{label} →</a>' if dest else ext(key,label)
-    path=next(r for r in paths if c.id in r.cases)
-    links+=f'<a href="../#skill-{path.key}">相关经历 · {path.title} ↗</a>'
+    sector=field_for(c.id)
+    links+=f'<a href="../#field-{sector.key}">领域 · {sector.title} ↗</a>'
+    for path in (r for r in paths if c.id in r.cases):
+        links+=f'<a href="../#skill-{path.key}">能力 · {path.title} ↗</a>'
     return f"""<article class="story record" id="cv-{c.id}">
       <details class="record-detail">
         <summary><span class="field"><span>{n:02d}</span>{c.field}</span>

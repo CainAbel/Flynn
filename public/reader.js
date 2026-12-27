@@ -13,6 +13,7 @@
   const share = bar.querySelector("button");
   const sections = [...document.querySelectorAll("main section[id], main article[id],.cvmain .story[id]")];
   const locationKey = () => {
+    if(home && location.hash==="#industries" && document.querySelector("#skills").getBoundingClientRect().bottom>100) return "industries";
     const target = Math.min(220, innerHeight * .3);
     const visible = sections.filter(el => {
       const r = el.getBoundingClientRect();

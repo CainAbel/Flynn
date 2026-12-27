@@ -27,7 +27,7 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory public
 - `src/links.json`、`src/player.html`、`src/accounts.html` 分别维护项目参考、无边框竖屏播放器和个人账号。
 - `public/app.js` 实现产品模拟、筛选、单片分享和播放互斥。
 - `public/style.css` 与 `public/portfolio.css` 管理布局、排版及移动端交互。站点尊重系统的减少动画偏好。
-- `src/abilities.py`、`public/abilities.js` 和 `public/abilities.css` 维护五个能力入口、作品档案与指标对照。
+- `src/abilities.py`、`public/abilities.js` 和 `public/abilities.css` 维护[通用能力六边图](https://flynn-works.pages.dev/#skills)和[业务领域索引](https://flynn-works.pages.dev/#industries)。六条轴按关联案例数等比例绘制，可跨项引用。同一案例在业务领域只归档一次。
 - `public/phone.js` 和 `public/phone.css` 实现 9:16 播放器、手势换片、声音和进度控制。
 - `public/media/films/` 保存网页播放版本。首页和视频专题直接使用三支原比例样片，单片分享跳转到完整片库。
 

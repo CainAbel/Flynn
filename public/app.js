@@ -227,7 +227,7 @@ async function copy(v) {
   }
 }
 $("#share-page").onclick = () => {
-  const target = /^#(?:skill-|skills$|file-|module-|case[0-6]|job-|cv-|agent$|metrics$|about$|projects$|minip$|notes$|films$|channel$|build$|gov$)/.test(location.hash);
+  const target = /^#(?:field-|industries$|skill-|skills$|file-|module-|case[0-6]|job-|cv-|agent$|metrics$|about$|projects$|minip$|notes$|films$|channel$|build$|gov$)/.test(location.hash);
   copy(url + (target ? location.hash : ""));
 };
 if (dialog) $("#film-share").onclick = () => copy(new URL("video/", new URL(home, url)).href + "#film-" + selected.dataset.film);
