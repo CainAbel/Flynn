@@ -187,28 +187,13 @@ def radar():
             ticks.append(f'M{xy(i+j/21,204)}L{xy(i+j/21,204+width)}')
     mesh = ''.join(f'<polygon points="{hexagon(scale*level)}"/>' for level in range(2,round(190/scale)+1,2))
     v,u,_ = proofs[paths[2].key]
-    return f"""<div id="skill-map" class="optics radar">
+    return f"""<div id="skill-map" class="optics radar" data-scale="{scale}">
+        <canvas class="trace-view" aria-hidden="true"></canvas>
         <svg viewBox="0 0 600 540" class="optical-chart" aria-hidden="true">
-          <defs>
-            <clipPath id="profile"><polygon points="{profile}"/></clipPath>
-            <radialGradient id="specular" gradientUnits="userSpaceOnUse" cx="200" cy="175" r="145">
-              <stop stop-color="white" stop-opacity=".78"/><stop offset=".4" stop-color="#73faff" stop-opacity=".25"/><stop offset="1" stop-color="#006eff" stop-opacity="0"/>
-            </radialGradient>
-            <radialGradient id="indigo"><stop stop-color="#0a0acd"/><stop offset=".42" stop-color="#0d1dfb" stop-opacity=".94"/><stop offset="1" stop-color="#1647fa" stop-opacity="0"/></radialGradient>
-          </defs>
           <path d="{''.join(ticks)}" class="calibration"/>
-          <image class="prism" href="./media/prism.webp" x="99" y="69" width="402" height="402"/>
-          <g class="blue-print">
-            <polygon points="{profile}" fill="#0a18ef"/>
-            <g clip-path="url(#profile)">
-              <image href="./media/crystal-blue.webp" x="101" y="71" width="398" height="398"/>
-              <polygon points="{profile}" fill="url(#specular)"/>
-            </g>
-            <polygon class="rim" points="{profile}"/>
-          </g>
           <g class="chart-grid">{mesh}</g>
+          <polygon class="rim" points="{profile}"/>
           {''.join(spokes)}
-          <ellipse cx="300" cy="270" rx="122" ry="94" fill="url(#indigo)" pointer-events="none"/>
           <ellipse class="radar-core" cx="300" cy="270" rx="77" ry="50"/>
         </svg>
         <div class="focus-proof" aria-hidden="true"><b>{v}</b><span>{u}</span></div>
@@ -220,12 +205,11 @@ def index():
     for i,row in enumerate(sectors):
         plates+=f"""<a class="jacket facet{' selected' if i==2 else ''}" data-i="{i}" href="#field-{row.key}" aria-haspopup="dialog"
              style="--i:{i}" data-label="{row.context}" data-count="{len(row.cases)}">
-             <span class="plate" aria-hidden="true"></span>
-             <span class="legend"><small>0{i+1}</small><strong>{row.title}</strong><i></i></span></a>"""
+             <span class="legend"><strong>{row.title}</strong><small>{len(row.cases)} 个案例</small></span></a>"""
     return f"""<div class="cabinet" id="skills">
-      <div class="capline"><div class="mode"><a href="#skills" aria-controls="skill-map" aria-current="true">通用能力</a><a href="#industries" aria-controls="field-map">业务能力</a></div><span id="mode-note">轴长代表关联案例数</span></div>
+      <div class="capline"><div class="mode"><a href="#skills" aria-controls="skill-map" aria-current="true"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 1 18 5.5V14.5L10 19 2 14.5V5.5Z M10 5 14 7.5V12.5L10 15 6 12.5V7.5Z"/></svg>通用能力</a><a href="#industries" aria-controls="field-map"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M1 6 10 1 19 6 10 11Z M1 10 10 15 19 10 M1 14 10 19 19 14"/></svg>业务能力</a></div><span id="mode-note">轴长代表关联案例数</span></div>
       {radar()}
-      <div id="field-map" class="optics" hidden><div class="layers">{plates}</div></div>
+      <div id="field-map" class="optics rack" hidden><canvas class="trace-view" aria-hidden="true"></canvas><div class="layers">{plates}</div></div>
       <div class="optics-line"><b>03 / 06</b><span>{proofs[paths[2].key][2]}</span><small>{len(paths[2].cases)} 个案例</small></div>
       </div>"""
 

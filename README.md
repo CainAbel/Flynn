@@ -41,6 +41,7 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory public
 
 ## 交互
 
-- 六轴雷达使用 `media/prism.webp` 和 `media/crystal-blue.webp`，业务领域使用 `media/clear.webp` 和 `media/cobalt.webp`。每项均可通过触控和键盘操作，也可以独立分享。
+- `public/scope.js` 绘制六轴雷达的等高线和六层电路板，`public/terminal.css` 管理首页的深色主题与手绘元素。所有能力与行业都可以点击、用键盘操作和独立分享。
+- `src/finder.py` 构建公开搜索索引 `public/find.json`。点击放大镜或按 ⌘ K、Ctrl K、/ 即可搜索专题、案例、能力和短片。搜索词只在浏览器内处理。
 - `src/screening.py` 读取统一的样片清单，`screening.js` 负责选片、说明和单片分享。播放器位于 `src/player.html` 和 `phone.js`。
 - `src/offhours.html`、`offhours.css` 和 `offhours.js` 管理个人账号印样和 minip 交互。内页统一使用 `edition.css` 和 `edition.js`。

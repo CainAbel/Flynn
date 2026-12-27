@@ -1,142 +1,264 @@
-/* Interior pages. Keep the archive's typographic print layout independent of the screen. */
+/* Interior screens. The print document keeps its white paper and ink. */
 @media screen {
-body:is(.cvpage,[data-view]:not([data-view=studio])) {
- --blue:#102cff; --ink:#09090b; --late:#101012; --sub:#44454d; --line:#d1d2d6;
- --paper:#f5f6f8; --accent:#102cff; --mono:"SFMono-Regular",Menlo,Consolas,monospace;
- --font:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
- background:#fff;color:var(--ink);font-variant-numeric:tabular-nums;
+html{color-scheme:dark;background:#0c0d0f}
+body:is(.cvpage,[data-view]){
+ --ink:#f1f1ed;--sub:#c0c3c9;--dim:#a2a6ad;--line:#303237;--paper:#14161a;
+ --base:#0c0d0f;--raised:#22252a;--blue:#ff9b54;--accent:var(--blue);--aqua:#99bff7;--late:var(--base);
+ --mono:Menlo,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+ --font:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+ --pad:clamp(46px,5vw,78px);
+ background:var(--base);color:var(--ink);font:15px var(--font);font-variant-numeric:tabular-nums
 }
-::selection{background:#102cff;color:white}
-body[data-view] .intro.signal, body.cvpage .intro{background:white;--lime:#102cff}
-#signals,.signal::before,.signal .playback,.quick a::before,.focus a::after{display:none}
-.intro.signal header,.intro header,.signal .quick{color:#09090b;border-color:#101012}
-.intro header .brand{gap:10px;letter-spacing:-.06em}
-.intro .brand img,.reader-brand img{filter:brightness(0)}
-.intro .brand img{width:35px}
-.reader{background:#fffffff7;border-bottom:1px solid #c8c9cf;box-shadow:none}
+::selection{background:#fdaf76;color:#080a0c}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
+body .wrap,.reader>div{width:min(90%,1140px)}
+body[data-view] .intro.signal,body.cvpage .intro{
+ --lime:var(--blue);position:relative;isolation:isolate;color:var(--ink);
+ background:var(--base);border-bottom:1px solid var(--line)
+}
+.intro.signal:before,.cvpage .intro:before{
+ content:'';inset:0;position:absolute;z-index:-1;pointer-events:none;
+ background:radial-gradient(#b4bac526 .75px,transparent .8px) center/17px 17px;
+ mask-image:linear-gradient(to bottom,transparent 5%,#000 25%,#000 65%,transparent)
+}
+#signals,.signal .playback,.quick a::before,.focus a::after{display:none}
+.intro header.wrap,.intro .quick{color:var(--sub);border-color:var(--line)}
+.intro header .brand,.reader .reader-brand{gap:7px;color:var(--ink);font:650 18px var(--mono);letter-spacing:-.055em}
+.intro .brand img,.reader .reader-brand img,footer .brand img{width:24px;height:24px;filter:none}
+.intro header nav,.intro header #share-page,.intro header #share-cv,.intro .quick a,.onward a,footer .wrap>a:not(.brand),.reader>div{font-size:13px;font-weight:500}
+.intro nav a[aria-current]:after{height:2px}
+.reader{color:var(--ink);background:#0c0d0ff2;border-color:var(--line)}
 .reader:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;transform:scaleX(var(--read,0));transform-origin:left;background:var(--blue)}
-.signal .hero .lead :is(h1,h2,.eyebrow,.ctas .text){color:var(--ink);text-shadow:none}
-.signal .hero .lead .eyebrow i{box-shadow:none}
-.signal .hero .lead>p,.signal .hero #module-lead,.signal .hero #module-evidence{color:#35363a;text-shadow:none}
-.signal .hero .lead #module-detail{color:var(--blue)}
-.signal .hero .lead h2{font-weight:700;letter-spacing:-.04em}
-body[data-view] .signal .hero .lead h1{font-size:clamp(58px,7.6vw,114px);line-height:1.07;letter-spacing:-.075em;font-weight:850;animation:none;margin:20px 0 26px -.04em}
-.signal .ctas .solid,.signal .lead .focus a,.signal .module-picks a,.signal .project-record,.signal .review-panel,.signal #module-stage,.filedemo,.workbench,#step,.demo[data-id],.labchart,.poster,.filters button{border-radius:0;box-shadow:none}
-.signal .ctas .solid{background:var(--ink);color:white;padding:13px 21px}
-.signal .ctas .solid:hover{background:var(--blue);color:white}
-.intro .ctas .text:hover,.intro .lead #module-evidence:hover{color:var(--blue)}
-.signal .lead .focus a{background:transparent;border:0;border-top:1px solid var(--line);padding:11px 0;align-items:center}
+.reader :is(button,a:hover),.intro header button:hover{color:var(--blue)}
+.signal .hero{min-height:0;padding-block:clamp(36px,4.4vw,68px)}
+.signal .lead .eyebrow,.cvpage .cvhero .caption,.cvpage .cvindex .caption,.caption{font:12px/1.5 var(--mono);color:var(--dim);letter-spacing:0}
+.signal .lead .eyebrow i,.review-top i{background:var(--blue);border-radius:1px;box-shadow:none}
+body[data-view] .intro .lead h1,.cvpage .cvhero h1{
+ display:table;position:relative;margin:15px 0 25px -.045em;
+ font:690 clamp(43px,4.55vw,60px)/1.09 var(--font);letter-spacing:-.053em;color:var(--ink)
+}
+/* The underline follows the title's actual width. */
+.signal .lead h1:after,.cvhero h1:after{
+ content:'';position:absolute;left:0;top:98%;width:102%;height:.24em;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath fill='%23ff9b54' d='M2 11Q22 5 62 4Q144 0 198 4Q201 6 183 6Q60 3 8 12Q1 13 2 11M48 10Q129 4 181 9Q182 10 175 10Q134 7 48 10'/%3E%3C/svg%3E") center/100% 100% no-repeat;transform:rotate(-1deg)
+}
+.cvpage .cvhero h1 em{font:520 .42em var(--font);color:var(--ink);letter-spacing:-.025em}
+.signal .lead h2,.cvpage .cvhero h2{font-size:clamp(19px,1.8vw,23px);line-height:1.36;margin-bottom:11px;color:var(--ink)}
+.signal .lead>p,.cvpage .cvhero p,.signal #module-lead{color:var(--sub);text-shadow:none;font-size:15px;line-height:1.78}
+.signal .lead>p{max-width:31em}
+.signal #module-detail,.signal #module-evidence,.refs :is(a,button){font-size:13px;color:var(--aqua)}
+.signal #module-evidence:hover,.signal #module-detail:hover,.refs :is(a,button):hover,.signal .lead .ctas .text:hover{color:var(--blue)}
+.signal .lead .ctas{font-size:14px;gap:21px}
+.signal .lead .ctas .solid,#step,#module-stage .advance,#film-next{background:var(--blue);color:var(--base);border-radius:5px;padding:11px 16px;box-shadow:none;border:0;font:580 14px/1.4 var(--font);min-height:44px;text-align:center}
+.signal .lead .ctas .solid:hover,#step:hover,#module-stage .advance:hover,#film-next:hover{background:#ffc197;color:var(--base)}
+.signal .lead .ctas .text{color:var(--ink)}
+.signal .lead .focus a,.signal .lead .module-picks a{background:none;border-radius:0;border:none;color:var(--ink);align-items:center;font-size:14px;min-height:44px;padding:10px 0}
+.signal .lead .focus a{border-top:1px solid var(--line)}
 .signal .lead .focus a:last-child{border-bottom:1px solid var(--line)}
-.signal .lead .focus b{color:var(--ink)}
-.signal .lead .focus small{font:13px var(--mono);color:var(--blue)}
-.signal .lead .focus span{color:#46464d}
-.signal .lead .focus a:hover{background:#f4f5ff}
-.signal .lead .focus a:hover b{color:var(--blue)}
-.signal .lead .module-picks{gap:0;display:flex;flex-wrap:wrap;border-bottom:1px solid #c5c6ca;margin-bottom:16px}
-.signal .lead .module-picks a{background:transparent;color:var(--ink);border:0;justify-content:center;align-items:center;min-height:46px;flex:1 auto;padding:0 6px;position:relative}
-.signal .lead .module-picks a span{display:none}
+.signal .lead .focus small{font:12px var(--mono);color:var(--blue)}
+.signal .lead .focus b{color:inherit}
+.signal .lead .focus span{color:var(--dim);font-size:13px}
+.signal .lead .focus a:hover,.signal .lead .focus a:hover span{color:var(--blue)}
+.signal .lead .module-picks{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);gap:0;margin:17px 0 12px}
+.signal .lead .module-picks a{position:relative;flex:1 auto;padding:0 6px;justify-content:center}
+.signal .lead .module-picks span{display:none}
 .signal .lead .module-picks a[aria-current],.signal .lead .module-picks a:hover{color:var(--blue)}
-.signal .lead .module-picks a[aria-current]::after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--blue)}
-.signal .module-picks a b{font-size:15px;font-weight:650}
-.signal .project-record{counter-reset:entry;background:#0d0d0f;color:white}
-.signal .project-record h2{background:transparent;border-bottom:1px solid #ffffff3b;font-weight:700}
-.signal .project-record>div{counter-increment:entry;border-color:#ffffff3b}
-.project-record h3:before{content:counter(entry,decimal-leading-zero);font:14px var(--mono);letter-spacing:0;margin-right:15px;color:#aebcff}
-.signal .project-record .external{color:#cad4ff}
-.signal .project-record p{color:#e1e1e4}
-.signal .project-record small{color:white;background:var(--blue);font-size:14px}
-.signal .project-record a:focus-visible,.films a:focus-visible{outline-color:white}
-.signal #agent{border:1px solid var(--ink)}
-.signal #agent .review-top,.winhead,.signal #module-stage,.intro .instrument,.films{background:#09090b}
-.signal #agent :is(.sample-thread,.sale-picks,.review-choices,.sales-mode,button),.instrument-inner :is(.mode-pick,.instrument-log,button),#demo :is(.window,.miniTabs,button){border-radius:0;box-shadow:none}
-.signal #agent .sample-thread,.signal #agent .sale-picks,.signal #agent .review-choices,#demo .miniTabs,.engineering,.demo[data-id],.filedemo{background:var(--paper)}
-#agent .review-top i{background:#7386ff;box-shadow:none}
-#agent .sales-mode button{color:#dddfe7}
-#agent .sales-mode [aria-pressed=true]{background:white;color:var(--ink)}
-#agent .sale-picks [aria-pressed=true],#agent .sample-thread>div:nth-child(2) span,#demo .reply,#module-stage .instrument-log .outgoing p{background:var(--blue);color:white}
-#sale .review-answer strong,.cvpage .cvindex .caption{color:var(--blue)}
-.winhead{color:#fff}
-.winhead span{color:#dddfe9}
-#module-stage .advance{text-align:center;margin-top:12px;padding:10px 12px}
-#module-stage .instrument-log,.instrument-inner .mode-pick{background:#1d1d20}
-#module-stage .mode-pick [aria-pressed=true],#module-stage .advance{background:var(--blue);color:white}
-#module-stage .mode-pick:after{background:#99a9ff}
-#module-stage :is(.instrument-note strong,.instrument-inner small){color:#a9b7ff}
-body .films .refs a{color:white;border-bottom:1px solid #64656b;margin-bottom:18px}
-.films .film small,.films p{color:#d5d6dd}
-main .title h2{letter-spacing:-.058em;font-weight:800}
-body .workbench,.filedemo{border-top:2px solid var(--blue);border-left:0}
-.ability-paths a,.chapter-links a,.cvmain .record .refs a{color:var(--blue)}
-/* A linked, five-column results index with a ledger below. */
-.cvpage .cvhero h1{font:850 clamp(82px,9.8vw,146px)/1 "Helvetica Neue",Arial,sans-serif;margin:14px 0 22px -.06em;letter-spacing:-.085em}
-.cvpage .cvhero h1 em{font-family:var(--font);font-size:.31em;letter-spacing:-.06em;color:var(--ink)}
-.cvpage .cvhero p{color:#414145;max-width:48em}
-.cvpage .cvhero .caption,.cvindex .caption{font:13px/1.55 var(--mono);letter-spacing:0;color:#313139}
-.cvpage .cvhero .cvproof{border-color:#141416;padding-top:0}
-.cvpage .cvhero .cvproof a{position:relative;padding-top:17px;isolation:isolate}
-.cvpage .cvhero .cvproof a b{color:var(--blue)}
-.cvpage .cvhero .cvproof a strong{font-weight:750}
-.cvpage .cvhero .cvproof a:before{position:absolute;content:"";inset:-2px 0 auto;height:3px;background:var(--blue);transform:scaleX(0);transform-origin:left}
+.signal .lead .module-picks a[aria-current]:after{content:'';position:absolute;inset:auto 0 -1px;height:2px;background:currentColor}
+.signal .lead .module-picks b{font:560 14px var(--mono);letter-spacing:-.04em}
+.signal .project-record,.signal #agent,.signal #module-stage,body .workbench,body .filedemo,body .labchart,#demo.demo[data-id]{
+ background:var(--paper);color:var(--ink);border:1px solid #34363b;border-radius:9px;
+ box-shadow:0 1px #ffffff06 inset,0 16px 40px -15px #0007
+}
+.signal .project-record{counter-reset:item}
+.signal .project-record h2,.signal #agent .review-top,.intro .instrument,.winhead{
+ background:#1c1e22;color:var(--ink);border-bottom:1px solid var(--line);font-size:16px
+}
+.signal .project-record h2{font-size:18px}
+.signal .project-record>div{counter-increment:item;border-color:var(--line)}
+.signal .project-record h3{font-size:16px}
+.project-record h3:before{content:counter(item,decimal-leading-zero);font:12px var(--mono);color:var(--blue);margin-right:13px}
+.signal .project-record p{font-size:14px;color:var(--sub)}
+.signal .project-record small{background:#0f1114;color:var(--dim)}
+.signal .project-record .external{font-size:13px;color:var(--aqua)}
+#agent .review-body h3,#module-stage h3{font-size:clamp(18px,1.7vw,21px);color:var(--ink)}
+#agent :is(.sales-mode,.sale-picks,.review-choices,.sample-thread),#module-stage :is(.mode-pick,.instrument-log),#demo .miniTabs{background:var(--base);border-radius:5px}
+#agent .review-top{padding-block:9px}
+#agent .review-top span{font-size:14px}
+#agent .review-intro,.instrument-note p{font-size:14px;color:var(--sub)}
+#agent :is(.sample-thread time,.no-reply span),.instrument-log div>b{color:var(--dim)}
+#agent .sample-thread>div:not(.no-reply) span,#module-stage .instrument-log :is(.incoming,.outgoing)>p,#demo .line{
+ background:var(--raised);color:var(--ink);box-shadow:none;border-radius:5px
+}
+#agent .sample-thread>div:nth-child(2) span,#module-stage .instrument-log .outgoing>p,#demo .line.reply{background:#27384f;color:#d9e9ff}
+#agent :is(.sales-mode,.sale-picks,.review-choices) button,#module-stage .mode-pick button,#demo .miniTabs button{
+ background:none;color:var(--sub);font-size:13px;border-radius:4px;box-shadow:none
+}
+:is(#agent,#module-stage,#demo) :is(.sales-mode,.sale-picks,.mode-pick,.review-choices,.miniTabs) button[aria-pressed=false]:hover{background:var(--raised);color:var(--ink)}
+:is(#agent,#module-stage,#demo) :is(.sales-mode,.sale-picks,.mode-pick,.review-choices,.miniTabs) button[aria-pressed=true]{background:#402b1d;color:#ffb987}
+#agent .review-more,.instrument-log,#test-output,#test-output :is(td,th){border-color:var(--line)}
+#agent .review-more{margin-top:0;padding-block:3px;font-size:13px}
+#sale .review-answer{min-height:82px;padding-bottom:16px}
+#sale .sample-thread{min-height:130px}
+#sale .review-answer strong,#module-stage .instrument-note strong,.instrument-inner small,.instrument-log>span{color:var(--aqua)}
+#agent .review-answer p,#test-output p{color:var(--sub)}
+#agent .review-verdict{color:#ffb987;background:#402b1d}
+#agent .review-verdict.allow{color:#88eaca;background:#15352b}
+#test-output{background:var(--base)}
+#test-output .right{color:#88eaca}
+#test-output .wrong{color:#ffb987}
+#module-stage .instrument{font:12px var(--mono);color:var(--dim)}
+#module-stage .mode-pick:after{background:var(--blue)}
+#module-stage .advance{margin-top:15px}
+
+
+.cvpage .cvhero{position:relative}
+.cvpage .cvhero:after{content:"";position:absolute;right:2%;top:22px;width:30%;height:245px;background:url("./media/computer.webp") center/contain no-repeat;pointer-events:none}
+@media(min-width:1040px){.cvpage .cvhero p{max-width:min(65%,47em)}}
+@media(min-width:761px) and (max-width:1039px){.cvpage .cvhero:after{height:160px;right:1%}}
+@media(max-width:760px){.cvpage .cvhero:after{top:44px;right:0;height:61px;background-position:right center}}
+
+.films .mk-reel{background:var(--paper);border-color:var(--line);border-radius:6px}
+.films .mk-preview strong{font-size:15px}
+.films .mk-hint{color:var(--dim)}
+/* Cases, workbench and cinema. */
+main .projects,main .channel,main .engineering,main .public-work,main .films{padding-block:var(--pad);background:var(--base)}
+main .title{margin-bottom:28px}
+main .title h2{font-size:clamp(22px,2.45vw,31px);letter-spacing:-.035em;line-height:1.38}
+main .title p,.case .desc,.devcopy p,.publicgrid p,.government-row p,.labintro p,.films .filmdesc{font-size:14px}
+main :is(.case>button,.devgrid h3,.publicgrid h3,.government-row h3,.labintro h3,.demo h3,.featured h3,blockquote){font-size:clamp(17px,1.6vw,21px)}
+main .case>button small{font-weight:450}
+#demo .window,#demo .miniTabs,#demo .winhead{box-shadow:none;border:1px solid var(--line);border-radius:5px;background:var(--base)}
+#demo .winhead{font-size:13px;border:0;border-bottom:1px solid var(--line);background:var(--raised)}
+#demo .winhead b{background:var(--blue)}
+#demo .metric{font-size:23px}
+#demo .miniTabs{background:var(--paper)}
+#demo .smallnote,#demo>p,#demo .winhead span,#demo .kpis span,.barpair small,#metric-note{color:var(--dim)}
+#demo .gauge,#demo .progress i:not(.done),.invite-track:before,.bars i{background:var(--line)}
+#demo .timeline{border-color:var(--line)}
+#demo .timeline b:before{border-color:var(--base)}
+#demo .nextStep{background:var(--blue);color:var(--base)}
+.pathway span{background:var(--raised);color:var(--sub);border-radius:4px;font-size:13px}
+.pathway span:last-child{background:#24344b;color:#dae8ff}
+.labkey span:first-child:before,.barpair div:first-of-type i{background:var(--aqua)}
+#inference,.flow-row,.government-row,.sourcebar{border-color:var(--line)}
+.public-work .government-row .refs{gap:4px 16px}
+.government-row .refs a{display:inline-flex;min-height:38px;align-items:center}
+#flow .flow-row span{background:#402b1d;color:#ffb987;border-radius:4px}
+#flow.connected .flow-row span{color:#88eaca;background:#15352b}
+.invite-track i{background:var(--paper);border-color:var(--dim)}
+.invite-track .current{background:var(--blue);box-shadow:0 0 0 4px #ff9b5433}
+#step,#audit,.flow-buttons button,#metric-switch button,.sourcebar,.sourcebar a,.filters button{font-size:14px}
+#announce{background:var(--ink);color:var(--base)}
+[data-view=video] .hero .phone,.poster,.showreel{border-radius:5px;box-shadow:none}
+.films .caption,.films .film small,.film-notes .caption,.channel .bars h4{color:var(--dim)}
+.films p,.film-notes p,.channel p{color:var(--sub)}
+.films .refs a{color:var(--aqua)}
+.filters button{border-radius:4px;color:var(--sub)}
+.filters button[aria-pressed=true]{background:var(--blue);color:var(--base)}
+.film strong,.profile b{font-size:16px}
+#cinema,#film-close{background:var(--paper);color:var(--ink);border-radius:6px}
+#cinema::backdrop{background:#08090ada}
+.channel,.others{border-color:var(--line)}
+.channel .featured p,.channel .bars a,.channel .ext{font-size:14px}
+/* Seven work chapters. Use a margin rail for navigation and fixed column widths for numeric comparisons. */
+.cvpage .cvhero p{max-width:47em}
+.cvpage .cvhero .projects-five{border-block:1px solid var(--line);padding:0}
+.cvpage .cvhero .cvproof a{position:relative;padding-block:15px;color:var(--ink);border-color:var(--line)}
+.cvpage .cvhero .cvproof a b{font-size:14px;color:var(--blue)}
+.cvpage .cvhero .cvproof a strong{font-size:clamp(15px,1.3vw,18px);font-weight:610}
+.cvpage .cvhero .cvproof a:before{content:'';position:absolute;inset:-1px 0 auto;height:2px;background:var(--blue);transform-origin:left;transform:scaleX(0)}
 .cvpage .cvhero .cvproof a:is(:hover,:focus-visible):before{transform:scaleX(1)}
-.cvpage .cvindex button{border-radius:0;background:var(--ink);color:#fff}
-.cvpage .cvindex button:hover{background:var(--blue)}
-.cvpage .cvmain .record:has(details[open]){border-color:var(--blue)}
-.cvmain .field>span{border:0;padding:0;font:14px var(--mono);color:var(--blue)}
+.cvhero .projects-five span,.read-note,.archive-bar span,.cvmain .toggle-label,.cvmain .headline-result span,.cvmain .scope-line small{color:var(--dim)}
+.cvpage .ability-paths{font-size:13px;margin-top:5px;column-gap:18px}
+.cvpage .ability-paths a,.cvpage .chapter-links a,.cvmain .record .refs :is(a,button){color:var(--aqua);border-color:var(--line);font-size:13px}
+.cvpage .cvindex a,.cvpage .cvindex button{font-size:14px}
+.cvpage .cvindex button{border:1px solid var(--line);border-radius:5px}
+.cvmain .archive-bar,.cvmain section+section,.cvmain .school,.cvmain #creative{border-color:var(--line)}
+.cvmain .archive-bar b{font-size:19px}
+.cvmain .job-name b,#creative h2{font-size:clamp(20px,2vw,25px)}
+.cvpage .job-body h3{font-size:17px;color:var(--ink)}
+.cvmain .job-name time,.cvmain .field>span{color:var(--dim);font:13px var(--mono)}
+.cvmain .field>span{padding:0;border:none}
 .cvmain .field>span:before{content:"["}
 .cvmain .field>span:after{content:"]"}
-.cvmain .field{color:var(--blue)}
-.cvmain .record-title{font-weight:720;letter-spacing:-.035em;color:var(--ink)}
-.cvmain .toggle-label:after{border:0;border-radius:0;font:normal 24px/1 var(--mono);color:var(--ink)}
-.cvmain .record-detail[open] .toggle-label:after,.cvmain summary:hover .toggle-label:after{background:var(--blue);color:#fff}
-.cvmain .record-detail[open] .toggle-label{color:var(--blue)}
-.cvmain .headline-result strong{font-weight:750;color:var(--blue)}
-.cvmain :is(.headline-result span,.toggle-label,.outcome,.job-lead){color:#42434b}
-.cvmain .vignette{background:var(--paper);border-color:#111}
-.cvmain .scope-line{background:#f1f4ff;border-color:var(--blue)}
-.cvmain .scope-line b,.cvmain .scope-line tbody td:last-child{color:#1026db}
-.cvmain .scope-line td{position:relative;padding-bottom:10px}
-.cvmain .scope-line td[data-proportion]:after{content:"";position:absolute;right:0;bottom:0;height:3px;background:#8a94b7;width:var(--proportion);transform-origin:right}
+.cvmain .record-title,.cvmain .headline-result strong{font-size:clamp(17px,1.5vw,19px)}
+.cvmain .record-title{color:var(--ink);letter-spacing:-.02em}
+.cvmain .record .headline-result strong,.cvmain .scope-line b,.cvmain .scope-line tbody td:last-child,.cvmain details[open] .toggle-label,.cvmain summary:hover .toggle-label{color:var(--blue)}
+.cvmain .outcome,.cvmain .detail-body>p,.cvmain .vignette p,.cvmain .scope-line p,.cvmain .scope-line table,.cvmain .scope-line thead th{color:var(--sub);font-size:15px}
+.cvmain .record:has(details[open]){border-color:var(--blue)}
+.cvmain .toggle-label:after{color:var(--ink);font:400 22px/1 var(--mono);border-color:var(--line);border-radius:5px}
+.cvmain .record-detail[open] .toggle-label:after,.cvmain .record-detail summary:hover .toggle-label:after{background:var(--blue);color:var(--base)}
+.cvmain .vignette,.cvmain .scope-line{background:var(--paper);border-left:2px solid var(--aqua)}
+.cvmain .scope-line{border-color:var(--blue)}
+.cvmain .scope-line td,.cvmain .scope-line th{border-color:var(--line)}
+.cvmain .scope-line td{position:relative;padding-bottom:11px}
+.cvmain .scope-line td[data-proportion]:after{content:"";position:absolute;right:0;bottom:0;height:3px;background:var(--aqua);width:var(--proportion);transform-origin:right}
 .cvmain .scope-line td[data-proportion]:last-child:after{background:var(--blue)}
 .cvmain .record .refs{border-top:1px solid var(--line);padding-top:7px}
-.cvmain .vignette p,.cvmain .detail-body>p,.cvmain .scope-line p{color:#25262d}
 @media(min-width:1061px){
- .cvpage .cvgrid{grid-template-columns:190px minmax(0,1fr)}
- .cvpage .cvmain .record .detail-body>p{display:grid;grid-template-columns:8.5rem 1fr;gap:10px}
- .cvpage .cvmain .detail-body>p>b{font-size:14px;line-height:2.05}
- .cvpage .cvmain .detail-body{max-width:58rem}
- .cvpage .cvindex a{border-top:1px solid var(--line);padding-inline:5px}
- .cvpage .cvindex a[aria-current]{background:#f1f4ff}
+ .cvpage .cvgrid{grid-template-columns:178px minmax(0,1fr)}
+ .cvpage .cvmain .detail-body>p{display:grid;grid-template-columns:106px 1fr;gap:12px}
+ .cvpage .cvmain .detail-body>p>b{line-height:2}
+ .cvpage .cvindex a{border-top:1px solid var(--line);padding-inline:6px}
+ .cvpage .cvindex a[aria-current]{background:#211a15}
 }
+@media(min-width:761px){.intro header.wrap{height:68px}.intro .quick{padding-block:4px}}
 @media(max-width:960px){
- .signal .module-picks a b{font-size:14px}
- .signal .lead .module-picks a{min-height:42px;padding:0 5px}
+ .intro header nav{gap:16px}
+ .signal .lead .module-picks b{font-size:12px}
+ .signal .lead .module-picks a{padding-inline:3px}
+ .signal .lead .focus b{min-width:4.2em}
 }
 @media(max-width:760px){
- body[data-view] .signal .hero .lead h1{font-size:clamp(52px,15vw,78px);margin:15px 0 17px -.04em}
- .cvpage .cvhero h1{font-size:clamp(66px,19vw,93px);margin:14px 0}
- .cvpage .cvhero .caption{font-size:11px}
- .cvpage .cvhero .cvproof a{padding-block:9px}
- .signal .hero .lead>p{font-size:15px}
- .signal .lead .module-picks a{padding-inline:4px}
- .cvmain .toggle-label:after{font-size:20px}
- .cvmain .record-detail summary{padding-bottom:18px}
- .cvmain .headline-result span{line-height:1.6}
+ .intro header.wrap{padding-top:4px}
+ .intro header nav{gap:6px}
+ .intro header .brand,.reader .reader-brand{font-size:16px}
+ .intro .brand img,.reader .reader-brand img{width:19px;height:19px}
+ .reader>div{gap:11px}
+ .intro .quick{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body[data-view] .intro .hero{padding:26px 0;gap:23px}
+ body[data-view] .intro .lead h1,.cvpage .cvhero h1{font-size:clamp(32px,9vw,39px);margin:10px 0 18px -.03em}
+ .intro .lead .eyebrow,.cvpage .cvhero .caption{font-size:11px}
+ .signal .lead>p,.cvpage .cvhero p{font-size:14px;width:100%;max-width:none}
+ .signal .lead .focus{margin-top:11px}
+ .signal .lead .focus a{padding:7px 0}
+ .signal .lead .module-picks{margin:12px 0 10px}
+ .signal .lead .module-picks a{padding:0 2px}
+ .signal .lead .module-picks b{font-family:var(--font);font-size:13px;letter-spacing:-.03em}
+ .signal .lead .ctas{margin-top:13px}
+ .signal .project-record{margin-top:0}
+ #agent .review-top span:first-child,.signal .project-record .external{font-size:13px}
+ #module-stage .mode-pick button,.signal #agent .sales-mode button{font-size:12px}
+ #agent .review-answer,.review-more{flex-wrap:wrap;gap:4px 10px}
+ #agent .review-more{margin-top:8px}
+ #agent .review-more>*{min-height:44px}
+ #sale .review-answer{min-height:0;padding-bottom:8px}
+ #sale .sample-thread{min-height:0}
+ .cvpage .cvhero .projects-five a{padding-block:9px}
+ .cvpage .cvhero .projects-five a:last-child{border-bottom:none}
+ .cvpage .ability-paths{margin-top:11px;column-gap:13px}
  .cvmain .record .refs :is(button,a){min-height:44px}
- .intro header .brand img{width:30px}
+ .cvmain .outcome,.cvmain .detail-body>p,.cvmain .vignette p,.cvmain .scope-line p{font-size:14px}
+ .cvmain .scope-line table,.cvmain .scope-line thead th{font-size:13px}
+ main .title{margin-bottom:20px}
+ main .title h2{font-size:22px}
 }
 @media(max-width:370px){
- .signal .lead .module-picks a b{font-size:12px}
- .signal .lead .module-picks a{padding-inline:3px}
- .signal .project-record a.external{font-size:12px}
- .signal .project-record h3:before{font-size:12px;margin-right:7px}
+ .intro header nav,.intro .quick a,.reader>div,.signal .lead .module-picks b,.cvmain .scope-line table,.cvmain .scope-line thead th{font-size:12px}
+ .reader>div{gap:8px}
+ .signal .project-record .external{font-size:12px}
+ .cvpage .cvhero h2{font-size:16px}
+ .signal .project-record h3{font-size:15px}
+ .signal .lead .module-picks a{padding-inline:1px}
+ .signal .lead .module-picks b{letter-spacing:-.05em}
+ #agent .review-top{padding-inline:4%}
 }
 @media(prefers-reduced-motion:no-preference){
- .cvpage .cvhero .cvproof a:before{transition:transform .33s cubic-bezier(.16,.8,.34,1)}
+ .cvpage .cvhero .cvproof a:before{transition:transform .24s cubic-bezier(.16,.8,.34,1)}
  .cvmain .toggle-label:after{transition:color .2s,background-color .2s}
- .signal .module-picks [aria-current]:after{animation:mark-tab .28s ease-out both;transform-origin:left}
- .signal .project-record>div:hover h3:before{color:#fff}
- .record-detail[open] .scope-line td[data-proportion]:after{animation:mark-tab .6s cubic-bezier(.21,.78,.29,1) both}
- @keyframes mark-tab{from{transform:scaleX(.05)}to{transform:scaleX(1)}}
+ .signal .module-picks [aria-current]:after,.record-detail[open] .scope-line td[data-proportion]:after{animation:mark-tab .33s ease-out both;transform-origin:left}
+ .record-detail[open] .scope-line td[data-proportion]:after{transform-origin:right}
+ @keyframes mark-tab{from{transform:scaleX(.06)}to{transform:scaleX(1)}}
 }
 }
 @media print{

@@ -122,11 +122,11 @@ for route,(label,role,tagline,about,cta,order) in routes.items():
 <title>{title}</title><meta name="description" content="{about}"/>
 <meta property="og:title" content="{title}"/><meta property="og:description" content="{about}"/>
 <meta property="og:type" content="website"/><meta property="og:url" content="{pageurl}"/><meta property="og:image" content="{picture}"/>
-<meta name="theme-color" content="#080e1e"/><meta name="referrer" content="no-referrer"/>
+<meta name="theme-color" content="#0c0d0f"/><meta name="referrer" content="no-referrer"/>
 <link rel="icon" href="{base}mark.svg"/><link rel="stylesheet" href="{base}style.css"/><link rel="stylesheet" href="{base}portfolio.css"/><link rel="stylesheet" href="{base}cv.css"/><link rel="stylesheet" href="{base}review.css"/>
 <link rel="stylesheet" href="{base}showcase.css"/><link rel="stylesheet" href="{base}cover.css"/><link rel="stylesheet" href="{base}interaction.css"/><link rel="stylesheet" href="{base}signal.css"/><link rel="stylesheet" href="{base}reel.css"/>
 <script defer src="{base}vendor/anime.min.js"></script><script defer src="{base}showcase.js"></script><script defer src="{base}app.js"></script><script defer src="{base}review.js"></script>
-<script defer src="{base}interaction.js"></script><script defer src="{base}reel.js"></script><script defer src="{base}reader.js"></script>{viewer}<link rel="stylesheet" href="../edition.css"/><script defer src="../edition.js"></script></head>
+<script defer src="{base}interaction.js"></script><script defer src="{base}reel.js"></script><script defer src="{base}reader.js"></script>{viewer}<link rel="stylesheet" href="../edition.css"/><script defer src="../edition.js"></script><link rel="stylesheet" href="../finder.css"/><script defer src="../finder.js"></script></head>
 <body data-view="{view}" data-base="{base}" data-url="{pageurl}">{icon}
 <div class="intro signal" id="home"><header class="wrap"><a class="brand" href="{base}"><img src="{base}mark.svg" width="42" height="40" alt=""/>Flynn</a>
 <nav aria-label="按方向浏览">{nav}</nav><button id="share-page" data-copy>复制本页链接</button></header>
@@ -146,10 +146,10 @@ page.parent.mkdir(exist_ok=True)
 toc=''.join(f'<a href="#job-{j[0]}"><time>{j[1][:4]}</time>{name}</a>' for name,j in zip(['交易哲学','有赞 ZanAI','数字浙江','工福科技','有赞教育','高途微师','科大讯飞'],career.jobs))
 page.write_text(f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Flynn 左逸飞 · 项目经历与作品</title><meta name="description" content="AI 产品、独立开发和推广。查看左逸飞的七段工作经历、产品决策、作品和相关报道。"/>
+<meta name="theme-color" content="#0c0d0f"/><title>Flynn 左逸飞 · 项目经历与作品</title><meta name="description" content="AI 产品、独立开发和推广。查看左逸飞的七段工作经历、产品决策、作品和相关报道。"/>
 <meta property="og:image" content="{host}media/flynn.jpg"/><meta property="og:title" content="Flynn 左逸飞 · 项目经历与作品"/>
 <link rel="icon" href="../mark.svg"/><link rel="stylesheet" href="../style.css"/><link rel="stylesheet" href="../portfolio.css"/><link rel="stylesheet" href="../cv.css"/><link rel="stylesheet" href="../review.css"/>
-<link rel="stylesheet" href="../showcase.css"/><link rel="stylesheet" href="../archive.css"/><script defer src="../cv.js"></script><script defer src="../reader.js"></script><link rel="stylesheet" href="../edition.css"/><script defer src="../edition.js"></script></head>
+<link rel="stylesheet" href="../showcase.css"/><link rel="stylesheet" href="../archive.css"/><script defer src="../cv.js"></script><script defer src="../reader.js"></script><link rel="stylesheet" href="../edition.css"/><script defer src="../edition.js"></script><link rel="stylesheet" href="../finder.css"/><script defer src="../finder.js"></script></head>
 <body class="cvpage" data-base="../" data-url="{host}resume/"><div class="intro" id="home">
 <header class="wrap"><a class="brand" href="../"><img src="../mark.svg" width="42" height="40" alt=""/>Flynn</a>
 <nav aria-label="作品方向"><a href="../product/">AI 产品</a><a href="../build/">独立开发</a><a href="../video/">内容创作</a><a href="../gov/">政企项目</a></nav>
@@ -171,3 +171,7 @@ page.write_text(f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8
 <div class="cvmain"><div class="archive-bar"><div><b>项目经历</b><span>25 个工作案例 · 3 项个人实践</span></div><button id="expand-all" aria-expanded="false">全部展开 ＋</button></div>{career.render(ext, True)}
 <p class="cvnote">职责与决策由我本人陈述，公开报道用于核对项目背景。情境示例经过改写。业务数据与个人账号数据按各自的时间和样本范围取整，交互演示所用虚构数据单独标注。</p></div>
 </main><footer><div class="wrap"><a href="../">Flynn · 作品首页</a><a href="#home">回到顶部</a></div></footer></body></html>''')
+
+# Tiny static search index, limited to titles and public navigation.
+import finder
+finder.build(out, career, abilities, films)

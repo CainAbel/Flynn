@@ -31,13 +31,13 @@ def home(films, card, deck):
     count = len(featured)
     return f'''<section id="films" class="screening" aria-label="MakMok 样片放映室">
   <div class="projection">
-    <div class="projection-line"><h2>Flynn / Short films</h2><span>MakMok · Code to Video</span><i aria-hidden="true"></i></div>
+    <div class="projection-line"><h2>短片放映室</h2><span>MakMok · Code to Video</span><i aria-hidden="true"></i></div>
     <div class="projection-body">
       {deck}
       <div class="strip" role="group" aria-label="从 {count} 支样片中选片">{''.join(frames)}</div>
       <div class="film-copy">
         <div class="reel-no"><span>FILM <b>01</b> / {count:02}</span><span>9:16</span></div>
-        <div aria-live="polite" class="cut-info">
+        <img class="pencil-cam" alt="" loading="lazy" src="media/camera.webp" width="122" height="122"/><div aria-live="polite" class="cut-info">
           <h3>{escape(title)}</h3>
           <div class="take"><span>{genre}</span><span>{lang}</span><time>{duration}</time></div>
           <p>{escape(note)}</p>
