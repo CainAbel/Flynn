@@ -1,0 +1,101 @@
+/* Career archive */
+.cvpage{--ink:#181b22;--sub:#424854;--blue:#2148d3;--line:#d7d9d4;--paper:#f8f8f4;--accent:#f6532d}
+.cvpage .intro{background:#f6f6f0}
+.cvpage .cvhero{padding:44px 0 32px}
+.cvhero .caption{color:#384158;letter-spacing:.06em}
+.cvhero h1{font:bold clamp(56px,6vw,92px)/1.04 Arial,sans-serif;letter-spacing:-.07em;margin:18px 0 23px -.04em}
+.cvpage .cvhero h1 em{font-size:.4em;letter-spacing:-.04em;color:#17191d}
+.cvhero h2{margin:0 0 10px;font-size:clamp(20px,2vw,28px)}
+.cvpage .cvhero p{max-width:46em;font-size:16px;line-height:1.75}
+.cvpage .cvproof{margin-top:28px;padding-top:18px;border-color:#cbcdc7}
+.cvpage .cvproof a:hover{text-decoration:none}
+.cvpage .cvproof a:hover b{text-decoration:underline;text-underline-offset:4px}
+.cvpage .cvproof a:focus-visible{outline-offset:3px}
+.cvgrid{padding:38px 0 70px;gap:0 4%}
+.cvindex{max-height:calc(100vh - 90px);overflow:auto}
+.cvindex .caption{color:#5a6170}
+.cvindex a{font-size:15px}
+.cvpage .cvindex a[aria-current] time{color:var(--blue)}
+.cvmain{max-width:none;min-width:0}
+.archive-bar,.archive-bar>div,.chapter-links,.field{display:flex;align-items:center}
+.archive-bar{justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:32px}
+.archive-bar>div{gap:16px}
+.archive-bar b{font-size:22px}
+.archive-bar span{font-size:14px;color:#535965}
+.archive-bar button{min-height:44px;font-weight:600;color:var(--blue);font-size:15px}
+.job-name{margin-bottom:10px}
+.job-name b{letter-spacing:-.04em;font-size:clamp(23px,2.3vw,33px)}
+.job-name time{font:14px/1.5 var(--mono)}
+.cvpage .job-body h3{font-size:19px;color:#172032;margin-bottom:3px}
+.cvpage .job-body .job-lead{font-size:15px;margin-bottom:18px;line-height:1.7}
+.cvmain section+section,.cvmain .school,.cvmain #creative{border-top:2px solid #20252d;margin-top:22px;padding-top:35px}
+.cvmain .record{padding:0;border-top:1px solid var(--line);position:relative}
+.cvmain .record-detail{position:relative;border:none}
+.cvpage .record-detail summary:after{display:none}
+.record-detail summary{position:relative;display:block;padding:24px 52px 23px 0;list-style:none}
+.record-detail summary::-webkit-details-marker{display:none}
+.field{font-size:14px;line-height:1.6;color:var(--blue);font-weight:600;gap:12px}
+.field>span{font:13px var(--mono);color:#525965;padding-right:11px;border-right:1px solid #b5bdcc}
+.record-title{display:block;font-size:clamp(19px,1.6vw,24px);font-weight:680;letter-spacing:-.035em;line-height:1.47;margin:8px 0}
+.outcome{display:block;line-height:1.75;color:#3a414e;font-size:16px}
+.toggle-label{display:inline-block;color:var(--blue);font-size:14px;font-weight:600;margin-top:12px}
+.toggle-label:after{content:'＋';display:grid;place-items:center;position:absolute;right:0;top:29px;border-radius:50%;border:1px solid #c9cdcf;width:36px;height:36px;line-height:1;font-size:21px;font-weight:400}
+.record-detail summary:hover .toggle-label:after,.record-detail[open] .toggle-label:after{color:white;background:var(--blue);border-color:var(--blue)}
+.record-detail[open] .toggle-label:after{content:'−'}
+.record-detail[open] .toggle-label span:first-child,.record-detail:not([open]) .toggle-label span:last-child{display:none}
+.detail-body{padding:0 0 24px}
+.cvmain .detail-body>p{margin:0 0 18px;line-height:1.85}
+.detail-body>p>b,.vignette b{font-size:14px;display:block;color:var(--ink);margin-bottom:4px}
+.vignette{border-left:3px solid var(--accent);padding:16px 22px;margin:18px 0 21px;background:#f7f6f0}
+.cvmain .vignette p{color:#262e3c;margin:0;line-height:1.75}
+.cvmain .record .refs{display:flex;gap:3px 21px;align-items:center;flex-wrap:wrap}
+.cvmain .record .refs :is(a,button){min-height:42px;font-size:14px;display:flex;align-items:center;font-weight:560;color:var(--blue)}
+.cvmain .refs .copy-case{margin-left:auto}
+.cvmain .record .refs button:hover{text-decoration:underline}
+.chapter-links{gap:5px 18px;flex-wrap:wrap;margin-bottom:14px}
+.chapter-links a{font-size:14px;color:var(--blue);min-height:37px;display:flex;align-items:center;border-bottom:1px solid #b1bdea}
+.cvpage .chapter-links a:hover{border-color:var(--blue)}
+#creative h2{font-size:26px;margin-bottom:20px}
+@media(max-width:960px){.cvindex{overflow:visible;max-height:none}.cvindex a{font-size:14px}.cvpage .cvindex{top:0}}
+@media(max-width:760px){
+ .cvpage .cvhero{padding:27px 0 24px}
+ .cvpage .cvhero h1{margin:15px 0 18px}
+ .cvpage .cvhero .caption{font-size:11px;letter-spacing:.01em}
+ .cvpage .cvhero p{font-size:15px}
+ .cvpage .cvproof{margin-top:18px;padding-top:11px}
+ .cvpage .cvhero .cvproof a{gap:6px;padding:0;display:grid;grid-template-columns:39% 1fr;align-items:center;font-size:13px;min-height:43px}
+ .cvpage .cvhero .cvproof a b{font-size:15px}
+ .cvgrid{padding-block:24px 50px;width:90%}
+ .cvmain section+section,.cvmain .school,.cvmain #creative{padding-top:26px;margin-top:12px}
+ .archive-bar{margin-bottom:22px}
+ .archive-bar>div{display:block}
+ .archive-bar span{display:block;font-size:12px;margin-top:4px}
+ .archive-bar button{font-size:13px}
+ .job-name{gap:6px}
+ .cvpage .job-body h3{font-size:18px}
+ .field{gap:8px;padding-right:30px;font-size:13px}
+ .record-detail summary{padding:22px 0 20px}
+ .toggle-label:after{height:29px;width:29px;top:17px}
+ .cvmain .detail-body>p,.outcome,.cvmain .vignette p{font-size:15px}
+ .vignette{padding:13px 16px}
+ .record-title{margin:11px 0 8px;font-size:19px}
+ .cvmain .refs .copy-case{margin:0}
+ .chapter-links{gap:4px 14px}
+}
+@media print{
+ .archive-bar,.chapter-links,.toggle-label,.copy-case{display:none!important}
+ .cvpage .cvhero,.cvgrid{padding:0}.cvpage .cvhero h1{font-size:28px;margin:0 0 8px}
+ .cvmain .record{break-inside:avoid}
+ .record-detail summary{padding:12px 0}
+ .record-title{font-size:13pt}
+ .outcome,.detail-body p,.cvpage .cvhero p,.cvmain .record .refs a{font-size:10pt!important;line-height:1.5!important}
+ .vignette,.cvmain .detail-body>p{margin:6px 0;padding-block:0}
+ .detail-body{padding:0}
+ .cvmain .record .refs a{min-height:20px}
+}
+
+.scope-line{display:flex;align-items:baseline;gap:8px 18px;flex-wrap:wrap;padding:14px 18px;background:#eef3fa;margin:0 0 18px;border-radius:4px}
+.scope-line strong{font-size:16px;color:#193b8d;line-height:1.5}
+.scope-line span{font-size:14px;line-height:1.6;color:#435475}
+@media(max-width:760px){.scope-line{padding:12px 14px;gap:4px}.scope-line span{width:100%;font-size:13px}}
+@media print{.scope-line{margin:0;padding:5px 0}.scope-line strong,.scope-line span{font-size:10pt}}

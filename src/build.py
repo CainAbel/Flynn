@@ -144,29 +144,20 @@ page.parent.mkdir(exist_ok=True)
 toc=''.join(f'<a href="#job-{j[0]}"><time>{j[1][:4]}</time>{name}</a>' for name,j in zip(['交易哲学','有赞 ZanAI','数字浙江','工福科技','有赞教育','高途微师','科大讯飞'],career.jobs))
 page.write_text(f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Flynn 左逸飞 · 完整履历与作品</title><meta name="description" content="AI 产品、独立开发和推广。查看左逸飞的七段工作经历、产品决策、作品和相关报道。"/>
-<meta property="og:image" content="{host}mark.svg"/><meta property="og:title" content="Flynn 左逸飞 · 完整履历与作品"/>
+<title>Flynn 左逸飞 · 项目经历与作品</title><meta name="description" content="AI 产品、独立开发和推广。查看左逸飞的七段工作经历、产品决策、作品和相关报道。"/>
+<meta property="og:image" content="{host}mark.svg"/><meta property="og:title" content="Flynn 左逸飞 · 项目经历与作品"/>
 <link rel="icon" href="../mark.svg"/><link rel="stylesheet" href="../style.css"/><link rel="stylesheet" href="../portfolio.css"/><link rel="stylesheet" href="../cv.css"/><link rel="stylesheet" href="../review.css"/>
-<link rel="stylesheet" href="../showcase.css"/><script defer src="../cv.js"></script><script defer src="../reader.js"></script></head>
+<link rel="stylesheet" href="../showcase.css"/><link rel="stylesheet" href="../archive.css"/><script defer src="../cv.js"></script><script defer src="../reader.js"></script></head>
 <body class="cvpage" data-base="../" data-url="{host}resume/"><div class="intro" id="home">
 <header class="wrap"><a class="brand" href="../"><img src="../mark.svg" width="42" height="40" alt=""/>Flynn</a>
 <nav aria-label="作品方向"><a href="../product/">AI 产品</a><a href="../build/">独立开发</a><a href="../video/">内容创作</a><a href="../gov/">政企项目</a></nav>
 <button id="share-cv">复制履历链接 ↗</button></header>
-<div class="wrap cvhero"><small class="caption">CURRICULUM VITAE　 /　杭州</small>
-<h1>左逸飞 <em>Flynn</em></h1><h2>AI 产品经理 · 出海 SaaS</h2>
-<p>8 年以上产品经验。2025 年初加入有赞 ZanAI，7 月项目独立后转入交易哲学。在 Dealism 负责销售 Agent、Instagram 自动化与商业化，独立交付 Team 版。此前在数字浙江做智能审查，在高途、有赞教育和科大讯飞做激活与订购转化。</p>
-
-<div class="cvproof projects-five"><a href="#cv-agent"><b>Agent ↘</b>从问价到预订</a><a href="#cv-inbox"><b>Inbox ↘</b>控制人工接管</a><a href="#cv-credits"><b>商业化 ↘</b>付费回落后怎么改</a><a href="#cv-instagram"><b>Automation ↘</b>从激活到付费</a><a href="#cv-agency"><b>Team ↘</b>多账号营销交付</a></div>
+<div class="wrap cvhero"><small class="caption">项目档案　 /　杭州　 /　7 段经历　·　25 个工作案例</small>
+<h1>Flynn <em>左逸飞</em></h1><h2>AI 产品经理 · 出海 SaaS 与独立开发</h2>
+<p>八年多的产品经历，从消费订购、教育 SaaS、数字工会和政务 AI，到有赞 ZanAI 和交易哲学。我在 Dealism 负责销售 Agent、自动化和商业化，独立开发并推广 Team 版。</p>
+<div class="cvproof projects-five"><a href="#cv-agent"><b>Agent ↘</b>商家如何验证报价</a><a href="#cv-inbox"><b>Inbox ↘</b>人和 AI 谁来接手</a><a href="#cv-credits"><b>商业化 ↘</b>用量上涨，首订持平</a><a href="#cv-instagram"><b>Automation ↘</b>从创建到次周运行</a><a href="#cv-agency"><b>Team ↘</b>规则下发后谁在用</a></div>
 </div></div>
-<main class="wrap cvgrid"><aside><div class="cvindex"><span class="caption">INDEX　/　履历目录</span>{toc}<a href="#creative"><time>＋</time>个人作品</a><button id="print-cv">打印履历</button><a href="#home">回到顶部 ↑</a></div></aside>
-<div class="cvmain">{career.render(ext, True)}
-<section id="creative"><h2>个人创作与作品</h2>
-<article class="story"><small>个人项目　/　开发中</small><h4>minip · 多账号创作工具</h4><p>我把运营个人账号时反复做的选题和审稿放进同一块看板。按账号定位从同一份素材拆出不同方向，确认选题后生成待审稿，再逐镜修改。</p><div class="refs"><a class="external" href="../#minip">试试同一个选题的三种开场 →</a></div></article>
-<article class="story"><small>内容工作流</small><h4>从一个假设到一条能复盘的短片</h4>
-<p>我先筛选同类账号中表现突出的选题，把开场承诺、冲突和转折拆成镜头。历史推演用代码同步时间轴、地图和字幕。发布后，分别看封面带来的点击和作品观看，再决定下一轮要换题材还是重写开头。</p>
-<div class="refs"><a class="external" href="../video/#channel">看个人作品与数据 →</a></div></article>
-<article class="story"><small>个人账号　/　2026 年 12 月</small><h4>日常解剖室 · 小红看综艺 · 梦梦茶话会</h4>
-<p>B 站发布 40 余条视频，历史推演代表作播放超 6 万，龙族推演播放超 3 万。小红书 11 月 20 日至 12 月 19 日曝光超 70 万、观看约 10 万，封面点击率约 14%。视频号可在微信内搜索「梦梦茶话会」。</p>
-<div class="refs"><a class="external" href="https://space.bilibili.com/18729120">B 站主页 ↗</a><a class="external" href="https://xhslink.com/o/AQJWA6J5LSS">小红书主页 ↗</a></div></article>
-</section><p class="cvnote">文中的公开资料用于了解产品和项目背景。职责、工作过程和判断由我本人陈述。产品互动使用模拟数据，个人账号数据按平台快照取整。</p></div>
+<main id="directory" class="wrap cvgrid"><aside><div class="cvindex"><span class="caption">INDEX　/　履历目录</span>{toc}<a href="#creative"><time>＋</time>个人作品</a><button id="print-cv">打印履历</button><a href="#home">回到顶部 ↑</a></div></aside>
+<div class="cvmain"><div class="archive-bar"><div><b>项目经历</b><span>25 个工作案例 · 3 项个人实践</span></div><button id="expand-all" aria-expanded="false">全部展开 ＋</button></div>{career.render(ext, True)}
+<p class="cvnote">职责与决策由我本人陈述，公开报道用于核对项目背景。情境示例经过改写。公司项目展示交付与验证结论，个人账号数据按平台记录取整。</p></div>
 </main><footer><div class="wrap"><a href="../">Flynn · 作品首页</a><a href="#home">回到顶部 ↑</a></div></footer></body></html>''')

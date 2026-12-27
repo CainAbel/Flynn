@@ -198,3 +198,12 @@ body{background:var(--paper);overflow-x:clip}
 @media(prefers-reduced-motion:reduce){
  .hardware,.spark,.index-line i,.years i,.picks img{transition:none}
 }
+
+.earlier{display:flex;gap:4px 26px;flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:25px;padding-top:18px;font-size:14px;color:var(--blue)}
+.earlier a{display:flex;align-items:center;min-height:44px}
+.earlier a:hover{text-decoration:underline}
+@media(max-width:760px){
+ .earlier{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:13px;line-height:1.6}
+ .enter{gap:19px}
+ #about .chapter a{font-size:12px}
+}
