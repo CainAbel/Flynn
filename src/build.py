@@ -33,7 +33,7 @@ build = f'''<section id="build" class="engineering"><div class="wrap">
 <div class="devgrid"><div class="devcopy"><h3>达人越来越多，机构怎样保证每个账号都接得住问价？</h3>
 <p>同一场品牌推广，达人发布的内容各不相同。逐个配置耗时，整套照搬又容易发错话术。我把品牌共用的销售目标、商品资料和接待规则放在项目里，批量分发后，由各账号核对自己的帖子和开场白。</p>
 <p>2026 年 8 月起，我复用 Dealism 的渠道授权与消息服务，独立完成原型、产品设计、前后端开发、维护与推广演示。机构可反复邀请新达人。品牌方通过只读报告比较每篇内容的私信和点击，无需获得运营权限。</p>
-<p><b>如何验证交付有效</b>　我把下发批次、接收账号和规则执行记录对应起来，在下发成功且观察满两周的接收账号里，约 56% 两周都跑通了同一条规则，约 48% 在 14 天里至少有 7 天运行成功。样本含代建与测试账号。我还修正了访问来源的重复计数，分别展示链接点击和站点访问。</p><div class="refs"><a href="../resume/#cv-agency">看使用数据</a><a href="../resume/#cv-attribution">协作和付费复盘</a>{ext('team','Team 产品页')}{ext('manual','实际使用指南')}</div></div>
+<p><b>如何验证交付有效</b>　我把下发批次、接收账号和副本逐一匹配。送达满两周的接收账号中，{career.results['agency'].value} 两周都跑通了同一条规则，含代建和测试。我再按开场私信的发送记录复核，排除账号里其他规则的影响。</p><div class="refs"><a href="../resume/#result-agency">看使用数据</a><a href="../resume/#cv-attribution">协作和付费复盘</a>{ext('team','Team 产品页')}{ext('manual','实际使用指南')}</div></div>
 <div class="workbench" id="walkthrough"><aside>FLOW PREVIEW　/　模拟项目</aside><h3>山野露营 · 达人活动</h3>
 <div id="flow" aria-live="polite"></div><div class="flow-buttons"><button id="step" type="button">生成邀请</button><button id="reset" type="button">重新体验</button></div></div>
 </div>
@@ -106,7 +106,7 @@ for route,(label,role,tagline,about,cta,order) in routes.items():
         folder='resume' if target.startswith(('job-', 'cv-')) else 'product' if target.startswith('case') else target
         return f'../{folder}/#{target}'
     focus={
-        'build':[('build','独立开发','从达人授权到品牌复盘'),('cv-agency','实际使用','约 56% 同一规则跨周运行，含代建和测试账号'),('cv-attribution','商业验证','规则跨周运行，能证明机构付费吗？')],
+        'build':[('build','独立开发','从达人授权到品牌复盘'),('cv-agency','实际使用',career.results['agency'].value+' 同一规则跨周运行，含代建和测试账号'),('cv-attribution','商业验证','规则跨周运行，能证明机构付费吗？')],
         'gov':[('gov','智能审查','将文件疑点和原始依据关联'),('supervision','法治监督','从问题线索到全省培训'),('union','数字工会','如何设计跨层级的审批权限')]
     }.get(view,[])
     proof=''.join(f'<a href="{destination(target)}"><small>0{i}</small><b>{name}</b><span>{desc}</span></a>' for i,(target,name,desc) in enumerate(focus,1))

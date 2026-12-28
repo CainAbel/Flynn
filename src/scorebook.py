@@ -1,5 +1,5 @@
 """The same rounded comparisons power the archive and the interactive product review."""
-from results import comparisons, repeat_proof
+from results import comparisons, repeat_proof, net_changes
 
 panels = [
     ('metrics','首次使用','instagram',[0,1], '商家卡在授权，还是第一条规则？',
@@ -22,16 +22,19 @@ panels = [
 
 def receipts():
     # Same currency and cohort conventions as the archive. No FX or total inferred.
-    groups=[('巴西雷亚尔','外部账号',9),('巴西雷亚尔','全部生产订单',-3),('美元','外部账号',-50)]
+    limit=60
     chart=''
-    for currency,scope,change in groups:
-        side='gain' if change>0 else 'dip'
+    for currency,scope,change in net_changes:
+        side='flat' if change is None else ('gain' if change>0 else 'dip')
+        # A flat rounded result has no bar. Never imply a measured exact zero.
+        width=abs(change or 0)*50/limit
+        label='基本持平' if change is None else f'约 {change:+}%'
         chart+=f"""<div class="net-row"><em>{currency}<small>{scope}</small></em>
-            <i aria-hidden="true" class="{side}" style="--delta:{abs(change)}%"></i>
-            <b>约 {change:+}%</b></div>"""
+            <i aria-hidden="true" class="{side}" style="--delta:{width:.2f}%"></i>
+            <b>{label}</b></div>"""
     return f"""<div class="reading" id="read-metrics-net" hidden>
-      <div><h3>巴西订阅收款增长了吗？</h3>
-        <p>我先用相同的月份和币种复核收款。只看外部账号，雷亚尔净收款有增长。把范围扩大到全部生产订单，变化方向就反过来了。</p>
+      <div><h3>订阅净收款增长了吗？</h3>
+        <p>我先用相同的月份和币种复核收款。只看外部账号，雷亚尔净收款有增长。纳入全部生产订单后，雷亚尔基本持平。</p>
         <p class="verdict">美元订阅净收款同期也在下降。币种和样本都会影响结论，我没有把单一市场的变化记成这轮改造带来的增收。</p>
         <details class="net-plan"><summary>下一步怎样验证付费意愿？</summary>
           <p>我的实验方案是在同一市场和获客渠道内，将已完成首次有效接待的商家随机分组。两组价格、额度和购买入口相同。一组只看余额，另一组还能回看有效询价和预约。</p>
@@ -40,8 +43,8 @@ def receipts():
         <a href="../resume/#cv-credits">查看计费决策和试用样本</a></div>
       <div class="paired"><div class="net-chart"><strong>9 月订阅净收款相对 7 月的变化</strong>
         {chart}
-        <div class="net-scale" aria-hidden="true"><span>−50%</span><span>0</span><span>+50%</span></div></div>
-        <small>2026 年收款月份，扣除退款，剔除加量包。横轴按各组 7 月净收款计算相对变化。前两行统计范围有重叠，币种之间未折汇。</small></div></div>"""
+        <div class="net-scale" aria-hidden="true"><span>−{limit}%</span><span>0</span><span>+{limit}%</span></div></div>
+        <small>2026 年按 UTC 收付月扣除成功退款，缺付款时间用记录创建时间。剔除可识别的加量包。外部账号属于全部生产订单的子集，币种未折汇。</small></div></div>"""
 
 def render():
     buttons, readings = [], []

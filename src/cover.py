@@ -46,7 +46,7 @@ def render(ext):
                 options=[('全面降价',why),('按需求拆分','我测算了各项任务的成本。基础接待有降价空间，分析和跟进成本较高。我建议让只需接待的商家单独买。')] if i==1 else [
                     ('付费转化',why),
                     ('首次续费','单渠道月付整体续扣约 44% 至 58%，但老订阅占比也升高了。首次续扣约 50% 至 52%。'),
-                    ('净收款','9 月对比 7 月，外部账号两种货币的订阅净收款走势相反。雷亚尔约增 9%，美元约降 50%。') ]
+                    ('净收款','9 月对比 7 月，外部账号两种货币的订阅净收款走势相反。雷亚尔上升，美元下降。扩大到全部生产订单后，雷亚尔基本持平。') ]
                 switches=''.join(f'<button type="button" aria-pressed="{str(j==0).lower()}" data-reading="{note}">{label}</button>' for j,(label,note) in enumerate(options))
                 body=f'<div class="use-case"><strong>{event}</strong><div role="group" aria-label="{role}">{switches}</div><p aria-live="polite">{why}</p></div>'
             frames+=f'<section data-frame="{i}" data-go="{action}"{" hidden" if i else ""}><div class="role-line"><b>{role}</b><small>{i+1} / {len(steps)}</small></div>{body}</section>'

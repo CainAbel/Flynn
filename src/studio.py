@@ -56,7 +56,7 @@ def render(host, icon, deck, gallery, films, cases):
 <div class="highlights" role="group" aria-label="Dealism 三项结果，数据取整，点开可查看对照">
 <a href="#work-agent" data-axis="ai"><strong>78%</strong><span>客服离线通过率<small>原版约 60%</small></span></a>
 <a href="#work-automation" data-axis="growth"><strong>+14<em>个百分点</em></strong><span>新客首周激活<small>IG · 11 月比 9 月</small></span></a>
-<a href="#work-team" data-axis="build"><strong>56%</strong><span>Team 跨周复用<small>含代建及测试</small></span></a>
+<a href="#work-team" data-axis="build"><strong>{career.results['agency'].value.removeprefix('约 ')}</strong><span>Team 跨周运行<small>含代建及测试</small></span></a>
 </div>
 <div class="enter"><a href="#projects">代表项目</a><a href="./resume/">完整履历</a><a href="#films">短片</a><a class="building" href="#minip"><i aria-hidden="true"></i>minip</a></div>
 </div>{composition.figure()}</section>
