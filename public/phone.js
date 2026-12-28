@@ -14,12 +14,22 @@
   const elapsed = find('.elapsed');
   const error = find('.phone-error');
   let index = 0, active = films[0], visible = false, muted = true;
-  let playing = !reduce.matches, timer, swipe, seeking = false, expanded = false;
+  let playing = !reduce.matches && !navigator.connection?.saveData, timer, swipe, seeking = false, expanded = false;
   const clock = t => {
     const seconds = Math.floor(t || 0);
     return [Math.floor(seconds/60), seconds%60].map(n => String(n).padStart(2, '0')).join(':');
   };
 
+  // Posters cost more than the HTML. Only fetch the selected one near the screen.
+  let near = false;
+  function showPoster(){
+    if (active.dataset.poster && !active.poster) active.poster = active.dataset.poster;
+  }
+  const approach = new IntersectionObserver(([entry])=>{
+    near = entry.isIntersecting;
+    if (near) showPoster();
+  }, {rootMargin:'240px 0px'});
+  approach.observe(frame);
   function progress() {
     const ready = Number.isFinite(active.duration) && active.duration > 0;
     seek.disabled = !ready;
@@ -64,6 +74,7 @@
   function choose(delta) {
     index = (index + delta + films.length) % films.length;
     active = films[index];
+    if (near || delta) showPoster();
     films.forEach(film => film.hidden = film !== active);
     expand.querySelector('span').textContent = active.dataset.title;
     expand.setAttribute('aria-label', '放大播放《' + active.dataset.title + '》');

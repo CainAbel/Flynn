@@ -89,3 +89,12 @@
  @keyframes present-page{from{transform:translateY(60px);opacity:.65}to{transform:translateY(0);opacity:1}}
  #project-sheet[open]{animation:present-page .26s cubic-bezier(.18,.74,.23,1)}
 }
+.sheet-peek{position:absolute;z-index:2;inset:auto auto max(74px,calc(env(safe-area-inset-bottom) + 68px)) 50%;transform:translateX(-50%);border-radius:20px;pointer-events:none;color:#ffba85;font:500 13px/1.35 var(--font);letter-spacing:.01em;background:#101115f2;border:1px solid #72523b;padding:9px 16px;white-space:nowrap}
+@media(max-width:760px){
+ .cabinet .mode a,.casefile .simulation :is(.sequence,.go-step,.back-step),.casefile .file-links a,
+ .offhours button,.enter a,.frame.colophon a{min-height:44px;min-width:44px}
+ .casefile .file-links a,.frame.colophon a{display:inline-flex;align-items:center}
+ .sheet-scroll{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+ .sheet-scroll p{-webkit-user-select:text;user-select:text}
+ .sheet-actions button:active,.sheet-copy:active{color:var(--copper)}
+}

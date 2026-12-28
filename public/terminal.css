@@ -465,3 +465,27 @@ footer.colophon{border-color:var(--rule);min-height:72px;font-size:13px;gap:23px
  .enter .primary{padding-inline:10px}
  .enter a+a{font-size:12px}
 }
+/* A six-stop scrubber keeps the radar explorable without a mouse. */
+.cabinet .dial,.dial label,.dial a{display:flex;align-items:center}
+.dial{gap:24px;margin-top:2px}
+.dial label{flex:1;min-width:0;gap:12px;cursor:pointer}
+.dial label span,.dial a{font:500 13px/1.4 var(--font);white-space:nowrap}
+.dial label span{color:#aeb2b9}
+.dial a{color:var(--ice);gap:6px;min-height:44px}
+.dial a svg{width:17px;height:17px}
+.dial a:is(:hover,:focus-visible){color:var(--copper)}
+.dial input{-webkit-appearance:none;appearance:none;touch-action:pan-y;min-width:0;flex:1;height:44px;cursor:ew-resize;margin:0;accent-color:var(--copper);
+ background:repeating-linear-gradient(to right,#8f939c 0 1px,transparent 1px 20%) center / calc(100% - 20px) 11px no-repeat,
+ linear-gradient(90deg,#52555d,#52555d) center / calc(100% - 18px) 1px no-repeat}
+.dial input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;border-radius:4px;height:20px;width:18px;background:linear-gradient(90deg,#ff9b54 40%,#563624 40% 50%,#ff9b54 50%);border:3px solid #ff9b54;box-shadow:0 0 12px #ff9b543a}
+.dial input::-moz-range-thumb{width:16px;height:20px;background:#ff9b54;border-radius:4px;border:none}
+.dial input:focus-visible{outline:1px solid var(--ice);outline-offset:1px}
+@media screen and (max-width:430px){
+ .cabinet .dial{gap:16px}
+ .dial label{gap:8px}
+ .dial label span,.dial a{font-size:12px}
+}
+@media screen and (min-width:1051px){
+ .opening{padding-block:clamp(22px,2.1vw,40px) clamp(28px,2.6vw,48px)}
+ .cabinet .dial{margin-top:0}
+}

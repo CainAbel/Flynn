@@ -315,3 +315,25 @@ main .case>button small{font-weight:450}
  .signal .lead .project-selector a:is(#module-evidence,#module-detail){min-height:40px}
  .signal .lead .project-selector+.ctas{margin-top:4px}
 }
+/* Subscription receipts. The zero line is centered and both halves cover 50%. */
+.net-chart{--label:7.1em;--figure:5em;font:13px/1.5 var(--font)}
+.net-chart>strong{display:block;margin-bottom:9px;font-weight:550}
+.net-row{display:grid;grid-template-columns:var(--label) minmax(0,1fr) var(--figure);align-items:center;min-height:50px}
+.net-row em{font-style:normal;color:var(--ink)}
+.net-row em small{display:block;color:var(--dim)}
+.net-row b{font:500 14px var(--mono);white-space:nowrap;text-align:right}
+.net-row i{display:block;height:100%;position:relative;background:linear-gradient(90deg,transparent calc(50% - .5px),#858893 calc(50% - .5px),#858893 calc(50% + .5px),transparent calc(50% + .5px)),repeating-linear-gradient(90deg,#2b2d31 0 1px,transparent 1px 25%);border-right:1px solid #2b2d31}
+.net-row i:after{position:absolute;content:'';width:var(--delta);top:calc(50% - 4px);height:8px;transform-origin:left;background:var(--blue);left:50%}
+.net-row i.dip:after{right:50%;left:auto;transform-origin:right;background:var(--aqua)}
+.net-scale{display:flex;justify-content:space-between;margin:4px var(--figure) 0 var(--label);color:var(--dim)}
+.net-scale span{font:11px var(--mono)}
+.net-plan{border-block:1px solid var(--line);margin-bottom:6px}
+.net-plan summary{display:flex;justify-content:space-between;gap:8px;align-items:center;font:550 14px/1.4 var(--font);color:var(--blue);cursor:pointer;min-height:44px;padding:12px 0}
+@media(prefers-reduced-motion:no-preference){.net-row i:after{animation:trace-value .46s cubic-bezier(.2,.78,.23,1)}}
+@media(max-width:760px){
+ body[data-view=product] #metrics .book-tabs>div{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #metrics .book-tabs button{font-size:clamp(12px,3.4vw,14px);white-space:nowrap;letter-spacing:-.02em}
+ #metrics .net-plan{order:1;margin-bottom:0}
+ #metrics .net-plan p{margin:5px 0 12px}
+ .net-chart{--label:6.5em;--figure:4.9em}
+}

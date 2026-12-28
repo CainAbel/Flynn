@@ -13,7 +13,7 @@ def home(films, card, deck):
         path = f'./media/films/{key}'
         videos.append(
             f'<video {state} muted playsinline preload="none" data-key="{key}" '
-            f'data-title="{escape(title)}" data-duration="{duration}" poster="{path}.jpg" '
+            f'data-title="{escape(title)}" data-duration="{duration}" data-poster="{path}.jpg" '
             f'src="{path}.mp4" aria-label="{escape(title)}"></video>'
         )
         frames.append(

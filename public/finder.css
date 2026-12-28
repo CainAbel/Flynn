@@ -45,3 +45,27 @@ html:has(#finder[open]){overflow:hidden}
 .find-shortcut:hover{color:#ff9b54}
 @media(max-width:370px){.reader>div{gap:7px}.reader .find-shortcut{width:22px}}
 @media print{.find-actions,.find-shortcut{display:none}}
+#finder .find-tips:not([hidden]){display:flex;align-items:center;gap:6px;padding:6px 14px 0;flex:none}
+#finder [hidden]{display:none!important}
+#finder .find-tips button{padding:0 10px;font:13px var(--font);flex-shrink:0}
+#finder .close-find{font:13px var(--font)}
+#finder .clear-query{border:0;background:transparent;font:20px var(--code);min-width:24px}
+#finder button{touch-action:manipulation}
+#finder .find-meta span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#finder .find-meta small{flex:none}
+#find-results{min-height:0}
+@media(max-width:620px),(pointer:coarse){
+ #finder{margin-top:calc(var(--visible-top,0px) + max(8px, env(safe-area-inset-top)));max-height:min(76dvh,calc(var(--visible-h,100dvh) - 20px - env(safe-area-inset-top)))}
+ #finder :is(.find-bar,.find-meta){padding:0 10px;gap:5px}
+ #finder .find-tips:not([hidden]){padding:4px 8px 0;gap:0;justify-content:space-between}
+ #finder .find-tips button{min-height:44px;min-width:44px;padding:0 6px;background:none;border:0;color:#a3c6ed}
+ #finder .find-meta{min-height:30px}
+ #finder button:is(.clear-query,.close-find){min-width:44px;min-height:44px;border:none;background:none}
+ #finder .find-bar i{display:none}
+ #find-results a{min-height:63px;padding-inline:8px}
+}
+@media(max-height:420px) and (pointer:coarse){
+ #finder{margin-top:calc(var(--visible-top,0px) + 3px);max-height:calc(var(--visible-h,100dvh) - 6px)}
+ #finder .find-bar{height:46px}
+ #finder .find-tips:not([hidden]){display:none}
+}

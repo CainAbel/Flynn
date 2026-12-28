@@ -28,6 +28,8 @@
     enter($(".draft"));
   });
 
+  const draftIndex=new URLSearchParams(location.search).get('draft');
+  if(location.hash==='#minip' && ['1','2'].includes(draftIndex)) angles[+draftIndex].click();
   $("#copy-name").onclick = async () => {
     const name = "梦梦茶话会";
     try {
@@ -35,7 +37,7 @@
       announce("已复制「梦梦茶话会」，可在微信视频号内搜索");
     } catch { window.prompt("复制视频号名称", name); }
   };
-  $$("[data-share]").forEach(button => button.onclick = () => copy(url + "#" + button.dataset.share));
+  $$("[data-share]").forEach(button => button.onclick = () => copy(window.portfolioLink(button.dataset.share)));
   document.addEventListener("scenechange", event => {
     $$("[data-note]").forEach(node => {
       node.hidden = node.dataset.note !== event.detail;

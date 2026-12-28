@@ -16,9 +16,32 @@ panels = [
      '2026 年 7 月与 9 月外部新注册账号，观察注册后两周内的首次订阅实付。排除分批迁移的 8 月。'),
     ('metrics-renew','续费','credits',[2,1], '整体续扣上升，首月体验改善了吗？',
      '后一期到期样本里，已经续过费的订阅占比更高。我把同一订阅的首次到期单独拿出来，检查新付费商家有没有更愿意留下。',
-     '限定第一次续扣后，两期只差约 2 个百分点。我无法把整体变化归给积分制。外部账号的雷亚尔订阅净收款约增 9%，美元约降 50%，扩大到全部生产订单后雷亚尔也约降 3%。',
-     '月付续扣比较同一渠道迁移前后各 31 天的到期订阅。净收款另比 2026 年 7 月和 9 月，扣退款、剔除加量包。')
+     '限定第一次续扣后，两期只差约 2 个百分点。两期的订阅结构也有变化，无法从整体续扣的对比中拆出积分制的贡献。',
+     '同一渠道迁移前后各 31 天，按月付订阅预期到期日分组。首期只看第一次到期，整体包含老订阅的后续周期。')
 ]
+
+def receipts():
+    # Same currency and cohort conventions as the archive. No FX or total inferred.
+    groups=[('巴西雷亚尔','外部账号',9),('巴西雷亚尔','全部生产订单',-3),('美元','外部账号',-50)]
+    chart=''
+    for currency,scope,change in groups:
+        side='gain' if change>0 else 'dip'
+        chart+=f"""<div class="net-row"><em>{currency}<small>{scope}</small></em>
+            <i aria-hidden="true" class="{side}" style="--delta:{abs(change)}%"></i>
+            <b>约 {change:+}%</b></div>"""
+    return f"""<div class="reading" id="read-metrics-net" hidden>
+      <div><h3>巴西订阅收款增长了吗？</h3>
+        <p>我先用相同的月份和币种复核收款。只看外部账号，雷亚尔净收款有增长。把范围扩大到全部生产订单，变化方向就反过来了。</p>
+        <p class="verdict">美元订阅净收款同期也在下降。币种和样本都会影响结论，我没有把单一市场的变化记成这轮改造带来的增收。</p>
+        <details class="net-plan"><summary>下一步怎样验证付费意愿？</summary>
+          <p>我的实验方案是在同一市场和获客渠道内，将已完成首次有效接待的商家随机分组。两组价格、额度和购买入口相同。一组只看余额，另一组还能回看有效询价和预约。</p>
+          <p>先比较两周内首次订阅实付率，再看退款、投诉和首次续费。若只有付费页访问增加，就回到结账路径查流失。该实验尚无结果。</p>
+        </details>
+        <a href="../resume/#cv-credits">查看计费决策和试用样本</a></div>
+      <div class="paired"><div class="net-chart"><strong>9 月订阅净收款相对 7 月的变化</strong>
+        {chart}
+        <div class="net-scale" aria-hidden="true"><span>−50%</span><span>0</span><span>+50%</span></div></div>
+        <small>2026 年收款月份，扣除退款，剔除加量包。横轴按各组 7 月净收款计算相对变化。前两行统计范围有重叠，币种之间未折汇。</small></div></div>"""
 
 def render():
     buttons, readings = [], []
@@ -42,6 +65,8 @@ def render():
         <div><h3>{title}</h3><p>{decision}</p><p class="verdict">{readout}</p>
         <a href="../resume/#cv-{source}">{more}</a></div>
         <div class="paired">{pairs}<small>{scope}</small></div></div>""")
+    buttons.append('<button type="button" data-slice="metrics-net" aria-pressed="false" aria-controls="read-metrics-net">净收款</button>')
+    readings.append(receipts())
     return f"""<section id="metrics" aria-label="Dealism 数据复盘">
         <div class="book-tabs"><h2>Dealism 数据复盘</h2><div role="group" aria-label="按阶段看结果">{''.join(buttons)}</div></div>
         <div aria-live="polite">{''.join(readings)}</div></section>"""

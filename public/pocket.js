@@ -55,12 +55,12 @@
     more?.remove();
     find('.previous').disabled=i===0;
     find('.following').disabled=i===entries.length-1;
-    scroller.scrollTop=0;
     if(!sheet.open){
       document.documentElement.classList.add('has-project');
       sheet.showModal();
       sync();
     }
+    scroller.scrollTo({top:0,behavior:'instant'});
     if(!calm.matches && direction)scroller.animate([{opacity:.4,transform:'translateX('+direction*30+'px)'},{opacity:1,transform:'none'}],{duration:250,easing:'ease-out'});
   };
   function hide(){
@@ -119,7 +119,7 @@
   },true);
   find('.sheet-close').onclick=leave;
   share.onclick=async()=>{
-    const link=document.body.dataset.url+'#'+entries[current].id;
+    const link=window.portfolioLink(entries[current].id);
     try{
       await navigator.clipboard.writeText(link);
       share.textContent='已复制';
@@ -139,24 +139,60 @@
     if(e.key==='ArrowLeft')step(-1);
     if(e.key==='ArrowRight')step(1);
   });
+  // Reserve screen edges for system navigation. Commit only deliberate horizontal gestures.
+  const preview=document.createElement('div');
+  preview.className='sheet-peek';
+  preview.hidden=true;
+  preview.setAttribute('aria-hidden','true');
+  sheet.append(preview);
+  function resetDrag(){
+    gesture=null;
+    preview.hidden=true;
+    sheet.style.removeProperty('translate');
+    scroller.style.removeProperty('translate');
+    delete sheet.dataset.drag;
+  }
   sheet.addEventListener('touchstart',e=>{
+    resetDrag();
     const t=e.touches[0];
-    gesture=e.touches.length===1 && t.clientX>24 && t.clientX<innerWidth-24 && !e.target.closest('a,button')?
-      {x:t.clientX,y:t.clientY,grip:!!e.target.closest('.sheet-top')}:null;
+    if(e.touches.length!==1 || t.clientX<28 || t.clientX>innerWidth-28 ||
+       e.target.closest('a,button,input')|| !window.getSelection().isCollapsed)return;
+    gesture={x:t.clientX,y:t.clientY,grip:!!e.target.closest('.sheet-top'),axis:''};
   },{passive:true});
   sheet.addEventListener('touchmove',e=>{
-    if(!gesture?.grip||calm.matches||e.touches.length!==1)return;
-    sheet.style.translate='0 '+Math.max(0,e.touches[0].clientY-gesture.y)+'px';
+    if(!gesture)return;
+    if(e.touches.length!==1 || !window.getSelection().isCollapsed){resetDrag();return}
+    const dx=e.touches[0].clientX-gesture.x,dy=e.touches[0].clientY-gesture.y;
+    if(!gesture.axis){
+      if(Math.hypot(dx,dy)<10)return;
+      if(Math.abs(dx)>Math.abs(dy)*1.6)gesture.axis='x';
+      else if(gesture.grip && dy>Math.abs(dx))gesture.axis='y';
+      else {resetDrag();return}
+    }
+    if(gesture.axis==='y'){
+      if(!calm.matches)sheet.style.translate='0 '+Math.max(0,dy)+'px';
+      return;
+    }
+    const next=entries[current+(dx<0?1:-1)];
+    if(!calm.matches)scroller.style.translate=Math.sign(dx)*Math.min(44,Math.abs(dx)*(next ? .28 : .08))+'px 0';
+    preview.hidden=!next||Math.abs(dx)<24;
+    if(preview.hidden)return;
+    const prefix=Math.abs(dx)>58?'松开查看':'继续滑动';
+    const text=prefix+' · '+next.querySelector('.open-work strong').textContent;
+    if(preview.textContent!==text)preview.textContent=text;
+    sheet.dataset.drag=dx<0?'next':'prev';
   },{passive:true});
-  function resetDrag(){gesture=null;sheet.style.removeProperty('translate')}
   sheet.addEventListener('touchcancel',resetDrag,{passive:true});
   sheet.addEventListener('touchend',e=>{
     if(!gesture)return;
     const t=e.changedTouches[0],dx=t.clientX-gesture.x,dy=t.clientY-gesture.y;
-    const pull=gesture.grip&&dy>61&&dy>Math.abs(dx);
+    const pull=gesture.axis!=='x' && gesture.grip&&dy>61&&dy>Math.abs(dx);
+    const flip=gesture.axis!=='y'&&Math.abs(dx)>58&&Math.abs(dx)>Math.abs(dy)*1.8;
+    const at=scroller.style.translate;
     resetDrag();
     if(pull)leave();
-    else if(Math.abs(dx)>58&&Math.abs(dx)>Math.abs(dy)*1.8)step(dx<0?1:-1);
+    else if(flip&&entries[current+(dx<0?1:-1)])step(dx<0?1:-1);
+    else if(at&&!calm.matches)scroller.animate([{translate:at},{translate:'0 0'}],{duration:185,easing:'ease-out'});
   },{passive:true});
   function semantics(){
     for(const entry of entries){

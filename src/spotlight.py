@@ -72,7 +72,7 @@ def listing(sketches):
         link,label = s.demo
         refs=''.join(f'<a href="./resume/#cv-{k}">{t}</a>' for k,t in s.cases)
         if s.slug=='team': refs+='<a href="./build/">开发与推广</a>'
-        if s.slug=='billing': refs+='<a href="#file-billing">模拟方案取舍</a>'
+        if s.slug=='billing': refs+='<a href="./product/#metrics-net">按币种看净收款</a><a href="#file-billing">模拟方案取舍</a>'
         if s.slug=='aiugc': refs+='<a href="#films">播放样片</a>'
         if s.slug=='automation': refs+='<a href="./product/#metrics">看数据对照</a>'
         rows+=f"""<article class="work-item" id="work-{s.slug}"><details>

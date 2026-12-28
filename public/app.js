@@ -180,23 +180,94 @@ if (list) {
   compact.addEventListener("change", mount);
   selectProject(active);
 }
-const flowStates = [
-  ["品牌活动","待接入","机构为山野露营建项目，把同一条邀请链接发给亲子达人和户外达人。","发出项目邀请"],
-  ["亲子号与户外号","待授权","两位达人已注册，仍需各自授权 Instagram。机构无需索要账号密码。","模拟达人授权"],
-  ["两个达人账号","已接入","机构分发统一的品牌知识和接待规则。达人核对帖子、改好各自的开场白后启用。","查看活动复盘"],
-  ["品牌报告","只读分享","搭帐教程评论更多，装备测评的商品链接点击更多。下次若要引导访问，建议优先测试测评内容。","从头体验"]
-];
-let flow = 0;
-function setFlow(i) {
-  flow = i;
-  const [who, status, copy, btn] = flowStates[i];
-  $("#flow").innerHTML = `<div class="flow-row"><b>${who}</b><span>${status}</span></div><p>${copy}</p>`;
-  $("#step").textContent = btn;
-}
+// The agency walkthrough is an isolated simulation. No account or message leaves the page.
 if ($("#step")) {
-$("#step").onclick = () => setFlow((flow + 1) % flowStates.length);
-$("#reset").onclick = () => setFlow(0);
-setFlow(0);
+  const board = $("#walkthrough");
+  const panel = $("#flow");
+  const next = $("#step");
+  const reset = $("#reset");
+  const phases = [
+    ["品牌希望看到什么？", "活动目标", "模拟邀请达人"],
+    ["谁还需要授权？", "账号接入", "模拟户外号授权"],
+    ["两份规则怎么启用？", "机构分发", "模拟交付并看报告"],
+    ["下轮优先测试哪篇？", "只读报告", "换个目标再试"]
+  ];
+  const accounts = [
+    ["亲子号", "搭帐教程", "M3 19 14 3M21 19 10 3M2 19h20M9 19l3-5 3 5"],
+    ["户外号", "装备测评", "M2 19 10 5l4 7 3-5 6 12zM7 11l3 2 3-2"]
+  ];
+  const goals = ["商品链接点击", "评论互动"];
+  const modes = ["各自确认后启用", "分发时直接启用"];
+  let phase = 0, goal = 0, immediate = 0;
+  board.querySelector("aside").textContent = "模拟活动 · 不会发送邀请或消息";
+  panel.removeAttribute("aria-live");
+  function render() {
+    const [title, status, action] = phases[phase];
+    const winner = goal ? 0 : 1;
+    const choices = phase === 2 ? modes : goals;
+    const choice = phase === 2 ? immediate : goal;
+    const rows = [
+      ["亲子出游", "装备体验"],
+      ["已授权", "仅注册"],
+      immediate ? ["共用开场", "共用开场"] : ["先问家庭人数", "先问出行场景"],
+      ["评论更多", "链接点击更多"]
+    ][phase];
+    const report = immediate ? "两端共用开场。" : "达人已分别确认。";
+    const result = goal
+      ? "搭帐教程带来更多评论。下一轮先试亲子号，再看互动有没有带来有效询价。"
+      : "装备测评带来更多商品链接点击。下轮先试户外号，成交还要核对订单。";
+    const message = [
+      (goal ? "这次看哪篇帖子更能引发讨论。" : "这次看哪篇帖子更能引导顾客点进商品页。") +
+        "两位达人共用一个项目邀请链接。",
+      "户外号已加入项目，还需本人授权 Instagram。机构无需索要达人密码。",
+      immediate
+        ? "共用「想看帐篷报价吗？」会省一步。直接启用前，先确认两篇帖子都适用。"
+        : "共用一份品牌价目表，给每个账号一份独立副本。达人核对帖子和开场白后再启用。",
+      report + result
+    ][phase];
+    const controls = phase === 1
+      ? '<div class="agency-check">成员已注册，下一步检查渠道权限</div>'
+      : '<div class="agency-choices" role="group" aria-label="' + (phase === 2 ? "启用方式" : "品牌目标") + '">' +
+        choices.map((label,i) => '<button type="button" data-option="' + i +
+          '" aria-pressed="' + (choice === i) + '">' + label + '</button>').join("") + '</div>';
+    const roster = accounts.map(([name,post,path],i) =>
+      '<div class="agency-line' + ((phase === 3 && i === winner) || (phase === 1 && i === 1) ? ' highlight' : '') + '">' +
+        '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + path + '"/></svg>' +
+        '<strong>' + name + '</strong><span>' + post + '</span><em>' + rows[i] + '</em></div>'
+    ).join("");
+    panel.innerHTML = '<div class="flow-row"><b>' + title + '</b><span>' + status + '</span></div>' +
+      controls + '<div class="agency-posts">' + roster + '</div><p>' + message + '</p>';
+    next.textContent = action;
+    reset.textContent = "还原默认";
+    update.textContent = status + "。" + title + "。" + message;
+  }
+  const update = document.createElement("div");
+  update.className = "agency-spoken";
+  update.setAttribute("role","status");
+  update.setAttribute("aria-atomic","true");
+  board.append(update);
+  panel.addEventListener("click", event => {
+    const control = event.target.closest("[data-option]");
+    if (!control || control.getAttribute("aria-pressed") === "true") return;
+    const value = Number(control.dataset.option);
+    if (phase === 2) immediate = value;
+    else goal = value;
+    render();
+    panel.querySelectorAll("[data-option]")[value].focus({preventScroll:true});
+  });
+  next.onclick = () => {
+    if (phase === 3) {
+      phase = 0;
+      goal = 1 - goal;
+      immediate = 0;
+    } else phase++;
+    render();
+  };
+  reset.onclick = () => {
+    phase = goal = immediate = 0;
+    render();
+  };
+  render();
 }
 if ($("#audit")) $("#audit").onclick = () => {
   const open = $("#review").hidden;

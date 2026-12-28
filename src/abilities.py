@@ -153,6 +153,10 @@ proofs = {
     'growth': ('+14', '首周激活提高的百分点', 'Instagram · 9 月与 11 月注册组')
 }
 
+# Tie the visible figure to the actual case it describes, including career examples.
+examples = {'insight':'schools', 'business':'credits', 'ai':'benchmark',
+            'build':'agency', 'collab':'delivery', 'growth':'instagram'}
+
 def radar():
     from math import pi, sin, cos, ceil
     def xy(i,r):
@@ -172,7 +176,7 @@ def radar():
         n = len(row.cases)
         lx,ly = pos[i]
         labels.append(f"""<a class="axis{selected}" style="left:{lx}%;top:{ly}%" href="#skill-{row.key}" aria-haspopup="dialog"
-            data-i="{i}" data-label="{project}" data-count="{n}" data-result="{value}" data-unit="{unit}"
+            data-i="{i}" data-label="{project}" data-proof="{examples[row.key]}" data-count="{n}" data-result="{value}" data-unit="{unit}"
             aria-label="{row.title}，{n} 个关联案例，{project}，{unit}{value}">
             <strong>{row.title}</strong><small>{n} <span>个案例</span></small></a>""")
         # A four-sided hit area connects both edge midpoints with the axis and centre.
@@ -204,13 +208,17 @@ def index():
     plates=''
     for i,row in enumerate(sectors):
         plates+=f"""<a class="jacket facet{' selected' if i==2 else ''}" data-i="{i}" href="#field-{row.key}" aria-haspopup="dialog"
-             style="--i:{i}" data-label="{row.context}" data-count="{len(row.cases)}">
+             style="--i:{i}" data-label="{row.context}" data-proof="{row.cases[0]}" data-count="{len(row.cases)}">
              <span class="legend"><strong>{row.title}</strong><small>{len(row.cases)} 个案例</small></span></a>"""
     return f"""<div class="cabinet" id="skills">
       <div class="capline"><div class="mode"><a href="#skills" aria-controls="skill-map" aria-current="true"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 1 18 5.5V14.5L10 19 2 14.5V5.5Z M10 5 14 7.5V12.5L10 15 6 12.5V7.5Z"/></svg>通用能力</a><a href="#industries" aria-controls="field-map"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M1 6 10 1 19 6 10 11Z M1 10 10 15 19 10 M1 14 10 19 19 14"/></svg>业务能力</a></div><span id="mode-note">轴长代表关联案例数</span></div>
       {radar()}
       <div id="field-map" class="optics rack" hidden><canvas class="trace-view" aria-hidden="true"></canvas><div class="layers">{plates}</div></div>
       <div class="optics-line"><b>03 / 06</b><span>{proofs[paths[2].key][2]}</span><small>{len(paths[2].cases)} 个案例</small></div>
+      <div class="dial"><label><span>滑动预览</span>
+        <input type="range" min="0" max="5" step="1" value="2" aria-label="切换能力或业务案例" aria-valuetext="AI 落地"/></label>
+        <a href="./resume/#cv-benchmark"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5q4-2 8 1 4-3 8-1v12q-4-1-8 1-4-2-8-1zM11 6v12"/></svg>读对应案例</a>
+      </div>
       </div>"""
 
 

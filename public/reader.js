@@ -14,6 +14,14 @@
   const chapters=[...library.querySelectorAll('.library-chapter')];
   const context={skills:'能力地图',industries:'业务领域',projects:'代表项目',films:'短片放映室',notes:'决策手记',channel:'个人账号',minip:'minip',about:'职业经历'};
   function locationKey(){
+    if(document.body.classList.contains('trail')){
+      if(scrollY<32 && !location.hash)return '';
+      // A final expanded case can stop below the reading line on a tall tablet.
+      const selected=document.getElementById(location.hash.slice(1));
+      const box=selected?.getBoundingClientRect();
+      if(selected?.matches('.trail-case') && selected.querySelector('details[open]') &&
+         box.top<innerHeight-50 && box.bottom>70)return selected.id;
+    }
     if(home&&scrollY<32&&!['#skills','#industries'].includes(location.hash))return '';
     const line=Math.min(240,innerHeight*.38);
     const visible=sections.filter(el=>{
@@ -46,10 +54,33 @@
     if(home && current.id==='notes')return current.querySelector('article:not([hidden])').id;
     return current.id;
   }
+  // The share URL contains only public case identifiers and selected, predefined views.
+  window.portfolioLink=(key)=>{
+    const dest=new URL(url);
+    if(key)dest.hash=key;
+    if(!home)return dest.href;
+    const local=document.getElementById(key);
+    if(key.startsWith('work-')){
+      const panel=document.querySelector('#project-sheet[open]');
+      const article=panel && location.hash==='#'+key ? panel : local;
+      if(article?.querySelector('.trace [aria-checked="true"]'))dest.searchParams.set('compare',key.slice(5));
+    }
+    if(key.startsWith('skill-')){
+      const chart=local?.querySelector('[data-chart][aria-pressed="true"]')?.dataset.chart;
+      if(Number(chart)>0)dest.searchParams.set('chart',key.slice(6)+'-'+chart);
+    }
+    if(key==='minip'){
+      const idx=[...document.querySelectorAll('.angle button')].findIndex(a=>a.ariaPressed==='true'||a.getAttribute('aria-pressed')==='true');
+      if(idx>0)dest.searchParams.set('draft',idx);
+      const edits=document.querySelector('.paperroom')?.dataset.edits;
+      if(edits && edits!=='000')dest.searchParams.set('cuts',edits);
+    }
+    return dest.href;
+  };
   let timer;
   share.onclick=async()=>{
     const key=locationKey();
-    const link=url+(key?'#'+key:'');
+    const link=window.portfolioLink(key);
     try{
       await navigator.clipboard.writeText(link);
       feedback.hidden=false;
@@ -81,7 +112,7 @@
   }
   function position(){
     const k=locationKey();
-    const name=cv?'career':view==='video'?'creative':!home?'project':
+    const name=cv?'career':['video','creator'].includes(view)?'creative':!home?'project':
       k==='about'?'career':k==='films'||k.startsWith('channel')?'creative':k==='skills'||k==='industries'?'ability':'project';
     const node=chapters.find(ch=>ch.dataset.section===name);
     setGroup(node);

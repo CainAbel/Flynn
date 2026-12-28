@@ -7,6 +7,7 @@ import navigation
 import abilities
 import cover
 import studio
+import trails
 import json
 src = Path(__file__).resolve().parent
 out = src.parent / "public"
@@ -130,6 +131,10 @@ for route,(label,role,tagline,about,cta,order) in routes.items():
 <main>{contents}</main>
 <footer><div class="wrap"><a href="#home" class="brand"><img src="{base}mark.svg" alt="" width="40" height="35"/>Flynn</a>{ext('src','本站源码')}<a href="#home">回到顶部</a></div></footer>
 <div id="announce" role="status" hidden></div></body></html>'''
+    if view=='build':
+        html=html.replace('</head>','<link rel="stylesheet" href="../agency.css"/></head>')
+    if view=='video':
+        html=html.replace('</head>','<link rel="stylesheet" href="../cuts.css"/><script defer src="../cuts.js"></script></head>')
     page=out/route/'index.html'
     page.parent.mkdir(exist_ok=True)
     page.write_text(html.replace('="./media/','="'+base+'media/'))
@@ -154,6 +159,7 @@ page.write_text(f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8
 <a href="#cv-credits"><b>商业化</b><strong>首订约 0.5% 持平</strong><span>单渠道月付首次续扣约 50% 至 52%</span></a>
 <a href="#cv-instagram"><b>Automation</b><strong>提高约 14 个百分点</strong><span>新注册账号首周跑通 Instagram 的比例</span></a>
 <a href="#cv-agency"><b>Team</b><strong>约 56%</strong><span>同一规则跨周运行，含代建和测试账号</span></a></div>
+{trails.links()}
 <div class="read-note">数据已取整，点开项目可查看样本范围与对照条件。</div>
 <div class="ability-paths"><b>通用能力</b>{''.join(f'<a href="../#skill-{r.key}">{r.title}</a>' for r in abilities.paths)}</div>
 <div class="ability-paths"><b>业务能力</b>{''.join(f'<a href="../#field-{r.key}">{r.title}</a>' for r in abilities.sectors)}</div>
@@ -162,6 +168,11 @@ page.write_text(f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8
 <div class="cvmain"><div class="archive-bar"><div><b>项目经历</b><span>25 个工作案例 · 3 项个人实践</span></div><button id="expand-all" aria-expanded="false">全部展开 ＋</button></div>{career.render(ext, True)}
 <p class="cvnote">职责与决策由我本人陈述，公开报道用于核对项目背景。情境示例经过改写。业务数据与个人账号数据按各自的时间和样本范围取整，交互演示所用虚构数据单独标注。</p></div>
 </main><footer><div class="wrap"><a href="../">Flynn · 作品首页</a><a href="#home">回到顶部</a></div></footer></body></html>''')
+
+for slug in trails.routes:
+    folder=out/slug
+    folder.mkdir(exist_ok=True)
+    (folder/'index.html').write_text(trails.render(slug,host))
 
 # Tiny static search index, limited to titles and public navigation.
 import finder
@@ -183,7 +194,7 @@ def versioned(relative):
 def asset_url(match):
     return match['start'] + versioned(match['path']) + '"'
 
-for rendered in [out/'index.html',*(out/k/'index.html' for k in (*routes,'resume'))]:
+for rendered in [out/'index.html',*(out/k/'index.html' for k in (*routes,'resume',*trails.routes))]:
     markup=rendered.read_text()
     markup=re.sub(r'(?P<start>(?:src|href)="\.\.?/)(?P<path>[\w./-]+\.(?:js|css))"', asset_url, markup)
     markup=markup.replace('<body ', f'<body data-index="{versioned("find.json")}" ',1)

@@ -39,9 +39,23 @@
  }));
  let lastChoice=null;
  const line=cabinet.querySelector('.optics-line');
+ const dial=cabinet.querySelector('.dial input');
+ const sample=cabinet.querySelector('.dial a');
+ function preview(a) {
+   dial.value=a.dataset.i;
+   dial.setAttribute('aria-valuetext',a.querySelector('strong').textContent+' · '+a.dataset.label);
+   sample.href='./resume/#cv-'+a.dataset.proof;
+   sample.setAttribute('aria-label','读对应案例 · '+a.dataset.label);
+ }
+ dial.addEventListener('input',()=>{
+   const items=cabinet.querySelectorAll('.optics:not([hidden]) .layers a');
+   if(items[dial.value]) light(items[dial.value]);
+ });
+ preview(cabinet.querySelector('.axis.selected'));
  function light(a) {
    if(lastChoice===a)return;
    lastChoice=a;
+   preview(a);
    const div=a.closest('.layers'),i=Number(a.dataset.i);
    for (const node of div.children)node.classList.toggle('selected',a===node);
    cabinet.dispatchEvent(new CustomEvent('axischange',{detail:i}));
@@ -169,7 +183,7 @@
    if(Math.abs(dx)>78&&Math.abs(dx)>Math.abs(dy)*2)select(sibling(dx>0?-1:1));
  },{passive:true});
  share.onclick=async()=>{
-    const link=document.body.dataset.url+'#'+spreads[index].id;
+    const link=window.portfolioLink(spreads[index].id);
     try {await navigator.clipboard.writeText(link);share.textContent='已复制 ✓';clearTimeout(copyTimer);copyTimer=setTimeout(resetShare,1600)}
     catch{window.prompt('复制本页链接',link)}
  };
@@ -189,4 +203,9 @@
  addEventListener('hashchange',restore);
  addEventListener('pageshow',restore);
  restore();
+ const shareChart=new URLSearchParams(location.search).get('chart');
+ if(index>=0 && shareChart){
+   const button=[...spreads[index].querySelectorAll('[data-chart]')].find(b=>shareChart===spreads[index].id.slice(6)+'-'+b.dataset.chart);
+   button?.click();
+ }
 })();

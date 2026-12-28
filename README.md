@@ -6,6 +6,8 @@
 
 [首页](https://flynn-works.pages.dev/) 可按能力追到项目结果和职业经历。可以浏览[个人账号](https://flynn-works.pages.dev/#channel)，体验个人项目 [minip](https://flynn-works.pages.dev/#minip) 的选题示意，或单独分享[独立交付](https://flynn-works.pages.dev/#file-team)、[评测取舍](https://flynn-works.pages.dev/#file-agent)和[商业化](https://flynn-works.pages.dev/#file-billing)。浏览者可以[对照客服转接策略](https://flynn-works.pages.dev/product/#case6)、[运行老客跟进测试](https://flynn-works.pages.dev/product/#agent)，体验评论转私信、团队接入和支付状态，观看 11 支 Code to Video 样片，也可以从项目旁的链接找到产品官网和公开报道。虚构情境与脱敏复盘分别标注。
 
+按阅读方向分享 [AI 产品精选](https://flynn-works.pages.dev/ai/)、[独立开发精选](https://flynn-works.pages.dev/indie/) 或 [创作精选](https://flynn-works.pages.dev/creator/)。每组含三篇，首页与完整履历保留全部项目。站内搜索只读取静态索引。对照开关、选中图表和 minip 分镜改动通过限定的 URL 参数分享。视频播放进度只保留在当前标签页。
+
 ## 运行
 
 使用 Python 3.10 以上版本，无需安装前端依赖。
@@ -19,7 +21,7 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory public
 
 ## 实现
 
-- `src/build.py` 生成首页、四个专题和完整经历。每个专题聚焦自己的内容。
+- `src/build.py` 生成首页、四个专题、完整经历和三组精选。每个专题聚焦自己的内容。
 - `src/studio.py`、`public/studio.js`、`public/studio.css` 管理个人首页。minip 使用本站原创的虚构文本演示栏目切换。
 - `public/reader.js` 保留当前章节的分享入口，`public/app.js` 将旧的跨页锚点引导到对应专题。
 - `src/cover.py`、`public/cover.js` 和 `public/cover.css` 管理首页项目切换，以及独立开发和政企项目的首屏。

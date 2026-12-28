@@ -55,8 +55,4 @@
       change(selected+(dx<0?1:-1));
     }
   }, {passive:false});
-  const status=root.querySelector('.oh-status span');
-  root.querySelectorAll('.angle button').forEach((button,i) => {
-    button.addEventListener('click', () => {status.textContent='0'+(i+1)+' / 03'});
-  });
 })();
