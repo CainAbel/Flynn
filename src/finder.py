@@ -44,14 +44,14 @@ def build(out, career, abilities, films):
         add('#work-'+s.slug, '代表项目', s.title, s.choice, ' '.join((s.owner,s.signal,s.slug)))
     terms = {
         'metrics':'首周激活 新用户 新客 转化漏斗 IG Instagram Automation 自动化',
-        'metrics-repeat':'留存率 次周留存 次周复用 次周运行 复用率 IG Instagram Automation 自动化',
+        'metrics-repeat':'留存率 次周留存 次周复用 次周运行 复用率 连续四周 第四周 持续运行 IG Instagram Automation 自动化',
         'metrics-paid':'付费率 首订率 首次付费 转化率 付费转化率 商业化 订阅 积分制',
         'metrics-renew':'续费率 续扣率 续订 月付 商业化 首次续费 订阅',
         'metrics-net':'净收入 订阅收入 收入 营收 商业化 退款 美元 巴西雷亚尔 收款 归因'
     }
     for key,title,subtitle in [
         ('metrics','激活','新用户首次跑通 Instagram'),
-        ('metrics-repeat','次周复用','首周激活后，原规则是否继续运行？'),
+        ('metrics-repeat','持续运行','首周激活后，同一规则能运行四周吗？'),
         ('metrics-paid','付费转化','积分迁移前后，新客首次订阅有变化吗？'),
         ('metrics-renew','续费','首次续扣与整体续扣对照'),
         ('metrics-net','订阅净收款','巴西市场增长了吗？按币种和统计范围看净收款')

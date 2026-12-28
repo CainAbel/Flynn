@@ -29,8 +29,8 @@ def notes(cases):
 def about():
     past=[
        ('交易哲学','AI 销售与计费，独立开发并推广 Team'),('有赞 ZanAI','企微助手与内部 SDR 首轮接待'),
-       ('数字浙江','智能审查与法治监督，完成省级初验'),('工福科技','重做审批权限，两地系统移交投用'),
-       ('有赞教育','线下课履约，美育教务激活率相对提升约 12%'),('高途微师','作业次周留存超 25%，审核成本降低约 90%'),('科大讯飞','彩铃订购率相对提升约 25%')]
+       ('数字浙江','智能审查达标项精准率约 70%，监督应用完成初验'),('工福科技','重构审批权限，主持全省培训，两地交付'),
+       ('有赞教育','线下课履约，美育教务激活率相对提升约 12%'),('高途微师','新增激活 B 端用户超 15 万，作业次周留存超 25%'),('科大讯飞','彩铃订购率相对提升约 25%，节省约一至两人工作量')]
     jobs=''.join(f'<a href="./resume/#job-{key}"><time>{date}</time><strong>{name}</strong><span>{scope}</span></a>' for (key,date,*_), (name,scope) in zip(career.jobs,past))
     return f"""<section class="frame block" id="about">
     <div class="partition"><b>经历</b><a href="./resume/">完整履历与作品</a></div>

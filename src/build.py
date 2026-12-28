@@ -68,11 +68,11 @@ gallery=f'''<section id="films" class="films"><div class="wrap">
 gov=f'''<section id="gov" class="wrap public-work">
 {heading('PUBLIC SERVICES','把审查规则做成可用的工具','数字浙江 · 工福科技')}
 <div class="publicgrid"><div><h3>从一份文件，到一条可核查的疑点</h3>
-<p>基层审查人员需要知道哪一条规定可能存在问题，还要能找回判断依据。我把备案审查指引拆成审查事项，通过检索增强生成（RAG）匹配依据，再让模型对照原文给出疑点，留给审查人员复核。一期重点模块中，约半数事项达到目标，达标事项的审查精准率约 70%。</p>
-<div class="refs"><a href="../resume/#cv-review-ai">看验收结果</a>{ext('rd','人大会议报道')}{ext('rdnews','浙江在线')}</div></div>
+<p>基层审查人员需要知道哪一条规定可能存在问题，还要能找回判断依据。我把备案审查指引拆成审查事项，通过检索增强生成（RAG）匹配依据，再让模型对照原文给出疑点，留给审查人员复核。指引涉及八个领域、两百余项审查事项。一期重点模块有十余项达到可用标准，约占该模块的一半。达标范围内的审查精准率约 70%。</p>
+<div class="refs"><a href="../resume/#cv-review-ai">看验收结果</a>{ext('rdproject','智能审查模块报道')}{ext('rdnews','省人大会议报道')}</div></div>
 <div class="filedemo"><small>审查示意　/　虚构文件</small><blockquote>“申请人须在本地设立分支机构。”</blockquote><button id="audit" aria-expanded="false" aria-controls="review">查看疑点与复核步骤　＋</button><p id="review" hidden>定位到“本地设立”这一条件。先检索适用的准入规定，再核对文件的适用对象、上位依据和例外情形。系统保留原句和疑点，交由审查人员判断。</p></div></div>
-<div class="government-row" id="supervision"><h3>全域数字法治监督</h3><p>独立负责监督应用建设，从信访和政策文件中筛选线索，向业务处室汇报并组织全省培训。公开报道介绍了该应用与其他省级系统的协作。</p><div class="refs"><a href="../resume/#cv-supervision">看监督案例</a>{ext('court','浙江省检察院报道')}</div></div>
-<div class="government-row" id="union"><h3>浙江数字工会</h3><p>为浙江省、鄂州市总工会设计组织、会员和权限体系，重构审批流程并负责培训交付。在微信中搜索「浙江数字工会」可查看小程序。</p><div class="refs"><a href="../resume/#cv-permissions">看权限设计</a><a href="../resume/#cv-delivery">看两地交付</a>{ext('union','省总工会案例')}{ext('zjapp','小程序入口说明')}</div></div>
+<div class="government-row" id="supervision"><h3>全域数字法治监督</h3><p>我独立负责监督应用，结合信访和政策文件发现公平竞争问题线索，完成全省培训与项目初验。司法部转载报道介绍了该应用对省、市、县、乡四级监督体系的支持。</p><div class="refs"><a href="../resume/#cv-supervision">看监督案例</a>{ext('court','浙江省检察院报道')}{ext('justice','司法部转载报道')}</div></div>
+<div class="government-row" id="union"><h3>浙江数字工会</h3><p>我把组织归属和审批权限分开设计，支持浙里办、浙政钉双端发布，主持全省培训。浙江省总工会与鄂州市总工会的系统均已移交投用。在微信中搜索「浙江数字工会」可查看小程序。</p><div class="refs"><a href="../resume/#cv-permissions">看权限设计</a><a href="../resume/#cv-delivery">看两地交付</a>{ext('unionrelease','双端发布记录')}{ext('unionflow','入会与转会流程')}{ext('union','省总工会案例')}{ext('zjapp','小程序入口说明')}</div></div>
 </section>'''
 sections={'projects':projects,'build':build,'films':gallery,'gov':gov,'channel':(src/'accounts.html').read_text()}
 player=(src/'player.html').read_text()
