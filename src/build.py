@@ -19,7 +19,8 @@ def heading(n,h,detail):
     return f'<div class="title"><div><small class="caption">{n}</small><h2>{h}</h2></div><p>{detail}</p></div>'
 
 import scorebook
-lab=scorebook.render()
+import union_demo
+lab=scorebook.tradeoff()+scorebook.render()
 projects = f'''<section class="wrap projects" id="projects">
 {heading('PRODUCT CASES','评测、运营与交付复盘','各案例附决策与复盘。交互示例使用虚构场景。')}
 <div class="work"><div id="cases" aria-label="产品案例"></div><div class="demo" id="demo"></div></div>
@@ -73,6 +74,7 @@ gov=f'''<section id="gov" class="wrap public-work">
 <div class="filedemo"><small>审查示意　/　虚构文件</small><blockquote>“申请人须在本地设立分支机构。”</blockquote><button id="audit" aria-expanded="false" aria-controls="review">查看疑点与复核步骤　＋</button><p id="review" hidden>定位到“本地设立”这一条件。先检索适用的准入规定，再核对文件的适用对象、上位依据和例外情形。系统保留原句和疑点，交由审查人员判断。</p></div></div>
 <div class="government-row" id="supervision"><h3>全域数字法治监督</h3><p>我独立负责监督应用，结合信访和政策文件发现公平竞争问题线索，完成全省培训与项目初验。司法部转载报道介绍了该应用对省、市、县、乡四级监督体系的支持。</p><div class="refs"><a href="../resume/#cv-supervision">看监督案例</a>{ext('court','浙江省检察院报道')}{ext('justice','司法部转载报道')}</div></div>
 <div class="government-row" id="union"><h3>浙江数字工会</h3><p>我把组织归属和审批权限分开设计，支持浙里办、浙政钉双端发布，主持全省培训。浙江省总工会与鄂州市总工会的系统均已移交投用。在微信中搜索「浙江数字工会」可查看小程序。</p><div class="refs"><a href="../resume/#cv-permissions">看权限设计</a><a href="../resume/#cv-delivery">看两地交付</a>{ext('unionrelease','双端发布记录')}{ext('unionflow','入会与转会流程')}{ext('union','省总工会案例')}{ext('zjapp','小程序入口说明')}</div></div>
+{union_demo.render()}
 </section>'''
 sections={'projects':projects,'build':build,'films':gallery,'gov':gov,'channel':(src/'accounts.html').read_text()}
 player=(src/'player.html').read_text()
@@ -133,6 +135,8 @@ for route,(label,role,tagline,about,cta,order) in routes.items():
 <div id="announce" role="status" hidden></div></body></html>'''
     if view=='build':
         html=html.replace('</head>','<link rel="stylesheet" href="../agency.css"/></head>')
+    if view=='gov':
+        html=html.replace('</head>','<link rel="stylesheet" href="../union-demo.css"/><script defer src="../union-demo.js"></script></head>')
     if view=='video':
         html=html.replace('</head>','<link rel="stylesheet" href="../cuts.css"/><script defer src="../cuts.js"></script></head>')
     page=out/route/'index.html'

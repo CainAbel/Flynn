@@ -9,7 +9,7 @@
   const crumb=bar.querySelector('.place span');
   const library=document.querySelector('#library');
   const toggle=bar.querySelector('.library-switch');
-  const sections=[...document.querySelectorAll('main section[id],main article[id],#skills,#walkthrough,#supervision,#union')];
+  const sections=[...document.querySelectorAll('main section[id],main article[id],#skills,#walkthrough,#supervision,#union,#membership')];
   const small=matchMedia('(max-width:760px)');
   const chapters=[...library.querySelectorAll('.library-chapter')];
   const context={skills:'能力地图',industries:'业务领域',projects:'代表项目',films:'短片放映室',notes:'决策手记',channel:'个人账号',minip:'minip',about:'职业经历'};
@@ -31,13 +31,15 @@
     });
     const wanted=location.hash.slice(1).replace(/^channel-.+$/,'channel');
     // At the end of a short page, the selected section may not reach the reading line.
-    if(['walkthrough','supervision','union'].includes(wanted)){
+    if(['walkthrough','supervision','union','membership','tradeoff'].includes(wanted)){
       const rect=document.getElementById(wanted)?.getBoundingClientRect();
       if(rect && rect.top<innerHeight-25 && rect.bottom>64)return wanted;
     }
     // The creator stack and minip sit side by side on a wide screen.
     const current=visible.find(el=>el.id===wanted&&['channel','minip'].includes(wanted))||visible.at(-1);
     if(view==='product'){
+      const rules=document.querySelector('#new-rules[open]')?.getBoundingClientRect();
+      if(rules?.height && rules.top<innerHeight*.85 && rules.bottom>80)return 'new-rules';
       const metrics=document.querySelector('#metrics').getBoundingClientRect();
       if(metrics.top<innerHeight*.52 && metrics.bottom>100)
         return document.querySelector('[data-slice][aria-pressed=true]')?.dataset.slice||'metrics';
@@ -58,6 +60,8 @@
   window.portfolioLink=(key)=>{
     const dest=new URL(url);
     if(key)dest.hash=key;
+    if(view==='product')window.decorateStudyLink?.(dest,key);
+    if(key==='tradeoff' && document.querySelector('#tradeoff [data-baseline="handoff"][aria-pressed=true]'))dest.searchParams.set('baseline','handoff');
     if(!home)return dest.href;
     const local=document.getElementById(key);
     if(key.startsWith('work-')){
@@ -112,7 +116,7 @@
   }
   function position(){
     const k=locationKey();
-    const name=cv?'career':['video','creator'].includes(view)?'creative':!home?'project':
+    const name=cv||view==='journey'?'career':['video','creator'].includes(view)?'creative':!home?'project':
       k==='about'?'career':k==='films'||k.startsWith('channel')?'creative':k==='skills'||k==='industries'?'ability':'project';
     const node=chapters.find(ch=>ch.dataset.section===name);
     setGroup(node);

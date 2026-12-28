@@ -34,7 +34,8 @@
     button.setAttribute('aria-controls','film-player film-desc');
     button.addEventListener('click', () => {
       if (!viewer.open || !list) return;
-      player.currentTime = list[index][0];
+      pending = -1;
+      if (Math.abs(player.currentTime - list[index][0]) > .03) player.currentTime = list[index][0];
       select(index);
       player.play().catch(() => { /* Native controls are still available. */ });
     });
@@ -42,10 +43,49 @@
   });
   tray.append(legend, ...buttons);
   intro.before(tray);
-  let list, summary, selected = -1;
+  const share = document.createElement('button');
+  share.type = 'button';
+  share.id = 'copy-cut';
+  share.hidden = true;
+  share.title = '复制当前镜头的起始时间链接';
+  share.innerHTML = '<svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 7 11 3a4.25 4.25 0 0 1 6 6l-4 4M13 13l-4 4a4.25 4.25 0 0 1-6-6l4-4M7 13l6-6"/></svg><span></span><time></time>';
+  const label = share.querySelector('span');
+  const clock = share.querySelector('time');
+  viewer.querySelector('#film-close').after(share);
+  let list, file, summary, selected = -1, pending = -1, timer;
+  function updateShare() {
+    clearTimeout(timer);
+    share.hidden = selected < 0;
+    if (share.hidden) return;
+    label.textContent = '复制镜头';
+    const time = buttons[selected].querySelector('time');
+    clock.textContent = time.textContent;
+    clock.dateTime = time.dateTime;
+    share.setAttribute('aria-label', '复制镜头链接，' + time.textContent + ' ' + list[selected][1]);
+  }
+  share.addEventListener('click', async () => {
+    if (!viewer.open || !list || selected < 0) return;
+    const snapshot = list;
+    const stamp = snapshot[selected][0];
+    // Send only a curated cue and a known film. Never copy an arbitrary query.
+    const link = new URL(document.body.dataset.url);
+    link.search = '?shot=' + stamp;
+    link.hash = 'film-' + file;
+    try {
+      await navigator.clipboard.writeText(link.href);
+      if (list !== snapshot || list[selected]?.[0] !== stamp) return;
+      clearTimeout(timer);
+      label.textContent = '已复制';
+      share.setAttribute('aria-label', '已复制 ' + clock.textContent + ' 的镜头链接');
+      timer = setTimeout(updateShare, 1700);
+    } catch {
+      window.prompt('复制镜头链接', link.href);
+    }
+  });
   function select(index) {
     if (selected === index) return;
     selected = index;
+    updateShare();
     buttons.forEach((button, i) => {
       if (i === index) button.setAttribute('aria-current', 'time');
       else button.removeAttribute('aria-current');
@@ -53,18 +93,22 @@
     intro.textContent = index < 0 ? summary : list[index][2];
   }
   function follow() {
-    if (!list || player.seeking || !viewer.open) return;
+    if (!list || player.seeking || !viewer.open || pending >= 0) return;
     const time = player.currentTime;
     select(time >= list[2][0] ? 2 : time >= list[1][0] ? 1 : time >= list[0][0] ? 0 : -1);
   }
   function load() {
-    const file = player.getAttribute('src')?.split('/').pop().split('.')[0];
+    file = player.getAttribute('src')?.split('/').pop().split('.')[0];
+    pending = -1;
     list = shots[file];
     summary = intro.textContent;
     selected = -1;
+    updateShare();
     tray.hidden = !list;
     viewer.classList.toggle('with-cuts', !!list);
     if (!list) return;
+    const meta = viewer.querySelector('#film-number');
+    meta.textContent = meta.textContent.replace('　/　', ' / ');
     buttons.forEach((button, i) => {
       const [at, title, detail] = list[i];
       const stamp = [Math.floor(at/60), at%60].map(n=>String(n).padStart(2,'0')).join(':');
@@ -80,4 +124,55 @@
   new MutationObserver(load).observe(player, {attributes: true, attributeFilter: ['src']});
   ['timeupdate','loadedmetadata','seeked'].forEach(event=>player.addEventListener(event, follow));
   load();
+
+  // app.js opens direct single-film links paused. Apply a named cue once,
+  // before regular shelf resume takes over on subsequent openings.
+  const inbound = new URL(location.href);
+  if (inbound.searchParams.has('shot')) {
+    const values = inbound.searchParams.getAll('shot');
+    const start = values.length === 1 && location.hash === '#film-' + file
+      ? list?.findIndex(([at]) => String(at) === values[0]) ?? -1 : -1;
+    const preload = player.preload;
+    let retry;
+    function clearShot() {
+      clearTimeout(retry);
+      player.preload = preload;
+      const here = new URL(location.href);
+      here.searchParams.delete('shot');
+      history.replaceState(history.state, '', here.href);
+    }
+    if (!viewer.open || start < 0) {
+      clearShot();
+      return;
+    }
+    viewer.addEventListener('close', clearShot, {once:true});
+    viewer.querySelector('#film-next').addEventListener('click', clearShot, {once:true});
+    pending = start;
+    select(start);
+    const at = list[start][0];
+    const media = player.src;
+    // WebKit can report metadata before it can honor a seek. Check the
+    // decoded position and retry on a slow source until the viewer interacts.
+    let attempts=0;
+    function settle(){
+      clearTimeout(retry);
+      if(pending===start)pending=-1;
+      follow();
+    }
+    function seek(){
+      if(pending!==start || !viewer.open || player.src!==media) return;
+      if(!player.paused || player.error || attempts++>=200) return settle();
+      if(!player.seeking && player.readyState>=2 && Math.abs(player.currentTime-at)<.15) return settle();
+      if(!player.seeking && player.readyState>=1 && (player.seekable.length || player.readyState>=3)) {
+        player.currentTime=at;
+      }
+      retry=setTimeout(seek,250);
+    }
+    player.addEventListener('pointerdown',settle,{once:true});
+    player.addEventListener('keydown',settle,{once:true});
+    player.addEventListener('play',settle,{once:true});
+    player.preload='auto';
+    if(player.readyState<1) player.load();
+    seek();
+  }
 })();

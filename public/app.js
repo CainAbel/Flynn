@@ -380,7 +380,24 @@ if(view==='video') {
     e.preventDefault(); $('#channelName').click();
   };
 }
+const newRules=$('#new-rules');
+if(newRules) newRules.addEventListener('toggle',()=>{
+  if(!newRules.open){
+    if(location.hash==='#new-rules')history.replaceState(null,'','#metrics-repeat');
+    return;
+  }
+  const rect=newRules.getBoundingClientRect();
+  if(rect.height && (rect.bottom>innerHeight-12 || rect.top<70)){
+    newRules.scrollIntoView({block:rect.height>innerHeight-140?'start':'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  }
+});
 function showSection() {
+  if(newRules && location.hash==='#new-rules'){
+    showSlice(slices.findIndex(b=>b.dataset.slice==='metrics-repeat'));
+    newRules.open=true;
+    requestAnimationFrame(()=>newRules.scrollIntoView({block:'center',behavior:'instant'}));
+    return;
+  }
   const idx=slices.findIndex(button=>'#'+button.dataset.slice===location.hash);
   if(idx>=0) {
     showSlice(idx);
@@ -425,3 +442,36 @@ function followArchiveLink() {
 }
 window.addEventListener("hashchange", followArchiveLink);
 followArchiveLink();
+
+// Each comparison uses its own baseline. Do not carry experiment parameters to another demo.
+if (view==='product' && document.querySelector('#tradeoff')) {
+  const choices=[...document.querySelectorAll('#tradeoff [data-baseline]')];
+  function compare(baseline) {
+    for(const button of choices) {
+      const match=button.dataset.baseline===baseline;
+      button.setAttribute('aria-pressed',String(match));
+      document.getElementById(button.getAttribute('aria-controls')).hidden=!match;
+    }
+  }
+  function restoreTrial() {
+    const url=new URL(location.href);
+    const options=url.searchParams.getAll('baseline');
+    const selected=url.hash==='#tradeoff' && options.length===1 && options[0]==='handoff';
+    if(options.length&&!selected) {
+      url.searchParams.delete('baseline');
+      history.replaceState(history.state,'',url);
+    }
+    if(url.hash==='#tradeoff')compare(selected?'handoff':'original');
+  }
+  choices.forEach(b=>b.addEventListener('click',()=>{
+    compare(b.dataset.baseline);
+    const link=new URL(window.portfolioLink('tradeoff'));
+    history.replaceState(history.state,'',location.pathname+link.search+link.hash);
+  }));
+  addEventListener('popstate',restoreTrial);
+  addEventListener('hashchange',restoreTrial);
+  document.addEventListener('click',event=>{
+    if(event.target.closest('.module-picks,[data-slice],.case button'))restoreTrial();
+  });
+  restoreTrial();
+}

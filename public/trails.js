@@ -12,7 +12,10 @@
       timer=setTimeout(()=>copy.textContent='复制本组链接',1700);
     } catch {window.prompt('复制本组链接',url)}
   };
-  function lift(i){cover.style.setProperty('--shift', (i+1)*17+'deg')}
+  function lift(i){
+    cover.style.setProperty('--shift', (i+1)*17+'deg');
+    cover.querySelectorAll('.phase').forEach((el,n)=>el.setAttribute('aria-hidden',String(n!==i)));
+  }
   for(const [i,article] of articles.entries()){
     const detail=article.querySelector('details');
     const toggle=article.querySelector('button');
@@ -26,6 +29,7 @@
     }
     detail.addEventListener('toggle',reflect);
     function open(next){
+      if(next)lift(i);
       detail.open=next;
       reflect();
       const pos=article.getBoundingClientRect();

@@ -165,7 +165,7 @@ work = {
       '我先厘清组织和会员关系，再逐项与业务处室确认角色能查看的范围、能处理的事项以及提交后的审批步骤。组织信息可以共用，业务权限按岗位分别配置。',
       '公开流程 · 入会与转会','浙江省总工会公布的流程中，能匹配单位工会的会员可以直接登录。缺少单位工会信息时先归入虚拟工会，缺少社保信息时需补资料，组织匹配错误则需申请转会。四种处理方式用到了不同的归属判断。',
       '交付覆盖用户管理、权限和审批配置。职工侧还可以在微信搜索「浙江数字工会」查看小程序，公开资料介绍项目背景。',
-      (('unionflow','入会与转会流程'),('unionrelease','双端发布记录'),('zjapp','小程序入口说明'))),
+      (('#membership','推演四种会员归属'),('unionflow','入会与转会流程'),('unionrelease','双端发布记录'),('zjapp','小程序入口说明'))),
  Case('delivery','数字工会 · 实施与移交','怎样让两地业务人员接手后能继续操作？',
       '浙江省总工会、鄂州市总工会两套系统分别完成移交并投入使用。我负责月度汇报，组织并主持全省培训，制作视频教程。',
       '需求来自多个处室。相似的审批名称可能对应不同岗位，口头确认容易遗漏具体差异，培训时也难说明角色为什么看不到一个入口。',
@@ -247,7 +247,7 @@ def destination(key):
     if key.startswith('#cv-'): return key
     if not key.startswith('#'): return None
     k=key[1:]
-    folder='' if k.startswith('file-') or k=='minip' else 'video/' if k.startswith('film') or k=='channel' else (k+'/' if k in ('gov','build') else 'product/')
+    folder='gov/' if k=='membership' else '' if k.startswith('file-') or k=='minip' else 'video/' if k.startswith('film') or k=='channel' else (k+'/' if k in ('gov','build') else 'product/')
     return '../'+folder+key
 
 def story(c, n, ext, job=None):

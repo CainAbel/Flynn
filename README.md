@@ -6,7 +6,9 @@
 
 [首页](https://flynn-works.pages.dev/) 可按能力追到项目结果和职业经历。可以浏览[个人账号](https://flynn-works.pages.dev/#channel)，体验个人项目 [minip](https://flynn-works.pages.dev/#minip) 的选题示意，或单独分享[独立交付](https://flynn-works.pages.dev/#file-team)、[评测取舍](https://flynn-works.pages.dev/#file-agent)和[商业化](https://flynn-works.pages.dev/#file-billing)。浏览者可以[对照客服转接策略](https://flynn-works.pages.dev/product/#case6)、[运行老客跟进测试](https://flynn-works.pages.dev/product/#agent)，体验评论转私信、团队接入和支付状态，观看 11 支 Code to Video 样片，也可以从项目旁的链接找到产品官网和公开报道。虚构情境与脱敏复盘分别标注。
 
-按阅读方向分享 [AI 产品精选](https://flynn-works.pages.dev/ai/)、[独立开发精选](https://flynn-works.pages.dev/indie/) 或 [创作精选](https://flynn-works.pages.dev/creator/)。每组含三篇，首页与完整履历保留全部项目。站内搜索只读取静态索引。对照开关、选中图表和 minip 分镜改动通过限定的 URL 参数分享。视频播放进度只保留在当前标签页。
+按阅读方向分享 [AI 产品精选](https://flynn-works.pages.dev/ai/)、[独立开发精选](https://flynn-works.pages.dev/indie/) 或 [创作精选](https://flynn-works.pages.dev/creator/)。每组含三篇，首页与完整履历保留全部项目。站内搜索只读取静态索引。对照开关、选中图表和 minip 分镜改动通过限定的 URL 参数分享。默认播放进度只保留在当前标签页，也可以主动分享[某个镜头](https://flynn-works.pages.dev/video/?shot=24#film-key)。
+
+[过往五段工作](https://flynn-works.pages.dev/journey/) 将早期项目与今天的决策放在一起。可直接体验[数字工会会员归属](https://flynn-works.pages.dev/gov/#membership)，或对照[转人工策略](https://flynn-works.pages.dev/product/?baseline=handoff#tradeoff)、[首周激活后的持续运行与新增配置](https://flynn-works.pages.dev/product/#metrics-repeat)。
 
 ## 运行
 

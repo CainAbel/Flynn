@@ -318,3 +318,7 @@ footer.colophon{background:transparent;padding:0;gap:32px;color:var(--ink);justi
 #notes .notes .file-byline button:hover{color:white;background:var(--blue);border-color:var(--blue)}
 .facet:focus-visible{outline:none}
 .facet:focus-visible .legend{outline-offset:5px}
+
+.bio .earlier{display:inline-flex;align-items:center;min-height:46px;margin-top:9px;color:var(--blue);text-underline-offset:6px;text-decoration:underline;text-decoration-thickness:1px;font-size:14px;text-decoration-color:#925c38}
+.bio .earlier:hover{color:var(--ink)}
+@media(max-width:760px){.bio small:has(+.earlier){margin-bottom:0}.bio .earlier{margin:4px 0 14px}}

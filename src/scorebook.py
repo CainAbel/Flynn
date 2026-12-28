@@ -1,5 +1,5 @@
 """The same rounded comparisons power the archive and the interactive product review."""
-from results import comparisons
+from results import comparisons, repeat_proof
 
 panels = [
     ('metrics','首次使用','instagram',[0,1], '商家卡在授权，还是第一条规则？',
@@ -8,7 +8,7 @@ panels = [
      '2026 年外部注册组。第一行只看首周关联 Instagram 的账号，第二行看全部新注册账号，要求七个自然日内成功运行。'),
     ('metrics-repeat','持续运行','instagram',[2,3,4], '一条规则能连续跑四周吗？',
      '我从首周跑通的账号出发，按同一条规则逐周核对。只看第四周会把中间停过的规则也算进去，所以我再查每周都有成功记录的比例。',
-     '连续四周都跑通的账号占比，9 月约 19%，10 月约 30%，11 月约 35%。这说明自动化在持续工作。商家是否回来处理询价，还要另看操作和回复记录。',
+     '连续四周都跑通的账号占比，9 月约 19%，10 月约 30%，11 月约 35%。我又查了同一批账号。11 月组有约 22% 后来又建了新规则，约 17% 跑通了新规则。',
      '2026 年外部注册组。以首周激活账号为分母，按注册日起每七个自然日划分，按账号去重。'),
     ('metrics-paid','首次付费','credits',[0], '用完试用额度，就有理由付费吗？',
      '5 月一周里，数十个用完额度的新账号中约七成没看过付费页，人均消耗反而比看过的人高约 43%。导入消息也会扣量。我建议先让商家完成一次真实接待，再判断他是否愿意付费。',
@@ -61,8 +61,9 @@ def render():
                 marks+=f'<div><span>{label}</span>{bar}<b>{value}</b></div>'
             pairs+=f'<div class="pair"><strong>{metric}</strong>{marks}</div>'
         more = '查看商业化与支付复盘' if source=='credits' else '查看激活与跟进数据'
+        follow = '<details class="net-plan follow-up" id="new-rules"><summary>第 2 至 4 周，多少账号又建了规则？</summary>'+repeat_proof+'</details>' if key=='metrics-repeat' else ''
         readings.append(f"""<div class="reading" id="read-{key}" {'' if n==0 else 'hidden'}>
-        <div><h3>{title}</h3><p>{decision}</p><p class="verdict">{readout}</p>
+        <div><h3>{title}</h3><p>{decision}</p><p class="verdict">{readout}</p>{follow}
         <a href="../resume/#cv-{source}">{more}</a></div>
         <div class="paired">{pairs}<small>{scope}</small></div></div>""")
     buttons.append('<button type="button" data-slice="metrics-net" aria-pressed="false" aria-controls="read-metrics-net">净收款</button>')
@@ -70,3 +71,31 @@ def render():
     return f"""<section id="metrics" aria-label="Dealism 数据复盘">
         <div class="book-tabs"><h2>Dealism 数据复盘</h2><div role="group" aria-label="按阶段看结果">{''.join(buttons)}</div></div>
         <div aria-live="polite">{''.join(readings)}</div></section>"""
+
+def tradeoff():
+    choices=[
+        ('original','原版','原先，商家给了价目表，AI 也可能把问价丢给店员。我把对话分成有据可答、还需追问和必须由人处理三类，再按任务复测。',
+         '客服专项提高约 18 个百分点，四类任务合计提高约 7 个百分点。只看平均值，还看不出退款、投诉有没有漏转。'),
+        ('handoff','强化转接版','一律谨慎，店员就得接过本可自动处理的询价。我保留有依据的报价，让 AI 先问清商品规格。顾客明确要求人工，或需要退款授权时，仍交给人。',
+         '商品问答恢复了，应转人工的命中率却回落约 11 个百分点。我会先复查漏掉的高风险对话，再决定是否扩大使用。')
+    ]
+    controls=panels_html=''
+    rows=comparisons['benchmark'][1]
+    for i,(key,base,explain,lesson) in enumerate(choices):
+        controls+=f'<button type="button" data-baseline="{key}" aria-controls="vs-{key}" aria-pressed="{str(i==0).lower()}">对比{base}</button>'
+        marks=''
+        for name,old,new in rows[2*i:2*i+2]:
+            left=int(old.split()[-1][:-1])
+            right=int(new[:-1])
+            marks+=f"""<div class="duet"><strong>{name}</strong>
+            <div class="score-track" aria-hidden="true" style="--start:{left}%;--end:{right}%"><i></i></div>
+            <div><span>{base} <b>{left}%</b></span><span>调整版 <b>{right}%</b></span></div></div>"""
+        panels_html+=f"""<div id="vs-{key}" class="versus" {'' if not i else 'hidden'}>
+          <div><p>{explain}</p><p>{lesson}</p></div><div>{marks}</div></div>"""
+    return f"""<section id="tradeoff" aria-labelledby="trade-title">
+    <div class="trial-head"><div><small>Dealism　/　销售 Agent 离线评测</small>
+    <h2 id="trade-title">回答更多问题，会漏掉该转人工的顾客吗？</h2></div>
+    <div role="group" aria-label="选择调整版的对照版本">{controls}</div></div>
+    <div aria-live="polite">{panels_html}</div>
+    <div class="trial-tail"><small>我用约 200 条固定多轮用例复测三个版本。四类指客服、留资、预约和推荐。图中为取整后的离线比例。</small>
+    <a href="../resume/#cv-benchmark">查看评测设计与复盘</a></div></section>"""

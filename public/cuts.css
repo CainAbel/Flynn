@@ -45,3 +45,33 @@
   #cinema .cut-index button{gap:3px;font-size:12px}
   #cinema .cut-index time{font-size:11px}
 }
+/* Keep the timestamp out of the native video controls, including in landscape. */
+#cinema #copy-cut:not([hidden]){
+  position:absolute;z-index:2;top:12px;right:112px;min-height:44px;display:flex;
+  align-items:center;justify-content:center;gap:6px;min-width:129px;padding:0 8px;
+  background:none;color:#ffb983;font:500 13px/1 var(--font);white-space:nowrap;
+  border-radius:6px;touch-action:manipulation
+}
+#cinema #copy-cut time{font:12px/1 var(--mono)}
+#cinema #copy-cut:focus-visible{outline:2px solid #99bff7;outline-offset:1px}
+@media(hover:hover){
+  #cinema #copy-cut:hover{background:#ffb98311}
+}
+@media(max-width:760px) and (orientation:portrait){
+  #cinema #copy-cut:not([hidden]){grid-area:1/1/2/-1;position:static;justify-self:end;margin-right:92px}
+  #cinema.with-cuts .film-notes .caption{margin-right:225px}
+}
+@media(orientation:landscape) and (max-height:570px){
+  #cinema #copy-cut:not([hidden]){right:calc(98px + env(safe-area-inset-right));top:calc(6px + env(safe-area-inset-top))}
+}
+@media(max-width:400px),(orientation:landscape) and (max-width:490px){
+  #cinema #copy-cut:not([hidden]){gap:4px;min-width:88px;padding:0 3px;font-size:12px}
+  #cinema #copy-cut svg{display:none}
+  #cinema #copy-cut time{font-size:11px}
+}
+@media(max-width:400px) and (orientation:portrait){
+  #cinema.with-cuts .film-notes .caption{margin-right:184px}
+}
+@media(max-width:345px) and (orientation:portrait){
+  #cinema.with-cuts .film-notes .caption{font-size:11px;letter-spacing:0}
+}

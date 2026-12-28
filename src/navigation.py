@@ -8,7 +8,7 @@ groups = [
      [('通用能力雷达','#skills'),('业务领域','#industries')]+[(p.title,'#skill-'+p.key) for p in abilities.paths]),
     ('project','产品项目','AI 销售、开发与交付',
      'M3 6Q3 4 5 4H10L13 7H21V20H3Z M3 10H21 M8 15H14',
-     [('代表项目','#projects'),('Dealism 产品演示','product/'),('AI 产品精选','ai/'),('独立开发精选','indie/'),('销售 Agent','#work-agent'),('Inbox 接管','#work-inbox'),('Instagram 自动化','#work-automation'),('商业化复盘','#work-billing'),('激活与留存','product/#metrics'),
+     [('代表项目','#projects'),('Dealism 产品演示','product/'),('AI 产品精选','ai/'),('独立开发精选','indie/'),('销售 Agent','#work-agent'),('Inbox 接管','#work-inbox'),('Instagram 自动化','#work-automation'),('商业化复盘','#work-billing'),('三版离线评测','product/#tradeoff'),('激活与留存','product/#metrics'),
       ('Team 独立开发','build/'),('AIUGC 生产工具','#work-aiugc'),('政务与工会','gov/'),('minip · 开发中','#minip')]),
     ('creative','内容作品','样片、工作流与个人账号',
      'M4 3H20V21H4Z M4 7H20 M4 17H20 M10 10 14 12 10 14Z',
@@ -16,11 +16,11 @@ groups = [
       ('B 站 · 日常解剖室','#channel-bili'),('小红书 · 小红看综艺','#channel-red'),('视频号 · 梦梦茶话会','#channel-wx')]),
     ('career','职业经历','七段经历与项目档案',
      'M20 12A8 8 0 1 1 12 4 M13 1 16 4 13 7 M12 8V13L16 15',
-     [('完整经历与作品','resume/'),('关于我与工具','#about')]+
+     [('完整经历与作品','resume/'),('过往五段工作','journey/'),('关于我与工具','#about')]+
      [(name,'resume/#job-'+j[0]) for j,name in zip(career.jobs, ['交易哲学','有赞 ZanAI','数字浙江','工福科技','有赞教育','高途微师','科大讯飞'])])
 ]
 
-labels = dict(ai='AI 产品精选',indie='独立开发精选',creator='创作精选',studio='左逸飞',product='Dealism',video='内容作品',gov='政企项目',build='Dealism Team',resume='职业经历')
+labels = dict(journey='过往经历',ai='AI 产品精选',indie='独立开发精选',creator='创作精选',studio='左逸飞',product='Dealism',video='内容作品',gov='政企项目',build='Dealism Team',resume='职业经历')
 
 def header(view):
     base = './' if view=='studio' else '../'

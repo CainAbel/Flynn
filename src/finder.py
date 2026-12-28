@@ -13,6 +13,9 @@ def build(out, career, abilities, films):
         ('build/', '独立开发', 'Dealism Team · 从达人接入到品牌复盘', '独立完成 独立负责 前后端 独立交付 独立开发者 一个人 0到1 OPC Agency'),
         ('resume/', '完整履历与作品', '按工作经历浏览项目和结果', '简历 resume cv'),
         ('video/', '内容创作', 'Code to Video 样片与个人账号', 'MakMok'),
+        ('journey/', '过往五段工作', '政务 AI、数字工会、教育 SaaS、商家增长与订购', '过往经历 过往工作 历史项目 历史经历 行业 职业路径'),
+        ('gov/#membership', '浙江数字工会', '按四种组织匹配情况推演入会与转会', '会员 权限 审批 小程序'),
+        ('product/#tradeoff', '销售 Agent 三版评测', '切换对照版本，看回答与转人工如何取舍', '离线评测 误转 漏转 产品决策 AI 产品'),
         ('gov/', '政企项目', '从文件审查到省级交付', '政务 数字浙江 工会')
     ]:
         add(path, '专题', title, subtitle, keywords)
@@ -44,14 +47,14 @@ def build(out, career, abilities, films):
         add('#work-'+s.slug, '代表项目', s.title, s.choice, ' '.join((s.owner,s.signal,s.slug)))
     terms = {
         'metrics':'首周激活 新用户 新客 转化漏斗 IG Instagram Automation 自动化',
-        'metrics-repeat':'留存率 次周留存 次周复用 次周运行 复用率 连续四周 第四周 持续运行 IG Instagram Automation 自动化',
+        'metrics-repeat':'新增规则 再建规则 留存率 次周留存 次周复用 次周运行 复用率 连续四周 第四周 持续运行 IG Instagram Automation 自动化',
         'metrics-paid':'付费率 首订率 首次付费 转化率 付费转化率 商业化 订阅 积分制',
         'metrics-renew':'续费率 续扣率 续订 月付 商业化 首次续费 订阅',
         'metrics-net':'净收入 订阅收入 收入 营收 商业化 退款 美元 巴西雷亚尔 收款 归因'
     }
     for key,title,subtitle in [
         ('metrics','激活','新用户首次跑通 Instagram'),
-        ('metrics-repeat','持续运行','首周激活后，同一规则能运行四周吗？'),
+        ('metrics-repeat','持续运行','比较原规则连续四周运行与新增规则'),
         ('metrics-paid','付费转化','积分迁移前后，新客首次订阅有变化吗？'),
         ('metrics-renew','续费','首次续扣与整体续扣对照'),
         ('metrics-net','订阅净收款','巴西市场增长了吗？按币种和统计范围看净收款')

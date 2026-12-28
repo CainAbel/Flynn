@@ -34,7 +34,7 @@ def about():
     jobs=''.join(f'<a href="./resume/#job-{key}"><time>{date}</time><strong>{name}</strong><span>{scope}</span></a>' for (key,date,*_), (name,scope) in zip(career.jobs,past))
     return f"""<section class="frame block" id="about">
     <div class="partition"><b>经历</b><a href="./resume/">完整履历与作品</a></div>
-    <div class="bio"><div><h2>Flynn<span>.</span></h2><h3>左逸飞 · 杭州</h3><p>从机构里的教务老师到海外店主，我习惯沿着一笔订单、一次询价，找到用户停下来的地方。现在我也自己写代码，把原型交给第一批用户试。</p><small>我用 Figma 画交互，用 SQL 查使用路径，和 Codex、Claude 一起写代码。做短片时，我用 Blender、Remotion 和 FFmpeg 处理镜头与声音。</small></div>
+    <div class="bio"><div><h2>Flynn<span>.</span></h2><h3>左逸飞 · 杭州</h3><p>从机构里的教务老师到海外店主，我习惯沿着一笔订单、一次询价，找到用户停下来的地方。现在我也自己写代码，把原型交给第一批用户试。</p><small>我用 Figma 画交互，用 SQL 查使用路径，和 Codex、Claude 一起写代码。做短片时，我用 Blender、Remotion 和 FFmpeg 处理镜头与声音。</small><a class="earlier" href="./journey/">五段过往经历，怎样影响我做 AI 产品</a></div>
     <div class="years">{jobs}</div></div></section>"""
 
 def render(host, icon, deck, gallery, films, card, cases):
@@ -56,13 +56,13 @@ def render(host, icon, deck, gallery, films, card, cases):
 <main>
 <section class="frame opening"><div class="hello">
 <div class="signature"><div><h1>Flynn<span aria-hidden="true"></span></h1><h2>AI 产品经理 <i>/</i> 独立开发者</h2></div><img src="media/computer.webp" width="152" height="152" alt="" fetchpriority="high"/></div>
-<p>8 年产品经验。我在 <a href="./product/">Dealism</a> 负责海外销售 Agent 和商业化设计，帮商家把社媒问价变成可跟进的询盘。我还独立设计、开发并推广了 <a href="#work-team">Team 版</a>，让营销机构一次给多位达人配好接待规则。</p>
+<p>8 年产品经验，做过消费订购、教育 SaaS 和政务 AI。现在我负责 <a href="./product/">Dealism</a> 的销售 Agent、社媒自动化与商业化，让海外店主接住评论区的询价。我还独立设计、开发并推广了面向营销机构的 <a href="#work-team">Team 版</a>。</p>
 <div class="highlights" role="group" aria-label="重点成果">
 <a href="#work-agent" data-axis="ai"><strong>78%</strong><span>客服离线通过率<small>Agent 原版约 60%</small></span></a>
 <a href="#work-automation" data-axis="growth"><strong>+14<em>个百分点</em></strong><span>首周激活率变化<small>新客跑通 Instagram</small></span></a>
 <a href="#work-team" data-axis="build"><strong>56%</strong><span>Team 规则跨周运行<small>含代建和测试</small></span></a>
 </div>
-<div class="enter"><a class="primary" href="#work-agent">看产品决策</a><a href="./resume/">7 段经历与作品</a><a href="#films">看短片</a></div>
+<div class="enter"><a class="primary" href="./ai/">AI 产品精选</a><a href="#about">7 段经历</a><a href="#films">看短片</a></div>
 </div>{abilities.index()}</section>
 {abilities.reader(career.work)}
 {listing(sketches)}<div class="frame by-topic">{trails.links('./')}</div>{notes(cases)}

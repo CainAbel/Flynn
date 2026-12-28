@@ -63,6 +63,33 @@
         '按目标决策','若目的是引导访问，下次优先测试测评内容。分享只读报告给品牌，点击不能直接当作成交。']]]
   ];
   let cur=0, ix=0;
+  // Stable named steps keep shared links independent of the display copy.
+  const studySteps = {
+    'module-inbox': ['', 'handoff', 'manual'],
+    'module-billing': ['', 'tradeoff', 'results'],
+    'module-automation': ['', 'same-post', 'new-post'],
+    'module-team': ['', 'distribute', 'report']
+  };
+  window.decorateStudyLink = (dest,key) => {
+    if (!ix || key !== links[cur].hash.slice(1)) return;
+    const value = studySteps[key]?.[ix];
+    if (value) dest.searchParams.set('step',value);
+  };
+  function clearStep() {
+    const url = new URL(location.href);
+    if (!url.searchParams.has('step')) return;
+    url.searchParams.delete('step');
+    history.replaceState(history.state,'',url);
+  }
+  // A new step replaces this module's entry. Back still changes projects.
+  function move(step) {
+    paint(cur,step);
+    const url = new URL(location.href);
+    url.hash = links[cur].hash;
+    url.searchParams.delete('step');
+    window.decorateStudyLink(url,url.hash.slice(1));
+    history.replaceState(history.state,'',url);
+  }
   const detail=document.querySelector('#module-detail');
   const evidence=document.querySelector('#module-evidence');
   const sources=[
@@ -137,8 +164,8 @@
           <div class="view-box" aria-live="polite" aria-atomic="true"></div>
           <button type="button" class="advance"></button>
         </div>`;
-      stage.querySelectorAll('[data-step]').forEach((b,j)=>b.onclick=()=>paint(i,j));
-      stage.querySelector('.advance').onclick=()=>paint(cur,(ix+1)%states.length);
+      stage.querySelectorAll('[data-step]').forEach((b,j)=>b.onclick=()=>move(j));
+      stage.querySelector('.advance').onclick=()=>move((ix+1)%states.length);
     }
     const [,status,first,second,badge,why,next]=states[step];
     stage.querySelectorAll('[data-step]').forEach((b,j)=>b.setAttribute('aria-pressed',j===step));
@@ -154,20 +181,36 @@
   function route(scroll){
     let i=links.findIndex(x=>x.hash===location.hash);
     if(i<0&&location.hash==='#agent')i=0;
+    const steps=new URL(location.href).searchParams.getAll('step');
+    const step=i>0 && steps.length===1 ? studySteps[links[i].hash.slice(1)].indexOf(steps[0]) : 0;
+    if(steps.length && step<=0)clearStep();
     if(i===-1)return;
-    paint(i);
-    if(scroll) align(stacked.matches ? (location.hash==='#agent' ? agent : nav) : nav.closest('.hero'));
+    paint(i,Math.max(0,step));
+    if(!scroll)return;
+    if(step>0 && innerHeight<490)align(stage.querySelector('.mode-pick'));
+    else if(step>0 && (stacked.matches || stage.offsetTop>nav.offsetTop+nav.offsetHeight))align(stage);
+    else align(stacked.matches ? (location.hash==='#agent' ? agent : nav) : nav.closest('.hero'));
   }
   links.forEach((a,i)=>{
     a.onclick=e=>{
       if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
       e.preventDefault();
-      if(location.hash!==a.hash)history.pushState(null,'',a.hash);
+      const url = new URL(location.href);
+      url.searchParams.delete('step');
+      url.hash = a.hash;
+      if(location.hash!==a.hash) history.pushState(null,'',url);
+      else history.replaceState(history.state,'',url);
       route(stacked.matches);
     };
     a.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowDown','ArrowUp'].includes(e.key))return;e.preventDefault();const next=links[(i+(['ArrowRight','ArrowDown'].includes(e.key)?1:4))%5];next.focus();next.click()};
   });
   paint(0);route(true);window.addEventListener('hashchange',()=>route(true));
+  // WebKit may only fire popstate when both the query and fragment change.
+  window.addEventListener('popstate',()=>route(true));
+  // The metric and case pickers update the hash with replaceState (no hashchange).
+  document.addEventListener('click',e=>{
+    if(e.target.closest('#metrics [data-slice], .case button[id]')) clearStep();
+  });
   // A step can be reached while only the end of the previous example is in view.
   stage.addEventListener('click',e=>{
     if(!stacked.matches || !e.target.closest('button'))return;
@@ -198,5 +241,5 @@
   });
   let start;
   stage.addEventListener('touchstart',e=>start=e.touches[0],{passive:true});
-  stage.addEventListener('touchend',e=>{if(!start)return;const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)paint(cur,(ix+(dx<0?1:2))%3);start=null},{passive:true});
+  stage.addEventListener('touchend',e=>{if(!start)return;const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)move((ix+(dx<0?1:2))%3);start=null},{passive:true});
 })();

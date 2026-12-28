@@ -64,3 +64,12 @@
  .trail h1{font-size:20px}
  .trail .trail-options :is(a,button),.trail .trail-links :is(a,button){font-size:13px}
 }
+
+.plate .phase{position:absolute;inset:0}
+.plate .phase[aria-hidden=true]{opacity:0;transform:scale(.68) rotate(23deg)}
+[data-view=journey] .trail-case{padding-inline-start:25px}
+[data-view=journey] .trail-case:after{position:absolute;content:'';inset:0 auto 0 5px;width:1px;background:var(--line)}
+[data-view=journey] .case-tag em{font-size:0;position:absolute;left:0;top:6px;transform:translateX(-30px);width:11px;height:11px;border:2px solid var(--blue);border-radius:50%;background:#121318;z-index:1}
+[data-view=journey] details[open] .case-tag em{background:var(--blue);box-shadow:0 0 13px #fb97355c}
+[data-view=journey] .trail-case .case-tag{color:var(--aqua);font:13px/1.7 var(--mono)}
+@media(prefers-reduced-motion:no-preference){.plate .phase{transition:opacity .35s,transform .6s cubic-bezier(.18,.8,.2,1)}}

@@ -1,0 +1,93 @@
+/* Local, read-only example. A stamped slip distinguishes the outcome from the input. */
+.union-demo{
+  margin-top:24px;display:grid;grid-template-columns:minmax(310px, .92fr) minmax(0,1.1fr);
+  gap:clamp(22px,4.8vw,68px);padding:clamp(20px,2.8vw,36px);
+  align-items:center;background:radial-gradient(#c3b9af19 .75px,transparent .8px) 0 0 / 14px 14px,var(--paper,#14161a);
+  border:1px solid var(--line,#303237);border-radius:8px;color:var(--ink,#f1f1ed)
+}
+.union-pick small,.union-slip small{display:block;font:12px/1.5 var(--mono,monospace)}
+.union-pick small{color:var(--blue,#ff9b54)}
+.union-pick h3{font:600 clamp(17px,1.58vw,21px)/1.45 var(--font,sans-serif);margin:9px 0 20px;text-wrap:balance}
+.union-list:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.union-list button{
+  display:flex;gap:8px;align-items:center;justify-content:start;
+  cursor:pointer;min-height:50px;padding:7px 10px;
+  background:#151619;border:1px solid #45484f;border-radius:5px;
+  color:var(--sub,#c0c3c9);font:500 14px/1.45 var(--font,sans-serif);
+  transition:color .16s,border-color .16s,background-color .16s;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation
+}
+.union-list button span{font:12px var(--mono,monospace);color:var(--dim,#a2a6ad)}
+.union-list button[aria-pressed="true"]{background:#36261c;color:#ffc495;border-color:#ff9b54}
+.union-list button[aria-pressed="true"] span{color:#ff9b54}
+.union-list button:focus-visible{outline:2px solid var(--aqua,#99bff7);outline-offset:2px}
+@media(hover:hover){
+  .union-list button:hover{color:#ffd1ac;border-color:#ffb77b}
+}
+.union-results{min-width:0;display:grid;gap:12px}
+.union-slip{
+  --stamp:#00604c;color:#26231e;background-color:#eee7d9;
+  padding:21px 24px;border-radius:4px;position:relative;isolation:isolate;
+  background-image:repeating-linear-gradient(0deg,#35261605 0 1px,transparent 1px 3px)
+}
+.union-slip:nth-child(2){--stamp:#674192}
+.union-slip:nth-child(3){--stamp:#95461c}
+.union-slip:nth-child(4){--stamp:#2c5584}
+.union-slip small{color:#615649;margin-right:68px}
+.union-slip h4{margin:7px 67px 11px 0;font:700 clamp(18px,1.65vw,23px)/1.35 var(--font,sans-serif);color:#201e19}
+.union-slip p{margin:0;line-height:1.7;font-size:14px;color:#352f27}
+.union-slip p.union-check{
+  margin-top:14px;padding-top:12px;border-top:1px dashed #a8a094;
+  font-size:13px;position:relative
+}
+.union-check::before,.union-check::after{
+  content:"";position:absolute;top:-7px;width:13px;height:13px;border-radius:50%;background:#14161a
+}
+.union-check::before{left:-30.5px}.union-check::after{right:-30.5px}
+.union-check b{margin-right:.7em;color:#743b18;font-weight:700}
+.union-mark{
+  position:absolute;right:18px;top:12px;width:60px;height:60px;transform:rotate(9deg);
+  border:1.6px solid currentColor;border-radius:50% 49% 52% 48%;
+  outline:1px dashed currentColor;outline-offset:-5px;color:var(--stamp);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font:650 11px/1.1 var(--font,sans-serif)
+}
+.union-mark svg{height:26px;width:26px;margin-bottom:1px}
+@media(prefers-reduced-motion:no-preference){
+  .union-slip:not([hidden]){animation:union-feed .24s cubic-bezier(.24,.7,.2,1)}
+  .union-mark{animation:union-press .31s .08s cubic-bezier(.2,.75,.2,1.2) backwards}
+  @keyframes union-feed{from{opacity:.6;transform:translateY(6px)}}
+  @keyframes union-press{from{opacity:0;transform:rotate(-3deg) scale(1.33)}70%{transform:rotate(9deg) scale(.93)}}
+}
+@media(max-width:900px){
+  .union-demo{grid-template-columns:1fr;padding:16px;gap:18px}
+  .union-pick h3{margin:6px 0 14px}
+  .union-list button{min-height:46px;padding-inline:8px}
+  .union-slip{padding:17px}
+  .union-mark{right:11px;top:9px;width:54px;height:54px;font-size:10px}
+  .union-mark svg{width:22px;height:22px}
+  .union-check::before{left:-23.5px}.union-check::after{right:-23.5px}
+}
+@media(max-width:440px){
+  .union-demo{margin-top:17px;padding:13px;gap:14px}
+  .union-list{gap:6px}
+  .union-list button{font-size:13px;gap:6px;justify-content:center}
+  .union-slip{padding:15px}
+  .union-check::before{left:-21.5px}.union-check::after{right:-21.5px}
+  .union-slip small{margin-right:59px;font-size:11px}
+  .union-slip h4{margin:6px 59px 11px 0;font-size:17px}
+  .union-slip p{font-size:13px}
+}
+@media(max-width:364px){
+  .union-list button span{display:none}
+  .union-list button{padding-inline:3px}
+  .union-pick h3{font-size:16px}
+  .union-slip h4{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.union-list button{transition:none}}
+@media print{.union-list:not([hidden]){display:none}.union-slip[hidden]{display:block!important}}
+
+@media screen{
+  .union-demo:has(.union-list:not([hidden])) .union-slip{display:block!important;grid-area:1/1}
+  .union-demo .union-slip[hidden]{visibility:hidden;pointer-events:none}
+}

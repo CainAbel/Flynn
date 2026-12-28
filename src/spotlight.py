@@ -74,7 +74,8 @@ def listing(sketches):
         if s.slug=='team': refs+='<a href="./build/">开发与推广</a>'
         if s.slug=='billing': refs+='<a href="./product/#metrics-net">按币种看净收款</a><a href="#file-billing">模拟方案取舍</a>'
         if s.slug=='aiugc': refs+='<a href="#films">播放样片</a>'
-        if s.slug=='automation': refs+='<a href="./product/#metrics">看数据对照</a>'
+        if s.slug=='automation': refs+='<a href="./product/#metrics">看激活变化</a><a href="./product/#new-rules">新规则的后续使用</a>'
+        if s.slug=='agent': refs+='<a href="./product/#tradeoff">对照三版评测</a>'
         rows+=f"""<article class="work-item" id="work-{s.slug}"><details>
         <summary class="work-row"><span class="open-work">
           <svg aria-hidden="true" viewBox="0 0 40 40"><path pathLength="1" d="{sketches[i]}"/></svg>
