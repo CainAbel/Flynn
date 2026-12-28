@@ -6,6 +6,7 @@
   const surface=figure.querySelector('#kinetic'), ctx=surface.getContext('2d');
   if(!ctx)return;
   const links=Array.from(figure.querySelectorAll('.part'));
+  const labels=figure.querySelector('#pieces');
   const keys=links.map(a=>a.dataset.part);
   const toggle=figure.querySelector('#unfold');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -78,15 +79,18 @@
     host.querySelectorAll('[data-reading]').forEach(p=>p.hidden=p.dataset.reading!==key);
     const mark=button.closest('.work-item,#project-sheet').querySelector('.case-mark');
     if(mark){
+      mark.dataset.focused=key;
       glyph(mark,key);
-      if(!reduced.matches) mark.animate([{transform:'scale(.84)'},{transform:'scale(1.16)'},{transform:'scale(1)'}],{duration:440,easing:'ease-out'});
+      if(!reduced.matches && e.detail){
+        mark.getAnimations().forEach(a=>{ if(a.id==='facet-pulse')a.cancel() });
+        mark.animate([{scale:'.91'},{scale:'1.08'},{scale:'1'}],
+          {id:'facet-pulse',duration:290,easing:'cubic-bezier(.23,1,.32,1)'});
+      }
     }
-    const panel=host.querySelector('.facet-copy');
-    if(!reduced.matches)panel.animate([{opacity:.34,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:230});
   });
   document.querySelectorAll('.work-item details').forEach(d=>d.addEventListener('toggle',()=>{
-    const chosen=d.querySelector('[data-facet][aria-pressed=true]');
-    glyph(d.querySelector('.case-mark'),d.open&&chosen!==d.querySelector('[data-facet]')?chosen.dataset.facet:'');
+    const mark=d.querySelector('.case-mark');
+    glyph(mark,d.open?mark.dataset.focused:'');
   }));
   // The mobile project sheet can already be open on a deep link.
   const thumb=document.querySelector('#project-sheet .sheet-trace canvas');
@@ -94,12 +98,37 @@
   const motes=keys.map((_,i)=>Array.from({length:48},()=>({
     offset:random(),v:random(),rate:.047+random()*.09,s:.35+random()*.76
   })));
-  const state=keys.map(()=>({level:0}));
+  // A tiny palette avoids building hundreds of colour strings on each frame.
+  const state=keys.map((_,i)=>({level:0,
+    colors:Array.from({length:65},(_,j)=>ink(i,j/64*.85,j/64*45)),
+    spark:ink(i,1,15),beam:ink(i,1,52)}));
+  // Each point retains its material coordinates as its bundle loosens and reforms.
+  const dust=keys.map((_,i)=>Array.from({length:420},(_,k)=>{
+    const [a,b]=path(random(),random());
+    const angle=rad(i)+random()*.88-.44,speed=random(),curl=angle+speed*.62;
+    const radius=.03+.20*speed;
+    return {a,b,cx:cos(curl)*radius,cy:sin(curl)*radius,size:.4+random()**4*1.55};
+  }));
+  let drag=null;
   let active=-1,shown=false,open=false,split=0,x=0,y=0,tx=0,ty=0;
-  let W,H,S,raf,prev=0,clock=0,start=0,paused=false;
+  let W,H,S,raf,prev=0,clock=0,paused=false,lightLevel=0;
   const ease=t=>t*t*(3-2*t);
   const clamp=t=>max(0,min(1,t));
   const lerp=(a,b,k)=>a+(b-a)*k;
+  // Both endpoints keep their native responsive layout. Fade the labels with the
+  // moving glass and swap layouts only at the invisible crossing point.
+  function captionPosition(t){
+    const grid=t>=.5;
+    figure.classList.toggle('unfolded',grid);
+    const away=grid?1-t:t;
+    const fade=ease(clamp(away/.32));
+    labels.style.opacity=String(1-fade);
+    labels.style.transform=fade?'scale('+(1-.06*fade)+')':'';
+    toggle.style.opacity=String(1-fade);
+    toggle.style.transform=fade?'translate(-50%,-50%) translateY('+(grid?-1:1)*fade*22+'px)':'';
+    const span=toggle.querySelector('span');
+    if(span.textContent!==(grid?'合拢':'拆开'))span.textContent=grid?'合拢':'拆开';
+  }
   function measure(){
     const rect=surface.getBoundingClientRect();
     W=rect.width;H=rect.height;
@@ -114,14 +143,16 @@
   function draw(dt,still=false){
     if(!W||!H)return;
     const snap=reduced.matches || still;
-    const damping=snap?1:1-exp(-dt*.009);
-    const old=split;
-    split=snap?+open:clamp(split+(open?1:-1)*dt/760);
-    if(old!==split && split===+open)figure.classList.remove('shifting');
+    const damping=snap?1:1-exp(-dt*.014);
+    const lastSplit=split;
+    split=drag?.moving?drag.progress:snap?+open:clamp(split+(open?1:-1)*dt/610);
+    if(split!==lastSplit)captionPosition(split);
+    if(!drag?.moving && split===+open)figure.classList.remove('shifting');
     x=lerp(x,tx,damping);y=lerp(y,ty,damping);
+    lightLevel=lerp(lightLevel,active<0?0:1,damping);
     const time=clock/1000, small=W<440;
     ctx.clearRect(0,0,W,H);
-    const intro=snap||!start?1:ease(clamp(clock/970));
+    const intro=ease(clamp(clock/860));
     const influence=1-ease(split);
     const amp=(reduced.matches?0:1)*influence;
     const px=W/2+amp*x*5,py=H/2+amp*y*5;
@@ -139,8 +170,23 @@
       const size=lerp(S*(1+amp*(.018*sin(.94*time+i)+glow*.07)),s2*(1+glow*.095),u);
       const mx=lerp(px+lift*cos(a),tx,u)-u*size*121*cos(rot);
       const my=lerp(py+lift*sin(a),ty,u)-u*size*121*sin(rot);
-      ctx.globalAlpha=active<0?1:lerp(.39+u*.23,1,glow);
+      ctx.globalAlpha=1-(.61-.23*u)*max(0,lightLevel-glow);
+      const release=sin(PI*u)**2;
+      const alpha=ctx.globalAlpha;
+      ctx.globalAlpha=alpha*(1-.82*release);
       star(ctx,i,mx,my,size,rot);
+      if(release>.01&&!reduced.matches){
+        const co=cos(rot),si=sin(rot),reach=release*min(W,H);
+        const xc=cos(u*3.2)*reach,yc=sin(u*3.2)*reach;
+        ctx.globalAlpha=alpha*release*.97;
+        ctx.fillStyle=part.spark;
+        for(const p of dust[i]){
+          const ax=mx+size*(p.a*co-p.b*si),ay=my+size*(p.a*si+p.b*co);
+          const r=p.size*(small?.9:1.12);
+          ctx.fillRect(ax+xc*p.cx-yc*p.cy,ay+yc*p.cx+xc*p.cy,r,r);
+        }
+        ctx.globalAlpha=alpha*(1-.82*release);
+      }
       if(glow>.02||u>.01){
         ctx.save();ctx.globalAlpha=.32*glow+.21*u*ctx.globalAlpha;star(ctx,i,mx,my,size,rot);ctx.restore();
       }
@@ -149,18 +195,33 @@
       for(const particle of motes[i]){
         const q=(particle.offset+time*particle.rate)%1;
         const loc=path(q,particle.v),k=sin(PI*q);
-        ctx.fillStyle=ink(i,k*.85,45*k);
+        ctx.fillStyle=part.colors[Math.round(k*64)];
         const sz=particle.s*(glow+.92)*(small?1.32:1);
         ctx.fillRect(loc[0],loc[1],sz,sz);
       }
       // A moving wave of light follows the same ruled surface.
       const f=(time*.105+i*.176)%1;
       ctx.lineWidth=.56;
-      ctx.strokeStyle=ink(i,.20*sin(PI*f),2);
+      ctx.strokeStyle=ink(i,(.20+.31*glow)*sin(PI*f),2);
+      ctx.beginPath();
       for(let lane=0;lane<=36;lane++){
         const v=lane/36;
+        ctx.moveTo(...path(clamp(f-.085+.023*v),v));
+        for(let j=1;j<6;j++)ctx.lineTo(...path(clamp(f-.085+j*.017+.023*v),v));
+      }
+      ctx.stroke();
+      // A silvery thread traces the selected capability along its own fibres.
+      if(glow>.03 && !reduced.matches && !paused){
+        ctx.strokeStyle=part.beam;
+        ctx.globalAlpha*=glow*.86;
+        ctx.lineWidth=1/size;
         ctx.beginPath();
-        for(let j=0;j<6;j++)ctx.lineTo(...path(clamp(f-.085+j*.017+.023*v),v));
+        for(let n=0;n<3;n++){
+          const v=.1+.4*n,pos=(time*.49+i*.2+n*.335)%1;
+          const span=.065*sin(PI*pos);
+          ctx.moveTo(...path(pos-span,v));
+          for(let j=1;j<=8;j++)ctx.lineTo(...path(pos-span+j*span/8,v));
+        }
         ctx.stroke();
       }
       ctx.restore();
@@ -176,13 +237,18 @@
   function frame(t){
     raf=0;
     if(!shown||covered||document.hidden)return;
-    const dt=prev?min(75,t-prev):33;
-    if(dt>=31){
+    const dt=prev?min(42,t-prev):16;
+    const settling=abs(lightLevel-+(active>=0))>.002 ||
+       state.some((p,i)=>abs(p.level-+(active===i))>.002);
+    // Respond on every available frame. Once settled, idle at half speed.
+    if(!prev || dt>=31 || drag?.moving || split!==+open || active>=0 || settling || clock<860 ||
+       abs(tx-x)+abs(ty-y)>.005){
       if(!paused&&!reduced.matches)clock+=dt;
       prev=t;
       draw(dt);
     }
-    if(!reduced.matches && (!paused || abs(split-(+open))>.001 || state.some((p,i)=>abs(p.level-(active===i?1:0))>.01)))wake();
+    if(!reduced.matches && (!paused || (!drag?.moving && split!==+open) || settling))wake();
+    else prev=0;
   }
   function wake(){
     if(!shown||covered||document.hidden)return;
@@ -200,18 +266,60 @@
   function unfold(value){
     open=value;
     reset();
-    figure.classList.toggle('unfolded',open);
-    figure.classList.toggle('shifting',!reduced.matches);
+    figure.classList.toggle('shifting',!reduced.matches&&split!==+open);
     toggle.setAttribute('aria-expanded',String(open));
     toggle.setAttribute('aria-label',open?'合成完整图形':'拆开六项能力');
-    toggle.querySelector('span').textContent=open?'合拢':'拆开';
     wake();
   }
   toggle.onclick=()=>unfold(!open);
-  function hit(e){
-    const rect=surface.getBoundingClientRect();
+  // Horizontal drags own only the graphic. Vertical pans stay native on phones.
+  const stage=figure.querySelector('.sculpture');
+  let swallow=0;
+  stage.addEventListener('dragstart',e=>e.preventDefault());
+  stage.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary||e.button!==0||e.target.closest('.still-life')||reduced.matches)return;
+    swallow=0;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,progress:split,moving:false,
+      at:e.timeStamp,velocity:0};
+  });
+  stage.addEventListener('pointermove',e=>{
+    if(!drag||drag.id!==e.pointerId)return;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(!drag.moving){
+      if(abs(dy)>9&&abs(dy)>abs(dx)){drag=null;return}
+      if(abs(dx)<8)return;
+      drag.moving=true;
+      drag.progress=split;
+      drag.sign=Math.sign(dx)*(split>=.5?-1:1);
+      drag.x+=Math.sign(dx)*6;
+      stage.setPointerCapture(e.pointerId);
+      figure.classList.add('scrubbing');
+      reset();
+    }
+    // Increment from the last sample so reversing at an endpoint has no dead zone.
+    const delta=(e.clientX-drag.x)*drag.sign/(W*.39);
+    drag.velocity=lerp(drag.velocity,delta/max(8,e.timeStamp-drag.at),.65);
+    drag.progress=clamp(drag.progress+delta);
+    drag.x=e.clientX;
+    drag.at=e.timeStamp;
+    wake();
+  },true);
+  function releaseDrag(e){
+    if(!drag||drag.id!==e.pointerId)return;
+    const {moving,progress,velocity,at}=drag;drag=null;
+    if(!moving)return;
+    swallow=performance.now()+400;
+    figure.classList.remove('scrubbing');
+    const glide=e.timeStamp-at<70?min(.14,max(-.14,velocity*60)):0;
+    unfold(e.type==='pointerup'?progress+glide>=.5:open);
+  }
+  ['pointerup','pointercancel','lostpointercapture'].forEach(type=>stage.addEventListener(type,releaseDrag,true));
+  stage.addEventListener('click',e=>{
+    if(swallow>performance.now()&&e.detail){e.preventDefault();e.stopImmediatePropagation()}
+  },true);
+  function hit(e,rect=surface.getBoundingClientRect()){
     const dx=e.clientX-rect.left-W/2,dy=e.clientY-rect.top-H/2;
-    if(open) {
+    if(split>=.5) {
       const col=Math.floor((dx+W/2)*3/W),row=dy<H*-.04?0:1;
       return col<0||col>2||dy>H*.414?-1:col+row*3;
     }
@@ -219,10 +327,10 @@
     return r<43||r>238?-1:(Math.round((Math.atan2(dy,dx)+PI/2)*3/PI)+6)%6;
   }
   surface.addEventListener('pointermove',e=>{
-    if(!hovering.matches||e.pointerType!=='mouse')return;
+    if(drag?.moving||!hovering.matches||e.pointerType!=='mouse')return;
     const r=surface.getBoundingClientRect();
     tx=(e.clientX-r.left)/W*2-1;ty=(e.clientY-r.top)/H*2-1;
-    focus(hit(e));surface.style.cursor=active<0?'default':'pointer';
+    focus(hit(e,r));surface.style.cursor=active<0?'default':'pointer';
   });
   surface.addEventListener('click',e=>{
     const i=hit(e);
@@ -235,7 +343,7 @@
     l.addEventListener('pointerleave',reset);
     l.addEventListener('focus',()=>focus(i));l.addEventListener('blur',reset);
   });
-  document.querySelectorAll('.highlights a').forEach(a=>{
+  document.querySelectorAll('.highlights a,.intro-copy [data-axis],#letters [data-axis]').forEach(a=>{
     const preview=()=>focus(keys.indexOf(a.dataset.axis));
     a.addEventListener('pointerenter',e=>{if(hovering.matches&&e.pointerType==='mouse')preview()});
     a.addEventListener('focus',preview);
@@ -316,11 +424,14 @@
   toggle.hidden=false;pause.hidden=false;
   measure();
   figure.classList.add('loaded');
-  start=1;
   new ResizeObserver(measure).observe(figure);
   new IntersectionObserver(([r])=>{
     shown=r.isIntersecting;prev=0;wake();
   }).observe(figure);
   document.addEventListener('visibilitychange',wake);
-  reduced.addEventListener('change',()=>{reset();wake()});
+  reduced.addEventListener('change',()=>{
+    drag=null;
+    figure.classList.remove('scrubbing');
+    reset();wake();
+  });
 })();

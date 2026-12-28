@@ -80,28 +80,34 @@
     </div>
   </section>
   <section id="minip" aria-labelledby="oh-minip">
-    <div class="oh-tag"><span>[02]</span><i aria-hidden="true"></i>个人项目 · 开发中</div>
-    <h2 id="oh-minip" class="oh-title" lang="en">minip</h2>
-    <p class="oh-line">同一份素材，三个栏目。选一个开场，试着只改一镜。</p>
-    <div class="paperroom">
-      <div class="oh-file">夜班邮局 <span>虚构故事 · 交互原型</span></div>
-      <div class="angle" role="group" aria-label="选择栏目，切换待审稿">
-        <button type="button" aria-pressed="true">故事推演</button>
-        <button type="button" aria-pressed="false">细节解读</button>
-        <button type="button" aria-pressed="false">互动提问</button>
+    <div class="oh-tag"><span>[02]</span><i aria-hidden="true"></i>个人项目 · 独立开发中</div>
+    <h2 id="oh-minip" class="oh-title" lang="en">minip <small>Plugin + Web 看板</small></h2>
+    <p class="mp-lead">你提供 IP 主号。插件分析观众需求，拆解矩阵账号，为每个选题匹配工作流、制作内容。在 Web 看板上，你可以按账号管理素材和成品，安排代发布与排期。</p>
+    <div class="mp" data-stage="matrix" aria-label="光屿相机的账号矩阵，虚构交互示例" role="group">
+      <div class="mp-bar"><span class="mp-device">Plugin</span><span>虚构演示</span><span class="mp-step">01 / 05</span></div>
+      <div class="mp-stage">
+        <div class="mp-source">
+          <img src="./media/minip-camera.svg" width="116" height="87" alt="光屿相机"/>
+          <div><small>提供的 IP 主号</small><h3>光屿相机</h3><p>新品发布与品牌动态留在主号。</p></div>
+        </div>
+        <div class="mp-fork" aria-hidden="true"><i></i></div>
+        <p class="mp-prompt">选择一个矩阵账号，试做第一期</p>
+        <div class="mp-choices">
+          <button type="button" data-account="night">
+            <img src="./media/minip-night.svg" width="144" height="108" alt=""/>
+            <strong>夜拍课堂</strong><span>新手每期学一组参数</span><b>试做图文</b>
+          </button>
+          <button type="button" data-account="trail">
+            <img src="./media/minip-trail.svg" width="144" height="108" alt=""/>
+            <strong>户外实测</strong><span>徒步爱好者看实拍对比</span><b>试做视频</b>
+          </button>
+        </div>
       </div>
-      <div class="draft" aria-live="polite"><h3>假如他退回了这封信</h3><p>邮差收到一封写给自己的信，邮戳是明天。他写下「查无此人」。第二天上班，工牌刷不开门了。</p></div>
-      <div class="story-panels" role="group" aria-label="选择要修改的镜头"></div>
-      <div class="shot-direction" aria-live="polite"></div>
-      <div class="draft-tools">
-        <button type="button" id="draft-change">只改这一镜</button>
-        <button type="button" id="draft-ok" aria-pressed="false">确认开场</button>
-      </div>
-      <div class="oh-status" role="status"><span>01 / 03</span><output>待审核 · 选一镜试改</output></div>
+      <div class="mp-foot" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     </div>
     <div class="oh-design">
-      <p>我在做 minip，想解决多账号写稿时反复返工的问题。创作者先核对素材，再按栏目定方向。改动一个镜头，其他已确认的画面可以保留。</p>
-      <div class="oh-links"><a href="./resume/#cv-minip">看原型设计</a><button type="button" data-share="minip">复制项目链接</button></div>
+      <p>我把「值得单独开号吗」放在选工作流之前。观众有持续回来的理由，账号才值得单做。同一条内容换个形式，仍然可以留在主号。</p>
+      <div class="oh-links"><a href="./resume/#cv-minip">设计取舍与验证</a><button type="button" data-share="minip">复制演示链接</button></div>
     </div>
   </section>
 </div>

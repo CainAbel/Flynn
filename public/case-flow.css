@@ -1,0 +1,50 @@
+/* Keep each project, decision and evidence link visually connected. */
+#projects details[data-fold]{overflow:clip;overflow-anchor:none}
+#projects details[data-fold="closing"] .reveal-work i{transform:none}
+#projects details[open] .work-detail{animation:none}
+.formed-by button[data-facet]{position:relative;text-decoration:none;touch-action:manipulation}
+.formed-by button[data-facet]::after,.facet-line{
+  content:"";position:absolute;inset:auto 0 7px;height:1.5px;
+  background:currentColor;transform-origin:0 50%;pointer-events:none
+}
+.formed-by button[data-facet]::after{transform:scaleX(0)}
+.formed-by button[aria-pressed="true"]:not(:has(.facet-line))::after{transform:none}
+.facet-copy a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#6e8fb3}
+.facet-copy a:is(:hover,:focus-visible){color:#fff;text-decoration-color:currentColor}
+
+@media (max-width:760px), (pointer:coarse) and (max-height:510px){
+  .sheet-top::after{
+    content:"";position:absolute;inset:auto 0 -1px;height:1px;transform:scaleX(var(--position,0));
+    transform-origin:left;background:linear-gradient(90deg,#98c9ff66,#c4dfff);pointer-events:none
+  }
+  .sheet-actions button{min-width:0;display:flex;flex-direction:column;align-items:center;
+     justify-content:center;font-size:12px;line-height:1.35;color:#b6becb}
+  .sheet-actions .neighbor{font:500 13px/1.5 var(--font);color:#edf2fd;white-space:nowrap}
+  .sheet-actions .sheet-read{text-align:center;line-height:1.25}
+  #project-sheet .sheet-scroll{overflow-anchor:none}
+  #project-sheet .formed-by [data-facet]::after,#project-sheet .facet-line{max-width:5.6em}
+  #project-sheet .formed-by [data-facet]{-webkit-tap-highlight-color:transparent}
+}
+@media(max-width:365px){
+  #project-sheet .sheet-actions{gap:3px;padding-inline:5px}
+  .sheet-actions .neighbor{font-size:12px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .formed-by button[data-facet]{transition:color .15s}
+  .facet-copy a,.work-detail .case-trail a{transition:color .15s,text-decoration-color .15s}
+  .sheet-actions :is(button,a){transition:transform .16s,background-color .18s}
+  .sheet-actions :is(button,a):active{transform:scale(.97)}
+  #project-sheet[open]{animation:project-open .32s cubic-bezier(.32,.72,0,1)}
+  #project-sheet[open]::backdrop{animation:project-backdrop .26s ease-out}
+  #project-sheet.exiting::backdrop{animation:project-backdrop .19s ease-in-out reverse both}
+  .sheet-peek:not([hidden]){animation:peek-on .15s ease-out}
+  #projects details[data-fold="opening"] .work-detail>div:not(.trace){animation:uncover .24s var(--slide) both}
+  #projects details[data-fold="opening"] .work-detail>div:nth-child(2){animation-delay:35ms}
+  #projects details[data-fold="opening"] .work-detail>.formed-by{animation-delay:50ms}
+  #projects details[data-fold="closing"] .work-detail{animation:uncover .16s ease-in-out reverse both}
+  @keyframes uncover{from{opacity:.18;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  @keyframes project-open{from{transform:translateY(20%);opacity:.48}to{transform:none;opacity:1}}
+  @keyframes project-backdrop{from{opacity:0}to{opacity:1}}
+  @keyframes peek-on{from{opacity:.15;translate:0 5px}to{opacity:1;translate:none}}
+}
+#project-sheet .case-trail a[hidden]{display:none}

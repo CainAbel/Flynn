@@ -24,3 +24,11 @@
 - [React Flow animated edges](https://reactflow.dev/examples/edges/animating-edges) informed the first prototype. The final version follows a single shop through each task, with one clear next action and a visible outcome.
 - [Three.js point waves](https://github.com/mrdoob/three.js/blob/dev/examples/webgl_points_waves.html) inspired the changing field of signals. The site draws its own paths with Canvas 2D.
 - No interaction sends a message, processes an order or stores visitor input. System reduced motion keeps all outcomes available immediately.
+
+## 阅读路径与动效
+
+首页的六片图形支持横向拖动拆合，点选和键盘也可直接打开案例。时间线用一束光线串起四个阶段，切换内容时为最长的段落留足高度。七段经历仍有各自的日期、成果和详版链接。履历中，十组有共同决策的案例可以双向阅读。
+
+[Patrick Collison](https://patrickcollison.com/questions) 用问题组织长期兴趣。这里将三个产品判断写成[可切换比较口径的随笔](https://flynn-works.pages.dev/writing/)。[Yichen Xie](https://tympanus.net/codrops/2026/10/06/yichen-xie-portfolio/) 的交互开场和 [Mathias Adolfsson](https://tympanus.net/codrops/2026/11/05/mathias-adolfsson-portfolio/) 的曲线画廊分别启发了首屏拆合与样片选片。视觉、示例和动效由本站独立实现。
+
+从 minip 的主号选择目标受众后，插画跟随所选账号进入制作流程。插件负责定位与生产，看板接续素材、签审和排期。代发人仍要在平台执行发布并核对回执。时间线、工作流和选片均保留可见按钮，减少动态效果时直接呈现状态。

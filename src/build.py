@@ -158,7 +158,7 @@ page.write_text(f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8
 <body class="cvpage" data-base="../" data-url="{host}resume/">{navigation.header('resume')}<div class="intro" id="home">
 <div class="wrap cvhero"><small class="caption">项目档案　 /　杭州　 /　7 段经历　·　25 个工作案例</small>
 <h1>Flynn <em>左逸飞</em></h1><h2>AI 产品经理 · 出海 SaaS 与独立开发</h2>
-<p>八年多的产品经历，从消费订购、教育 SaaS、数字工会和政务 AI，到有赞 ZanAI 和交易哲学。我负责 Dealism 销售 Agent、自动化和商业化的产品设计，独立开发并推广 Team 版。</p>
+<p>我负责 Dealism 销售 Agent、自动化和商业化的产品设计，独立开发并推广 Team 版。做增长时，我关心客户付费后还会不会回来。做政务 AI 时，我开始逐项验证模型的判断。这两件事都影响了我做销售 Agent 的方式。</p>
 <div class="cvproof projects-five">
 <a href="#cv-benchmark"><b>Agent 评测</b><strong>约 60% 至 78%</strong><span>客服离线通过率</span></a>
 <a href="#cv-inbox"><b>Inbox</b><strong>约 14% 至 20%</strong><span>注册当日激活率</span></a>
@@ -166,7 +166,7 @@ page.write_text(f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8
 <a href="#cv-instagram"><b>Automation</b><strong>提高约 14 个百分点</strong><span>新注册账号首周跑通 Instagram 的比例</span></a>
 <a href="#cv-agency"><b>Team</b><strong>约 56%</strong><span>同一规则跨周运行，含代建和测试账号</span></a></div>
 {trails.links()}
-<div class="read-note">数据已取整，点开项目可查看样本范围与对照条件。</div>
+<div class="read-note"><a href="../#path">看八年工作里的四个转折</a>　数据已取整，点开项目可查看样本范围与对照条件。</div>
 <div class="ability-paths"><b>通用能力</b>{''.join(f'<a href="../#skill-{r.key}">{r.title}</a>' for r in abilities.paths)}</div>
 <div class="ability-paths"><b>业务能力</b>{''.join(f'<a href="../#field-{r.key}">{r.title}</a>' for r in abilities.sectors)}</div>
 </div></div>
@@ -179,6 +179,10 @@ for slug in trails.routes:
     folder=out/slug
     folder.mkdir(exist_ok=True)
     (folder/'index.html').write_text(trails.render(slug,host))
+
+import writing
+(out/'writing').mkdir(exist_ok=True)
+(out/'writing'/'index.html').write_text(writing.render(host))
 
 # Tiny static search index, limited to titles and public navigation.
 import finder
@@ -200,7 +204,7 @@ def versioned(relative):
 def asset_url(match):
     return match['start'] + versioned(match['path']) + '"'
 
-for rendered in [out/'index.html',*(out/k/'index.html' for k in (*routes,'resume',*trails.routes))]:
+for rendered in [out/'index.html',*(out/k/'index.html' for k in (*routes,'resume','writing',*trails.routes))]:
     markup=rendered.read_text()
     markup=re.sub(r'(?P<start>(?:src|href)="\.\.?/)(?P<path>[\w./-]+\.(?:js|css))"', asset_url, markup)
     markup=markup.replace('/mark.svg"', '/'+versioned('mark.svg')+'"')

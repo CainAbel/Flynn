@@ -33,9 +33,62 @@
     'work-aiugc':['交易哲学','看工具开发'],
     'work-gov':['数字浙江','看验收结果']
   };
-  let current=-1,invoker,reset,gesture,origin;
+  let current=-1,invoker,reset,gesture,origin,exiting;
+  const positions=new Map();
+  const readings=new Map();
+  const byline=find('.sheet-byline');
+  const action=find('.sheet-read');
+  const ease='cubic-bezier(.23,1,.32,1)';
+  const topBar=find('.sheet-top');
+  function position(){
+    const total=scroller.scrollHeight-scroller.clientHeight;
+    const ratio=total>1?Math.min(1,Math.max(0,scroller.scrollTop/total)):0;
+    topBar.style.setProperty('--position',String(ratio));
+  }
+  scroller.addEventListener('scroll',position,{passive:true});
+  new ResizeObserver(position).observe(content);
+  function neighbor(side,i){
+    const button=find(side),item=entries[i];
+    button.disabled=!item;
+    button.querySelector('.neighbor')?.remove();
+    if(!item)return;
+    const title=document.createElement('span');
+    title.className='neighbor';
+    title.textContent=item.querySelector('.open-work strong').textContent;
+    button.append(title);
+  }
+  function glide(node,distance,duration){
+    node.getAnimations().forEach(a=>a.cancel());
+    if(calm.matches || !distance)return;
+    node.animate([{opacity:.2,transform:'translateX('+distance+'px)'},{opacity:1,transform:'none'}],{duration,easing:ease});
+  }
+  // After a decision is selected, the persistent action opens that exact record.
+  sheet.addEventListener('click',e=>{
+    const button=e.target.closest('[data-facet]');
+    if(!button)return;
+    const key=button.dataset.facet;
+    const evidence=find('[data-reading="'+key+'"] a');
+    if(!evidence)return;
+    readings.set(current,key);
+    action.href=evidence.href;
+    action.textContent='看'+evidence.textContent;
+    const ref=find('.case-trail a[href*="resume/#cv-"]');
+    if(ref)ref.hidden=false;
+    if(!e.detail)return;
+    glide(action,5,170);
+    // On short phones the reader can tap a choice while its answer is still
+    // below the footer. Reveal that answer without losing the controls.
+    requestAnimationFrame(()=>{
+      if(!sheet.open || !button.isConnected || evidence.parentElement.hidden)return;
+      const view=scroller.getBoundingClientRect();
+      const end=evidence.getBoundingClientRect().bottom-view.bottom+8;
+      const start=button.getBoundingClientRect().top-view.top-4;
+      if(end>0 && start>0)scroller.scrollBy({top:Math.min(start,end),behavior:calm.matches?'instant':'smooth'});
+    });
+  });
   const change=(i,direction=0)=>{
     const entry=entries[i];
+    if(sheet.open)positions.set(current,scroller.scrollTop);
     current=i;
     clearTimeout(reset);
     share.textContent='复制链接';
@@ -52,23 +105,32 @@
     find('.brief strong').textContent=entry.querySelector('.open-work em').textContent;
     find('.brief span').textContent=entry.querySelector('.open-work span').textContent;
     const more=find('.case-trail a[href*="resume/#cv-"]');
-    const action=find('.sheet-read');
     action.href=more?.href||'./resume/';
     action.textContent=label;
-    more?.remove();
-    find('.previous').disabled=i===0;
-    find('.following').disabled=i===entries.length-1;
+    if(more)more.hidden=true;
+    neighbor('.previous',i-1);
+    neighbor('.following',i+1);
+    find('.facet-line')?.remove();
     if(!sheet.open){
       document.documentElement.classList.add('has-project');
       sheet.showModal();
       sync();
     }
-    scroller.scrollTo({top:0,behavior:'instant'});
-    if(!calm.matches && direction)scroller.animate([{opacity:.4,transform:'translateX('+direction*30+'px)'},{opacity:1,transform:'none'}],{duration:250,easing:'ease-out'});
+    if(readings.has(i)) find('[data-facet="'+readings.get(i)+'"]')?.click();
+    scroller.scrollTo({top:positions.get(i)||0,behavior:'instant'});
+    position();
+    glide(scroller,direction*Math.min(scroller.clientWidth*.2,85),285);
+    glide(byline,direction*12,220);
+    glide(action,direction*8,200);
   };
   function hide(){
     if(!sheet.open)return;
     resetDrag();
+    exiting?.cancel();
+    exiting=null;
+    positions.clear();
+    readings.clear();
+    sheet.classList.remove('exiting');
     sheet.close();
     document.documentElement.classList.remove('has-project');
     sync();
@@ -82,7 +144,18 @@
     origin=null;
     invoker=null;
   }
-  function leave(){
+  function leave(offset='0 0',immediate=false){
+    if(exiting)return;
+    if(!calm.matches && !immediate){
+      sheet.classList.add('exiting');
+      exiting=sheet.animate([{translate:offset,opacity:1},{translate:'0 48%',opacity:0}],
+        {duration:190,easing:'cubic-bezier(.32,.72,0,1)',fill:'both'});
+      exiting.onfinish=()=>{if(sheet.open)completeLeave()};
+      return;
+    }
+    completeLeave();
+  }
+  function completeLeave(){
     if(history.state?.pocket){history.back();return}
     const target=entries[current];
     hide();
@@ -92,8 +165,12 @@
   }
   function step(by){
     const n=current+by;
-    if(!entries[n])return;
-    history.replaceState(history.state,'','#'+entries[n].id);
+    if(!entries[n]||exiting)return;
+    const url=new URL(location.href);
+    url.hash=entries[n].id;
+    if(entries[n].querySelector('.trace [aria-checked="true"]'))url.searchParams.set('compare',entries[n].id.slice(5));
+    else url.searchParams.delete('compare');
+    history.replaceState(history.state,'',url);
     change(n,by);
   }
   function route(){
@@ -120,7 +197,7 @@
     history.pushState({pocket:true},'','#'+entries[n].id);
     change(n);
   },true);
-  find('.sheet-close').onclick=leave;
+  find('.sheet-close').onclick=e=>leave('0 0',e.detail===0);
   share.onclick=async()=>{
     const link=window.portfolioLink(entries[current].id);
     try{
@@ -132,7 +209,7 @@
   };
   find('.previous').onclick=()=>step(-1);
   find('.following').onclick=()=>step(1);
-  sheet.addEventListener('cancel',e=>{e.preventDefault(); leave()});
+  sheet.addEventListener('cancel',e=>{e.preventDefault(); leave('0 0',true)});
   sheet.addEventListener('click',e=>{
     if(e.target!==sheet)return;
     const box=sheet.getBoundingClientRect();
@@ -191,9 +268,10 @@
     const t=e.changedTouches[0],dx=t.clientX-gesture.x,dy=t.clientY-gesture.y;
     const pull=gesture.axis!=='x' && gesture.grip&&dy>61&&dy>Math.abs(dx);
     const flip=gesture.axis!=='y'&&Math.abs(dx)>58&&Math.abs(dx)>Math.abs(dy)*1.8;
-    const at=scroller.style.translate;
+    const at=scroller.style.translate,offset=sheet.style.translate;
     resetDrag();
-    if(pull)leave();
+    if(pull)leave(offset||'0 0');
+    else if(offset&&!calm.matches)sheet.animate([{translate:offset},{translate:'0 0'}],{duration:210,easing:ease});
     else if(flip&&entries[current+(dx<0?1:-1)])step(dx<0?1:-1);
     else if(at&&!calm.matches)scroller.animate([{translate:at},{translate:'0 0'}],{duration:185,easing:'ease-out'});
   },{passive:true});

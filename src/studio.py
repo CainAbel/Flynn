@@ -6,6 +6,8 @@ import skill_evidence
 import career
 import screening
 import navigation
+import writing
+import thread
 import trails
 
 from spotlight import listing
@@ -20,24 +22,35 @@ def notes(cases):
 
 def about():
     past=[
-       ('交易哲学','AI 销售与计费，独立开发并推广 Team'),('有赞 ZanAI','企微助手与内部 SDR 首轮接待'),
-       ('数字浙江','智能审查达标项精准率约 70%，监督应用完成初验'),('工福科技','重构审批权限，主持全省培训，两地交付'),
-       ('有赞教育','线下课履约，美育教务激活率相对提升约 12%'),('高途微师','新增激活 B 端用户超 15 万，作业次周留存超 25%'),('科大讯飞','彩铃订购率相对提升约 25%，节省约一至两人工作量')]
+       ('交易哲学','负责 Dealism 销售 Agent 与计费，独立设计、开发并推广 Team 版'),
+       ('有赞 ZanAI','为企微助手设计 AI 销售功能，为内部 SDR 设计自动接待流程'),
+       ('数字浙江','智能审查一期达标事项精准率约 70%，法治监督应用通过初验'),
+       ('工福科技','重构审批权限，主持全省培训，浙江与鄂州两套系统交付投用'),
+       ('有赞教育','改进线下课履约流程，美育机构教务激活率相对提升约 12%'),
+       ('高途微师','任内新增激活 B 端用户超 15 万，独立设计的作业产品次周留存超 25%'),
+       ('科大讯飞','优化选铃和订购流程，订购率相对提升约 25%，节省约一至两人的运营工作量')]
     def signature(key):
         cases={c.id for c in career.work[key]}
         return ' '.join(p.key for p in abilities.paths if p.cases & cases)
     jobs=''.join(f'<a data-career="{signature(key)}" href="./resume/#job-{key}"><time>{date}</time><strong>{name}</strong><span>{scope}</span></a>' for (key,date,*_), (name,scope) in zip(career.jobs,past))
     return f"""<section class="frame block" id="about">
     <div class="partition"><b>经历</b><a href="./resume/">完整履历与作品</a></div>
-    <div class="bio"><div><h2>Flynn<span>.</span></h2><h3>左逸飞 · 杭州</h3><p>从机构里的教务老师到海外店主，我习惯沿着一笔订单、一次询价，找到用户停下来的地方。现在我也自己写代码，把原型交给第一批用户试。</p><small>我用 Figma 画交互，用 SQL 查使用路径，和 Codex、Claude 一起写代码。做短片时，我用 Blender、Remotion 和 FFmpeg 处理镜头与声音。</small><a class="earlier" href="./journey/">五段过往经历，怎样影响我做 AI 产品</a></div>
+    <div class="bio"><div class="bio-letter">
+      <div class="bio-byline"><h2>Flynn<span>.</span></h2><h3>左逸飞 · 杭州</h3></div>
+      <p class="bio-question">最后一步，谁来拍板？</p>
+      <p>做<a href="./gov/#membership">数字工会</a>时，我把查看权和审批权分开。到了 Dealism，我把同样的思路用在消息上。店员接手后，AI 可以继续拟稿，<a href="./product/#module-inbox">下一句发不发</a>，由店员决定。</p>
+      <p>运营<a href="#channel">自己的账号</a>时，我又遇到一个选择。观众想持续追的内容，该做成主号的一个栏目，还是值得单开一个号？我把这个判断放在了 <a href="#minip">minip</a> 的第一步。等账号定下来，再选制作工作流。</p>
+      <small>我用 Figma 画交互，用 SQL 查使用路径，和 Codex、Claude 一起写代码。做短片时，我用 Blender、Remotion 和 FFmpeg 处理镜头与声音。</small>
+      <a class="earlier" href="./journey/">五段过往经历，怎样影响我做 AI 产品</a>
+    </div>
     <div class="years">{jobs}</div></div></section>"""
 
 def render(host, icon, deck, gallery, films, card, cases):
     bio = '我是 Flynn，做海外 AI 销售产品，独立设计、开发和推广 Dealism Team。这里有产品决策、使用结果、独立项目和短片作品。'
     cinema=gallery[gallery.index('<dialog'):]
     side=(Path(__file__).parent/'offhours.html').read_text()
-    css=''.join(f'<link rel="stylesheet" href="./{f}.css"/>' for f in ['style','portfolio','cover','abilities','phone','studio','screening','offhours','terminal','finder','companion','pocket','lens','navigation','draft','skill-evidence','composition'])
-    js=''.join(f'<script defer src="./{f}.js"></script>' for f in ['reader','vendor/anime.min','app','studio','abilities','phone','screening','offhours','cover','scope','finder','companion','lens','pocket','draft','skill-evidence','composition'])
+    css=''.join(f'<link rel="stylesheet" href="./{f}.css"/>' for f in ['style','portfolio','cover','abilities','phone','studio','screening','offhours','terminal','finder','companion','pocket','lens','navigation','skill-evidence','composition','case-flow','biography','minip','personal','thread','film-arc'])
+    js=''.join(f'<script defer src="./{f}.js"></script>' for f in ['reader','vendor/anime.min','app','studio','abilities','phone','screening','offhours','cover','scope','finder','companion','lens','pocket','skill-evidence','composition','minip','personal','thread','film-arc'])
     return f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
@@ -52,16 +65,22 @@ def render(host, icon, deck, gallery, films, card, cases):
 <section class="frame opening"><div class="hello">
 <div class="signature"><h1>Flynn</h1>
 <h2>AI 产品经理 <i>/</i> 独立开发者</h2></div>
-<p>8 年产品经验。在 <a href="./product/">Dealism</a>，我设计了从评论区问价、AI 私信接待到店员接手的流程，也负责商业化。我还独立设计、开发并推广了面向营销机构的 <a href="#work-team">Team 版</a>。</p>
+<div class="intro-copy">
+<p>我做了 <a href="#path">8 年产品</a>。在 <a data-axis="ai" href="./product/">Dealism</a>，我负责销售 Agent 和<a data-axis="business" href="#work-billing">商业化</a>。为让营销机构能同时管理多位达人，我独立设计、开发并推广了 <a data-axis="build" href="#work-team">Team 版</a>。</p>
+<p>我也运营<a data-axis="growth" href="#channel">三个内容账号</a>，正在独立开发 <a class="building" data-axis="build" href="#minip"><i aria-hidden="true"></i>minip</a>，帮创作者从一个 IP 主号规划矩阵、制作内容和排期。</p>
+</div>
 <div class="highlights" role="group" aria-label="重点成果">
 <a href="#work-agent" data-axis="ai"><strong>78%</strong><span>客服离线通过率<small>Agent 原版约 60%</small></span></a>
-<a href="#work-automation" data-axis="growth"><strong>+14<em>个百分点</em></strong><span>首周激活率变化<small>Instagram 新客</small></span></a>
-<a href="#work-team" data-axis="build"><strong>56%</strong><span>规则跨周运行<small>Team 含代建和测试</small></span></a>
+<a href="#work-automation" data-axis="growth"><strong>+14<em>个百分点</em></strong><span>首周激活率<small>Instagram 新客</small></span></a>
+<a href="#work-team" data-axis="build"><strong>56%</strong><span>Team 跨周复用<small>含代建和测试账号</small></span></a>
 </div>
-<div class="enter"><a class="primary" href="./ai/">AI 产品精选</a><a href="#about">7 段经历</a><a href="#films">看短片</a></div>
+<div class="enter"><a href="./ai/">AI 产品精选</a><a href="./resume/">完整经历</a><a class="fan" href="#films" aria-label="看我为 MakMok 做的 11 支短片"><i aria-hidden="true"><img alt="" src="./media/loops/station.jpg"><img alt="" src="./media/loops/key.jpg"><img alt="" src="./media/loops/bus.jpg"></i>看短片</a></div>
 </div>{composition.figure()}</section>
 {abilities.reader(career.work)}
-{listing()}<div class="frame by-topic">{trails.links('./')}</div>{skill_evidence.render()}{notes(cases)}
+{thread.render()}
+{listing()}<div class="frame by-topic">{trails.links('./')}</div>
+{writing.shelf()}
+{skill_evidence.render()}{notes(cases)}
 {screening.home(films,card,deck)}{cinema}
 {side}
 {about()}

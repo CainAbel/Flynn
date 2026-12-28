@@ -92,4 +92,5 @@ def listing():
         </div></details></article>"""
     return f"""<section id="projects" class="frame block">
     <div class="work-head"><h2>代表项目</h2><small class="legend-note">图标亮起的部分，代表项目用到的能力</small><a href="./product/">产品演示</a><a href="./resume/">全部 28 个案例</a></div>
+    <p class="work-intro">在 Dealism，商家用 AI 接住社交平台上的询价。我负责从评论转私信到销售接手的产品设计，也追踪商家用了多久、是否愿意续费。</p>
     <div class="work-rail">{rows}</div></section>"""

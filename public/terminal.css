@@ -286,19 +286,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ice);outline-offset
 .offhours .oh-title{color:var(--ink);font:580 34px/1.15 var(--mono);letter-spacing:-.06em;-webkit-text-stroke:0;margin:16px 0 8px}
 .oh-tabs,.offhours .oh-line{color:#dddfe5;font-size:15px;font-weight:520;gap:27px;min-height:45px}
 .oh-tabs button{border-width:1px}
-.oh-stack,.oh-editor{margin:18px auto 29px;width:100%;max-width:500px}
+.oh-stack{margin:18px auto 29px;width:100%;max-width:500px}
 .oh-stack{min-height:310px}
 .oh-print{background:#dedacd;box-shadow:2px 12px 25px #000b;border-radius:3px}
 .oh-print:after{color:#332e2d}
-.oh-editor{--sz:15px;background:#131519;border-radius:8px;border:1px solid #34373c;overflow:hidden}
-.oh-file{font-size:13px;border-color:#363a42;color:#dfdcd6}
-.oh-file span{font-size:12px;color:#a0a6b2}
-.oh-script em{color:var(--ice)}.oh-script i{background:var(--copper)}
-.offhours .angle button:hover{background:#282c34}
-.offhours .angle button[aria-pressed=true]{background:#3e2c21;color:#ffe6ce;box-shadow:inset 3px 0 var(--copper)}
-.oh-status{color:var(--copper);font-size:12px;background:#241c17}
-.offhours .draft h3,.oh-profiles h3{font-size:21px;color:var(--ink);letter-spacing:-.02em}
-.offhours :is(.draft,.oh-profiles,.oh-design) p,.bio p{font-size:14px;color:#b5b9c3;line-height:1.9}
+.oh-profiles h3{font-size:21px;color:var(--ink);letter-spacing:-.02em}
+.offhours :is(.oh-profiles,.oh-design) p,.bio p{font-size:14px;color:#b5b9c3;line-height:1.9}
 .oh-profiles div>small,.offhours .oh-design p,.bio small{color:#999fa9;font-size:13px}
 .oh-links :is(a,button){color:var(--ice);font-size:13px}
 .bio{margin-top:14px;gap:9%;grid-template-columns:34fr 57fr}
@@ -319,7 +312,7 @@ footer.colophon{border-color:var(--rule);min-height:72px;font-size:13px;gap:23px
  .screening .film-copy{padding-left:8px}
  .screening .reel-credits{padding-top:10px}
  .offhours{gap:5%}.oh-stack{min-height:270px;display:flex;align-items:center}
- .oh-editor{--sz:14px;min-height:270px}.oh-print{top:12px}
+ .oh-print{top:12px}
  .bio{gap:6%}
 }
 @media(max-width:760px){
@@ -366,8 +359,7 @@ footer.colophon{border-color:var(--rule);min-height:72px;font-size:13px;gap:23px
  .offhours #channel,.offhours #minip{border-color:var(--rule);padding:35px 0}
  .offhours .oh-title{font-size:28px;margin:8px 0 4px}
  .oh-stack{min-height:0}.oh-print{top:0}
- .offhours .draft h3,.oh-profiles h3{font-size:19px}
- .oh-editor{min-height:330px}
+ .oh-profiles h3{font-size:19px}
  .offhours .oh-links{gap:0 14px}
  .offhours .oh-links a{font-size:13px}
  .oh-links{margin-top:5px}

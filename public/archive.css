@@ -191,3 +191,18 @@
 .ability-paths a:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:760px){.ability-paths{font-size:13px;gap:0 15px}.ability-paths b{width:100%;margin-bottom:3px}.ability-paths a{min-height:36px}}
 @media print{.ability-paths{display:none}}
+@media screen{
+ .read-note a{display:inline-flex;align-items:center;min-height:44px;color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+ .cvmain a.related-case{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding:13px 0 14px;margin:9px 0;border-block:1px solid var(--line);text-align:left;position:relative}
+ .related-case span{font:480 13px/1.5 var(--font);color:var(--sub)}
+ .related-case strong{font:540 15px/1.58 var(--font);color:var(--blue)}
+ .related-case:is(:hover,:focus-visible) strong{text-decoration:underline;text-underline-offset:5px}
+ .related-case:before{content:"";position:absolute;bottom:-1px;inset-inline:0;height:1px;background:var(--blue);transform:scaleX(0);transform-origin:left}
+ .related-case:is(:hover,:focus-visible):before{transform:scaleX(1)}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ .related-case:before{transition:transform .25s cubic-bezier(.23,1,.32,1)}
+ .record:target .record-title{animation:follow-case .86s ease-out}
+ @keyframes follow-case{0%,30%{color:var(--blue)}}
+}
+@media print{.related-case{display:none!important}}

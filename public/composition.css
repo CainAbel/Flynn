@@ -36,6 +36,10 @@ body>.reader .reader-brand{font:610 20px/1 var(--font);letter-spacing:-.045em}
 .sculpture>.still{position:absolute;width:70%;height:auto;top:50%;left:50%;transform:translate(-50%,-50%);opacity:.86}
 .loaded .still{display:none}
 #kinetic{width:100%;height:100%;position:absolute;inset:0;display:block}
+#pieces{position:absolute;inset:0;pointer-events:none}
+#pieces .part{pointer-events:auto}
+.composition.scrubbing #pieces .part{opacity:1;pointer-events:none}
+.sculpture #unfold{z-index:1}
 .part{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;display:flex;flex-direction:column;justify-content:center;align-items:center;
  min-height:46px;min-width:82px;color:#c9cdd7;line-height:1.35;font-size:13px;font-weight:490;outline-offset:0;touch-action:manipulation}
 .part span,.part b{display:inline-flex;gap:8px;align-items:center}
@@ -68,12 +72,15 @@ body>.reader .reader-brand{font:610 20px/1 var(--font);letter-spacing:-.045em}
 #projects .work-row:before{background:radial-gradient(230px circle at var(--cursor,20%) 50%,#a3c6ff12,transparent 100%)}
 body .bio .earlier{color:#b4d6fb;text-decoration-color:#566984}
 @media(prefers-reduced-motion:no-preference){
- .part{transition:color .18s,left .65s var(--slide),top .65s var(--slide)}
- .part small{transition:opacity .18s}
- .unfolded .part small{transition-delay:.43s}
- #unfold{transition:top .68s var(--slide),color .16s}
- .shifting .part{animation:relocate .68s ease-out}
- @keyframes relocate{0%,35%{opacity:0}100%{opacity:1}}
+ .part{transition:color .18s,text-shadow .2s}
+ .part span{transition:transform .23s cubic-bezier(.23,1,.32,1)}
+ .part.lit span{transform:translateY(-2px)}
+ .part:active span{transform:scale(.96);transition-duration:.12s}
+ .pull-hint{transition:opacity .16s}
+ #unfold{transition:color .16s}
+ #unfold svg{transition:scale .25s cubic-bezier(.23,1,.32,1)}
+ #unfold:is(:focus-visible,:hover) svg{scale:1.16}
+ #unfold:active svg{scale:.86;transition-duration:.1s}
  .case-mark{transition:transform .4s var(--slide),filter .35s}
  .work-row:is(:hover,:focus-visible) .case-mark,details[open] .case-mark{transform:scale(1.19);filter:drop-shadow(0 0 6px #97c7ff44)}
  .reader .reader-brand img{transition:transform .56s var(--slide)}

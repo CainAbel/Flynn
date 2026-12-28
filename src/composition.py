@@ -15,7 +15,7 @@ def figure():
           style="--tint:{colors[i]}" aria-label="{p.title}，{topics[i]}">
           <span><b>0{i+1}</b>{p.title}</span><small>{topics[i]}</small></a>"""
     return f"""<div class="composition" role="group" aria-label="我的六项能力，选择任一部分查看项目">
-      <div class="sculpture">
+      <div class="sculpture"><span class="pull-hint" aria-hidden="true"><i></i>横向拖动<i></i></span>
         <img class="still" src="./mark.svg" alt="" width="320" height="320"/>
         <canvas id="kinetic" aria-hidden="true"></canvas>
         <div id="pieces">{nodes}</div>

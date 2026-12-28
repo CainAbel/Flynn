@@ -55,7 +55,7 @@ decision = Path('business','产品决策','积分计量 · 首订与续费','cre
      ('payments','Dealism · 巴西支付','我负责 Stripe、dLocal 接入，支持 Pix，把渠道确认、权益生效和下一次扣款拆开。'),
      ('credits','Dealism · 计费改造','我把用量拆到具体任务，核对约 5 万个历史账号的分批迁移结果，分开复盘首订和续费。')),
     ('product/#module-billing','看计费方案取舍'),
-    (('permissions','审批权限'),('knowledge','知识范围'),('inbox','人机交接'),('assistant','跨端方案'),('risk','审核成本'),('minip','审核与返工')))
+    (('permissions','审批权限'),('knowledge','知识范围'),('inbox','人机交接'),('assistant','跨端方案'),('risk','审核成本'),('minip','栏目还是新号')))
 
 build = Path('build','独立交付','Dealism Team · 从原型到推广','agency',
     '一位运营怎样服务多个品牌和达人？',
@@ -67,7 +67,7 @@ build = Path('build','独立交付','Dealism Team · 从原型到推广','agency
      ('agency','Dealism Team','我从客户演示用的原型开始做，写前后端和多语言指南，上线后继续维护。'),
      ('attribution','Dealism Team','我把加入项目、渠道授权、分发和执行分开记录，修正访问量重复归因，交付品牌只读报告。')),
     ('build/#build','模拟达人活动交付'),
-    (('studio','AIUGC 工具'),('makmok','样片与工作流'),('bilibili','个人创作'),('minip','个人项目原型')))
+    (('studio','AIUGC 工具'),('makmok','样片与工作流'),('bilibili','个人创作'),('minip','插件与 Web 看板')))
 
 # Every mark has its own geometry, like the printed artwork on a jacket.
 def motif(k):
@@ -95,7 +95,7 @@ insight = Path('insight','业务洞察','从配置助手到第一位真实顾客
      ('reception','有赞 ZanAI','我区分商家售前与内部 SDR 的线索接待，让两种入口分别留下销售下一步需要的信息。'),
      ('agent','Dealism','我把完成配置和接待真实顾客分开，重新设计商家试聊、验证报价和连接渠道的顺序。')),
     ('product/#module-agent','看顾客询价与销售接手'),
-    (('merchant','商家首次使用'),('knowledge','试聊与实聊'),('outreach','目标客户筛选'),('solutions','政企岗位调研'),('agency','机构需求'),('minip','创作流程')))
+    (('merchant','商家首次使用'),('knowledge','试聊与实聊'),('outreach','目标客户筛选'),('solutions','政企岗位调研'),('agency','机构需求'),('minip','矩阵账号定位')))
 collab = Path('collab','协作推进','工福科技 · 业务评审与交接','delivery',
     '两个处室都说要“会员审批”，需求真的一样吗？',
     '我组织业务处室和项目经理共同评审原型，沿一笔申请逐步确认谁能发起、谁能看、谁能批。组织和会员数据共用，审批权限跟着角色和办理节点走。评审中确认的差异写回文档，再按月同步进展。',
@@ -127,7 +127,7 @@ sectors = [
     '我负责 Stripe 和 dLocal 支付接入，支持巴西本地 Pix。渠道确认到账、账号获得权益和未来续费是三个独立状态。改造计费时，我又把导入消息、自动接待和跟进拆成任务，设计用量明细与存量权益迁移。',
     ('payments','credits'),('product/#module-billing','体验计费方案')),
  Sector('creators','达人营销与创作工具','Dealism Team · AIUGC · MakMok','营销','一次品牌活动，怎样交到多个达人手里？',
-    '机构要统一品牌知识，达人要保留各自话术。我独立开发 Team，让运营批量分发可修改的规则，再交给品牌一份按帖核对的报告。在内容制作端，我开发 AIUGC 数字人工具与数据看板，为 MakMok 提供多语种样片和制作工作流。',
+    '机构要统一品牌知识，达人要保留各自话术。我独立开发 Team，让运营批量分发可修改的规则，再交给品牌一份按帖核对的报告。我还开发了 AIUGC 数字人工具与数据看板，为 MakMok 提供多语种样片和制作工作流。个人项目 minip 从 IP 主号拆解矩阵分工，按账号组织制作、审稿与代发布排期。',
     ('agency','attribution','studio','makmok','minip'),('video/#films','看 11 支样片')),
  Sector('public','数字政务与工会','数字浙江 · 工福科技','政务','一条审查意见，业务人员怎么复核？',
     '工会项目里，我负责组织、会员与审批权限，协调业务处室完成两地交付。到数字浙江，我把法规定义的审查事项拆成可验证任务，给人大审查人员保留原文与依据，给司法厅业务人员提供可回查的监督线索。',

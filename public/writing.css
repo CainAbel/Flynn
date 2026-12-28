@@ -1,0 +1,62 @@
+:root{--ink:#f1f2f5;--sub:#adafbe;--paper:#0a0b0f;--rule:#292c33;--ice:#add6ff;--mono:ui-monospace,Menlo,monospace;scroll-behavior:auto}
+body{background:var(--paper);color:var(--ink)}
+body>.reader{background:var(--paper)}
+.desk{width:min(90%,980px);display:grid;grid-template-columns:180px minmax(0,664px);align-items:start;gap:7%;margin:62px auto 80px}
+.desk aside{position:sticky;top:110px}
+.desk aside a{display:flex;align-items:center;gap:15px;min-height:46px;font-size:15px;color:var(--sub)}
+.desk aside small,.essay small{font:12px/1.45 var(--mono);color:#929eb1}
+.desk aside a:last-child{font-size:13px;margin-top:22px}
+.desk a:is(:hover,:focus-visible),.desk aside [aria-current]{color:var(--ice)}
+.desk aside [aria-current] small{color:inherit}
+.essay[hidden],.plot[hidden]{display:none}
+.essay .by{display:flex;align-items:center;gap:15px;font-size:13px;color:var(--sub);margin-bottom:25px}
+.weave{display:block;width:66px;height:50px;stroke-width:.58;fill:none;color:#b6e7fc}
+.w1{color:#cfb3ff}.w2{color:#f4bc8c}
+.essay h1{margin:0;font:550 clamp(27px,3vw,40px)/1.35 var(--font);letter-spacing:-.03em;text-wrap:balance;outline:0}
+.essay>p{font:400 17px/1.93 var(--font);color:#d2d6df;margin:1em 0}
+.essay .dek{margin:10px 0 35px;color:#a1a8ba;font-size:16px}
+.essay figure{margin:32px 0 30px;border-block:1px solid var(--rule);padding:10px 0 22px}
+.essay .basis{display:flex;gap:24px;align-items:center}
+.basis button{font:500 14px var(--font);color:#aeb4c0;min-height:46px;border-bottom:2px solid transparent}
+.basis button[aria-pressed=true]{border-color:var(--ice);color:var(--ice)}
+.basis button:hover{color:#f2f6ff}
+.measure{padding-top:28px}
+.measure>div:first-child{display:flex;gap:18px;align-items:baseline;font-size:14px}
+.measure b{font-weight:500;color:#ffbe91;font-variant-numeric:tabular-nums}
+.measure b:first-of-type{margin-left:auto;color:#b9befe}
+.axisline{height:19px;position:relative;margin:12px 6px 0;background:linear-gradient(#343a45 0 0) center/100% 1px no-repeat,repeating-linear-gradient(90deg,#373b45 0 1px,transparent 1px 5%) center/100% 7px no-repeat}
+.axisline i,.axisline em{width:12px;height:12px;position:absolute;top:50%;transform:translate(-50%,-50%);border:2px solid #b9befe;border-radius:50%;background:#12192e;left:var(--a)}
+.axisline em{width:9px;height:9px;border:0;background:#ffbe91;box-shadow:0 0 12px #ffa650ad;left:var(--b)}
+.axisline:before{content:"";position:absolute;top:calc(50% - 1px);height:2px;left:min(var(--a),var(--b));right:calc(100% - max(var(--a),var(--b)));background:linear-gradient(to right,#b9befe,#ffc29f)}
+.plot p{font-size:15px;line-height:1.82;margin:22px 0 9px;color:#dfebff;min-height:3.64em}
+.essay figcaption{font-size:13px;line-height:1.6;color:#9da7ba}
+.essay .more{margin:16px 0 34px;display:flex;gap:0 28px;flex-wrap:wrap}
+.essay .more a{display:flex;align-items:center;min-height:44px;color:var(--ice);text-decoration:underline;text-underline-offset:5px;text-decoration-color:#647c93;font-size:14px}
+.essay .next{border-top:1px solid var(--rule);padding:25px 0 0;display:grid;gap:7px;font-size:19px}
+@media(max-width:850px){
+ .desk{display:block;max-width:654px;margin-top:10px}
+ .desk aside{position:static;display:flex;align-items:center;gap:12px 22px;border-bottom:1px solid var(--rule);margin:0 0 23px;padding-bottom:6px}
+ .desk aside a{font-size:14px;gap:6px}
+ .desk aside a:last-child{display:none}
+ .essay .by{margin-bottom:14px}
+ .essay>p{font-size:16px;line-height:1.84}
+ .essay .dek{margin:9px 0 23px;font-size:15px}
+ .essay figure{margin:19px 0}
+ .measure>div:first-child{gap:9px;font-size:13px}
+ .measure{padding-top:21px}
+ .plot p{font-size:14px}
+}
+@media(max-width:500px){
+ .desk aside{justify-content:space-between;gap:4px}
+ .desk aside small{display:none}
+ .measure>div:first-child{flex-wrap:wrap;gap:4px 17px}
+ .measure span{min-width:100%}
+ .measure b:first-of-type{margin-left:0}
+ .basis button{font-size:13px}
+ .essay .basis,.essay .more{column-gap:15px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .by polyline{stroke-dasharray:275;animation:drawmark .95s cubic-bezier(.15,.7,.3,1)}
+ @keyframes drawmark{from{stroke-dashoffset:275}to{stroke-dashoffset:0}}
+}
+.essay{scroll-margin-top:190px}

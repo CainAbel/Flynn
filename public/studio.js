@@ -14,22 +14,6 @@
     );
   }
 
-  // Distinct, hand-written treatments of a single fictional premise.
-  const drafts = [
-    [$(".draft h3").textContent, $(".draft p").textContent],
-    ["邮戳上只有日期，没有地名", "把信封翻过来。其他信件的邮戳上都有寄件城市，唯独这封信，城市的位置留了一小圈空白。"],
-    ["拆开，还是等到明天？", "如果信里写着你明天会做的决定，先看了它，你还会作出同样的选择吗？"]
-  ];
-  const angles = $$(".angle button");
-  angles.forEach((button, i) => button.onclick = () => {
-    for (const item of angles) item.setAttribute("aria-pressed", String(item === button));
-    $(".draft h3").textContent = drafts[i][0];
-    $(".draft p").textContent = drafts[i][1];
-    enter($(".draft"));
-  });
-
-  const draftIndex=new URLSearchParams(location.search).get('draft');
-  if(location.hash==='#minip' && ['1','2'].includes(draftIndex)) angles[+draftIndex].click();
   $("#copy-name").onclick = async () => {
     const name = "梦梦茶话会";
     try {
@@ -52,25 +36,66 @@
   const entries=$$('.work-item');
   const small=matchMedia('(max-width:760px), (pointer:coarse) and (max-height:510px)');
   const isItem=hash=>entries.find(el=>'#'+el.id===hash);
+  const easing='cubic-bezier(.23,1,.32,1)';
+  const turns=new Map();
+  function finish(sheet){
+    const turn=turns.get(sheet);
+    if(!turn)return;
+    turns.delete(sheet);
+    turn.motion.cancel();
+    sheet.removeAttribute('data-fold');
+  }
   function locate(){
     const current=isItem(location.hash);
     if(!current||small.matches)return;
-    current.querySelector('details').open=true;
-    requestAnimationFrame(()=>current.scrollIntoView({block:'start',behavior:'instant'}));
+    const sheet=current.querySelector('details');
+    finish(sheet);
+    sheet.open=true;
+    requestAnimationFrame(()=>{
+      if(isItem(location.hash)===current && sheet.open && !small.matches)
+        current.scrollIntoView({block:'start',behavior:'instant'});
+    });
   }
+  function settle(){
+    for(const [sheet,{opening}] of turns){
+      finish(sheet);
+      sheet.open=opening&&!small.matches;
+    }
+  }
+  small.addEventListener('change',settle);
+  reduce.addEventListener('change',settle);
   for(const item of entries) {
     const control=item.querySelector('summary');
     const sheet=item.querySelector('details');
     control.addEventListener('click',e=>{
       if(e.defaultPrevented || small.matches)return;
-      const next=sheet.open?'#projects':'#'+item.id;
-      history.replaceState(null,'',next);
-      if(!sheet.open){
-        requestAnimationFrame(()=>{
-          const r=item.getBoundingClientRect();
-          if(r.top<55 || r.bottom>innerHeight)item.scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'});
-        });
+      e.preventDefault();
+      const opening=!(turns.get(sheet)?.opening ?? sheet.open);
+      const animated=!reduce.matches && e.detail!==0;
+      const from=sheet.getBoundingClientRect().height;
+      finish(sheet);
+      history.replaceState(null,'',opening?'#'+item.id:'#projects');
+      sheet.open=opening||animated;
+      const target=opening?sheet.getBoundingClientRect():control.getBoundingClientRect();
+      if(opening){
+        // Move only enough to read the result and keep the selected row in sight.
+        const top=document.querySelector('body>.reader').getBoundingClientRect().bottom+12;
+        const shift=target.top<top?target.top-top:Math.min(target.top-top,Math.max(0,target.bottom+24-innerHeight));
+        if(Math.abs(shift)>1)window.scrollBy({top:shift,behavior:animated?'smooth':'instant'});
       }
+      if(!animated||Math.abs(from-target.height)<1){
+        sheet.open=opening;
+        return;
+      }
+      sheet.dataset.fold=opening?'opening':'closing';
+      const motion=sheet.animate([{height:from+'px'},{height:target.height+'px'}],
+        {duration:opening?290:215,easing,fill:'both'});
+      turns.set(sheet,{motion,opening});
+      motion.onfinish=()=>{
+        if(turns.get(sheet)?.motion!==motion)return;
+        sheet.open=opening;
+        finish(sheet);
+      };
     });
     item.addEventListener('keydown',e=>{
       if(e.key==='Escape' && sheet.open){control.click();control.focus({preventScroll:true})}
@@ -81,6 +106,44 @@
       control.style.setProperty('--cursor',(e.clientX-box.left)+'px');
     };
   }
+  // A capability and its supporting example change together. Follow the indicator
+  // from its current position, including during a quick reversal on the next tap.
+  document.addEventListener('click',e=>{
+    const button=e.target.closest('[data-facet]');
+    if(!button || e.detail===0 || reduce.matches)return;
+    const host=button.closest('.formed-by');
+    const prior=host.querySelector('[aria-pressed=true]');
+    if(!prior || prior===button)return;
+    const from=prior.getBoundingClientRect();
+    const to=button.getBoundingClientRect();
+    const panel=host.querySelector('.facet-copy');
+    const before=panel.getBoundingClientRect().height;
+    const priorLine=host.querySelector('.facet-line');
+    const x=priorLine?.getBoundingClientRect().left ?? from.left;
+    const w=priorLine?.getBoundingClientRect().width ?? parseFloat(getComputedStyle(prior,'::after').width);
+    const tint=getComputedStyle(prior).getPropertyValue('--tint');
+    priorLine?.remove();
+    window.addEventListener('click',()=>{
+      if(!button.isConnected || button.getAttribute('aria-pressed')!=='true')return;
+      panel.getAnimations().forEach(a=>a.cancel());
+      const after=panel.getBoundingClientRect().height;
+      const begin={opacity:.35,transform:'translateY(5px)'}, end={opacity:1,transform:'none'};
+      if(Math.abs(before-after)>1){
+        begin.height=before+'px';
+        end.height=after+'px';
+      }
+      panel.animate([begin,end],{duration:245,easing});
+      if(Math.abs(from.top-to.top)>4)return;
+      const line=document.createElement('i');
+      line.className='facet-line';
+      line.setAttribute('aria-hidden','true');
+      button.append(line);
+      const travel=line.animate([{transform:'translateX('+(x-to.left)+'px) scaleX('+(w/line.offsetWidth)+')',backgroundColor:tint},
+                                  {transform:'none',backgroundColor:'currentColor'}],
+                                  {duration:245,easing});
+      travel.onfinish=()=>line.remove();
+    },{once:true});
+  },true);
   addEventListener('hashchange',locate);
   document.addEventListener('click',e=>{
     const a=e.target.closest('a');

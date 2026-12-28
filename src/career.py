@@ -230,13 +230,13 @@ work = {
       '复盘示例','同样一段综艺素材，封面如果强调人物反应，开头就要尽快交代冲突。若已有点击但开头兑现太慢，我会先调整剪辑顺序，再比较相近题材。',
       '小红书统计期为 2026 年 11 月 20 日至 12 月 19 日，点击率沿用平台口径。视频号可在微信内搜账号名，两个平台各自统计。',
       (('xhs','小红书主页'),('#channel','看个人账号'))),
- Case('minip','minip · 个人项目 · 开发中','同一份故事素材，可以拆成哪些选题？',
-      '我在做一个多账号创作工具。先整理有出处的素材，按账号定位提出方向，由我确认选题，再生成待审稿。',
-      '运营多个账号时，每个栏目都要重新整理素材。直接批量写稿容易让不同账号讲出相似的内容，方向选错也会增加后续改稿量。',
-      '我把选题确认和逐稿审核留给创作者。先核对来源和设定，把不同选题交给对应栏目，确认后进入看板。需要修改某个镜头时，保留其他已经通过的内容。',
-      '本站交互示意','《夜班邮局》里，邮差收到一封明天才寄出的信。故事推演追踪退信后的结果，细节解读观察缺失的地名，互动栏目则让观众选择是否拆信。',
-      '当前展示同一虚构选题的三种开场。可以逐镜切换画面、还原改动、确认开场。后续我会跟踪方向采纳、首稿通过和逐镜返工，现阶段不把演示当作上线数据。',
-      (('#minip','试改一镜并确认开场'),))
+ Case('minip','minip · 个人项目 · 开发中','从一个 IP 主号出发，矩阵账号怎么分工、制作和交付？',
+      '我在独立开发 minip（Plugin + Web 看板）。提供 IP 主号后，插件根据观众需求拆解矩阵账号，为各方向匹配工作流、制作图文或视频。运营在看板按账号管理素材和成品，安排代发布协作与排期。',
+      '把同一题换成图文和短片，很容易做出两个号，却说不清观众为什么要同时关注。交给同事代发时，还要确认素材能用在哪个号、哪一版通过了审核。',
+      '我让创作者先核对主号讲过什么。原号能满足的需求留作栏目，有独立题源和回访理由的方向才试做新号。每个选题单独绑定工作流，按账号核对素材授权。只有人工签审的版本才能进入本地排期。代发人员手动发布后核对并登记回执，插件不会自动发帖。',
+      '虚构案例','「光屿相机」把新品发布留在主号。想学参数的用户，可以跟着「夜拍课堂」的图解逐步调曝光。关心防抖效果的人，则在「户外实测」里看同一路段的对比视频。两组观众有不同的理由回来追下一期。',
+      '我用同一账号、同一平台、等长且不重叠的两期数据观察回访。下一题还需要一个尚未回答的观众问题，以及来自两个不同页面的两条新事实。补齐依据后，由创作者决定是否采纳。',
+      (('#minip','看主号如何拆解矩阵'),))
 ]}
 
 
@@ -249,6 +249,27 @@ def destination(key):
     k=key[1:]
     folder='gov/' if k=='membership' else '' if k.startswith('file-') or k=='minip' else 'video/' if k.startswith('film') or k=='channel' else (k+'/' if k in ('gov','build') else 'product/')
     return '../'+folder+key
+
+# Only connect two cases when they show the same product decision in different contexts.
+pairs = (
+    ('ring', 'credits', '从订购到实付', '科大讯飞 · 听过彩铃，怎样让人愿意订购？', 'Dealism · 用完试用额度，为什么没有订阅？'),
+    ('merchant', 'instagram', '识别有效激活', '高途微师 · 如何分开看渠道与产品的贡献？', 'Dealism · 授权之后，店主跑通规则了吗？'),
+    ('schools', 'agent', '找到第一次有效使用', '有赞教育 · 售课后，机构开始排课了吗？', 'Dealism · 试聊后，商家接到真实顾客了吗？'),
+    ('permissions', 'agency', '把操作权交给谁', '数字工会 · 能看到申请，就能审批吗？', 'Dealism Team · 机构下发后，谁来启用规则？'),
+    ('review-ai', 'benchmark', '逐项验收模型', '数字浙江 · 哪些法规审查事项已经达标？', 'Dealism · 客服通过率变高，还漏掉了什么？'),
+    ('supervision', 'knowledge', '核对答案的依据', '数字浙江 · 一条投诉能追到哪条政策？', 'Dealism · 品牌活动适用于这家门店吗？'),
+    ('reception', 'inbox', '人和 AI 的分工', '有赞 ZanAI · 两种线索如何开始第一轮沟通？', 'Dealism · 店员已回复，AI 还能继续发吗？'),
+    ('studio', 'minip', '从内容工具到独立产品', 'AIUGC · 换了配音，怎样找回对应的成片？', 'minip · 一个 IP 主号怎样带动一组账号？'),
+    ('attribution', 'social', '效果如何归因', 'Dealism Team · 不同帖子为什么重复计算访问量？', '个人小红书 · 点击之后，观众有没有接着看？'),
+    ('makmok', 'bilibili', '用代码讲故事', 'MakMok · 多语种样片如何对齐台词和动作？', '个人 B 站 · 怎样把推演和地图同步？')
+)
+
+def related(key):
+    for a,b,theme,first,second in pairs:
+        if key in (a,b):
+            dest,title=(a,first) if key==b else (b,second)
+            return f'<a class="related-case" href="#cv-{dest}"><span>{theme}</span><strong>{title}</strong></a>'
+    return ''
 
 def story(c, n, ext, job=None):
     if job:
@@ -280,7 +301,7 @@ def story(c, n, ext, job=None):
         <div class="vignette"><b>{c.kind}</b><p>{c.example}</p></div>
         {evidence(c.id)}
         <p class="evidence"><b>复盘与下一步</b>{reflections.get(c.id, c.evidence)}</p>
-        <div class="refs">{links}</div></div>
+        {related(c.id)}<div class="refs">{links}</div></div>
       </details>
     </article>"""
 

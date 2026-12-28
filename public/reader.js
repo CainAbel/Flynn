@@ -12,8 +12,9 @@
   const sections=[...document.querySelectorAll('main section[id],main article[id],#skills,#walkthrough,#supervision,#union,#membership')];
   const small=matchMedia('(max-width:760px)');
   const chapters=[...library.querySelectorAll('.library-chapter')];
-  const context={skills:'能力地图',industries:'业务领域',projects:'代表项目',films:'短片放映室',notes:'决策手记',channel:'个人账号',minip:'minip',about:'职业经历'};
+  const context={path:'我的八年',letters:'产品随笔',skills:'能力地图',industries:'业务领域',projects:'代表项目',films:'短片放映室',notes:'决策手记',channel:'个人账号',minip:'minip',about:'职业经历'};
   function locationKey(){
+    if(view==='writing')return document.querySelector('.essay:not([hidden])')?.id||'';
     if(document.body.classList.contains('trail')){
       if(scrollY<32 && !location.hash)return '';
       // A final expanded case can stop below the reading line on a tall tablet.
@@ -66,6 +67,7 @@
     if(key)dest.hash=key;
     if(view==='product')window.decorateStudyLink?.(dest,key);
     if(key==='tradeoff' && document.querySelector('#tradeoff [data-baseline="handoff"][aria-pressed=true]'))dest.searchParams.set('baseline','handoff');
+    if(view==='writing' && key && document.getElementById(key)?.querySelector('.basis button:last-child[aria-pressed="true"]'))dest.searchParams.set('detail',key);
     if(!home)return dest.href;
     const local=document.getElementById(key);
     if(key.startsWith('work-')){
@@ -77,12 +79,8 @@
       const chart=local?.querySelector('[data-chart][aria-pressed="true"]')?.dataset.chart;
       if(Number(chart)>0)dest.searchParams.set('chart',key.slice(6)+'-'+chart);
     }
-    if(key==='minip'){
-      const idx=[...document.querySelectorAll('.angle button')].findIndex(a=>a.ariaPressed==='true'||a.getAttribute('aria-pressed')==='true');
-      if(idx>0)dest.searchParams.set('draft',idx);
-      const edits=document.querySelector('.paperroom')?.dataset.edits;
-      if(edits && edits!=='000')dest.searchParams.set('cuts',edits);
-    }
+    if(key==='minip')window.decorateMini?.(dest);
+    if(key==='path')window.decoratePath?.(dest);
     return dest.href;
   };
   let timer;
@@ -121,7 +119,7 @@
   function position(){
     const k=locationKey();
     const name=cv||view==='journey'?'career':['video','creator'].includes(view)?'creative':!home?'project':
-      k==='about'?'career':k==='films'||k.startsWith('channel')?'creative':k==='skills'||k==='industries'?'ability':'project';
+      (k==='about'||k==='path')?'career':k==='films'||k.startsWith('channel')?'creative':k==='skills'||k==='industries'?'ability':'project';
     const node=chapters.find(ch=>ch.dataset.section===name);
     setGroup(node);
     const target=location.pathname+(k?'#'+k:'');
