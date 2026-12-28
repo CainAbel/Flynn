@@ -3,7 +3,7 @@
  --copper:#b5d8ff;--blue:var(--copper);--ice:#b7d8fa;--measure:min(89%,1192px)}
 body{overflow-x:clip;background:var(--paper)}
 body:before{display:none}
-body>.reader{background:#0a0b0fe8;border-bottom:1px solid #ffffff14}
+body>.reader{background:#0a0b0f;border-bottom:1px solid #ffffff14}
 body>.reader:after{background:linear-gradient(90deg,#ace5fc,#b2a6f4,#fdc195)}
 body>.reader .station{width:var(--measure)}
 body>.reader .reader-brand{font:610 20px/1 var(--font);letter-spacing:-.045em}
