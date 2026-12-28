@@ -10,14 +10,28 @@
       panels[i].hidden = i !== index;
     });
   };
-  function choose(index) {
-    select(index);
+  // Keep the selector and the receipt together when the original #union
+  // fragment is still being positioned on a small screen.
+  function reveal() {
     const rect = root.getBoundingClientRect();
-    // Only reveal the result when the whole example fits below the fixed header.
-    if (rect.bottom > innerHeight && rect.height + 90 <= innerHeight) {
-      root.scrollIntoView({block:'nearest', behavior:'instant'});
+    if (rect.height + 78 <= innerHeight && (rect.bottom > innerHeight || rect.top < 56)) {
+      root.scrollIntoView({block:'center', behavior:'instant'});
     }
   }
+  function choose(index) {
+    select(index);
+    history.replaceState(history.state,'',location.pathname+'#'+panels[index].id);
+    reveal();
+    requestAnimationFrame(reveal);
+  }
+  function restore(){
+    const index=panels.findIndex(panel=>'#'+panel.id===location.hash);
+    if(index>=0){
+      select(index);
+      requestAnimationFrame(()=>root.scrollIntoView({block:'center',behavior:'instant'}));
+    }else if(location.hash==='#membership') select(0);
+  }
+  addEventListener('hashchange',restore);
   options.forEach((b,i) => {
     b.addEventListener('click', () => choose(i));
     b.addEventListener('keydown', e => {
@@ -36,4 +50,5 @@
   });
   select(0);
   group.hidden = false;
+  restore();
 })();

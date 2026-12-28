@@ -30,6 +30,10 @@
       return box.height && box.top<=line && box.bottom>50;
     });
     const wanted=location.hash.slice(1).replace(/^channel-.+$/,'channel');
+    if(view==='gov' && /^member-result-[1-4]$/.test(wanted)){
+      const box=document.getElementById('membership')?.getBoundingClientRect();
+      if(box && box.top<innerHeight-25 && box.bottom>64)return wanted;
+    }
     // At the end of a short page, the selected section may not reach the reading line.
     if(['walkthrough','supervision','union','membership','tradeoff'].includes(wanted)){
       const rect=document.getElementById(wanted)?.getBoundingClientRect();
