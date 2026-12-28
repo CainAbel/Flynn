@@ -56,9 +56,9 @@ def build(out, career, abilities, films):
         ('channel-wx', '梦梦茶话会', '微信视频号 · 个人账号'),
         ('films', '短片放映室', 'MakMok · 样片与工作流'),
         ('projects', '代表项目', '产品、开发与政企交付'),
-        ('notes', 'Dealism 决策手记', 'Team、销售 Agent 与商业化'),
+        ('notes', 'Dealism 交互演示', 'Team、销售 Agent 与商业化'),
         ('path', '我的八年', '职业路径 · 从产品增长到政务 AI、AI 销售和独立开发'),
-        ('about', '职业经历', 'Flynn · 工作与工具'),
+        ('about', '职业经历', '七段任职 · 工作与工具'),
         ('skills', '通用能力', '按能力查看项目'),
         ('industries', '业务能力', '按行业与领域浏览')
     ]:

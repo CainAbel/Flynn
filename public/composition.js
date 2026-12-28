@@ -343,7 +343,7 @@
     l.addEventListener('pointerleave',reset);
     l.addEventListener('focus',()=>focus(i));l.addEventListener('blur',reset);
   });
-  document.querySelectorAll('.highlights a,.intro-copy [data-axis],#letters [data-axis]').forEach(a=>{
+  document.querySelectorAll('.highlights a,.intro-copy [data-axis]').forEach(a=>{
     const preview=()=>focus(keys.indexOf(a.dataset.axis));
     a.addEventListener('pointerenter',e=>{if(hovering.matches&&e.pointerType==='mouse')preview()});
     a.addEventListener('focus',preview);

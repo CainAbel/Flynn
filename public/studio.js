@@ -1,18 +1,10 @@
 (() => {
-  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const clock = new Intl.DateTimeFormat("zh-CN", {
     timeZone: "Asia/Shanghai", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
   });
   function tick() { $("#local-time").textContent = clock.format(new Date()); }
   tick();
   setInterval(tick, 15000);
-
-  function enter(node) {
-    if (!reduceMotion.matches) node.animate(
-      [{ opacity: 0.4, transform: "translateY(9px)" }, { opacity: 1, transform: "translateY(0)" }],
-      { duration: 320, easing: "ease-out" }
-    );
-  }
 
   $("#copy-name").onclick = async () => {
     const name = "梦梦茶话会";
@@ -22,12 +14,6 @@
     } catch { window.prompt("复制视频号名称", name); }
   };
   $$("[data-share]").forEach(button => button.onclick = () => copy(window.portfolioLink(button.dataset.share)));
-  document.addEventListener("scenechange", event => {
-    $$("[data-note]").forEach(node => {
-      node.hidden = node.dataset.note !== event.detail;
-      if (!node.hidden) enter(node);
-    });
-  });
 })();
 
 // Each project can be shared or reopened from search without loading another page.

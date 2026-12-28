@@ -63,15 +63,6 @@ def sketch(idx):
         lines+=f'<polyline points="{" ".join(coords)}"/>'
     return f'<svg class="weave w{idx}" aria-hidden="true" viewBox="0 0 66 50">{lines}</svg>'
 
-def shelf():
-    previews=''
-    for i,item in enumerate(essays):
-        key,topic,question,*_=item
-        headline=('多答对了，AI 就能接手销售吗？','续扣率上升，积分制就做对了吗？','一个人管多个号，算协作吗？')[i]
-        axis=('ai','business','collab')[i]
-        previews+=f'<a data-axis="{axis}" href="./writing/#{key}">{sketch(i)}<span><small>{topic}</small>{headline}</span></a>'
-    return f'<section id="letters" class="frame"><h2>产品随笔</h2>{previews}</section>'
-
 def entry(i):
     key,topic,question,lead,story,point,source,choices,scope,insight,last,primary,secondary=essays[i]
     btns=panes=''

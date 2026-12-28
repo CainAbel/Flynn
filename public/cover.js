@@ -1,6 +1,7 @@
 (() => {
   const tabs = [...document.querySelectorAll('.file-tabs button')];
   if (!tabs.length) return;
+  const notes=document.getElementById('notes');
   const panels = tabs.map(btn => document.getElementById(btn.getAttribute('aria-controls')));
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   let active=-1, current=0, timer, playing, entryAnim, stepAnim;
@@ -67,30 +68,71 @@
     active=index;
     tabs.forEach((btn,n)=>{
       panels[n].hidden=n!==index;
-      btn.setAttribute('aria-pressed',String(n===index));
+      btn.setAttribute('aria-expanded',String(n===index));
     });
+    if(index<0)return;
     const panel=panels[index];
+    panel.querySelector('.collapse-demo').textContent=history.state?.fromStory?'返回项目':'收起演示';
     document.querySelector('.casefile').style.setProperty('--file',index);
     if (window.anime && !reduced.matches && !document.hidden) {
-      entryAnim=anime({targets:panel.querySelectorAll('.file-byline,h3,:scope > p,.simulation,.file-links'),
+      entryAnim=anime({targets:panel.querySelectorAll('.file-byline,.argument,.simulation,.file-links'),
         opacity:[.4,1],translateX:[was>index?-14:14,0],duration:360,delay:anime.stagger(30),easing:'easeOutQuart'});
     } else panel.querySelectorAll('[style]').forEach(el=>{el.style.opacity='';el.style.transform='';});
     choose(index,0);
-    document.dispatchEvent(new CustomEvent('scenechange',{detail:panel.id.slice(5)}));
   }
-  function route() {
+  // Only offer Back if a reader actually followed an in-page project link.
+  let pending;
+  document.addEventListener('click',e=>{
+    const source=e.target.closest('a[href^="#file-"]');
+    pending=source && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey &&
+      location.hash.startsWith('#work-') && source.closest('.work-detail') ?
+      {from:location.href,to:source.href} : null;
+  });
+  function route(event) {
     if(/^#(?:module-(agent|inbox|billing|team|automation)|agent)$/.test(location.hash)){
       location.replace('./product/'+location.hash);return;
     }
     const index=panels.findIndex(el=>location.hash==='#'+el.id);
-    if(index>=0 || active<0 || !location.hash) show(Math.max(index,0));
-    // Hidden tabs have no layout until show() runs. Align after swapping the panel.
-    if(index>=0) requestAnimationFrame(()=>document.querySelector('#notes').scrollIntoView({block:"start",behavior:"instant"}));
+    const overview=['#notes','#letters'].includes(location.hash);
+    if(index<0 && !overview){
+      if(active>=0)show(-1);
+      notes.hidden=true;
+      return;
+    }
+    notes.hidden=false;
+    if(index>=0){
+      if(pending && event?.oldURL===pending.from && event.newURL===pending.to){
+        history.replaceState({...history.state,fromStory:true},'');
+      }
+      pending=null;
+      if(index!==active)show(index);
+      align();
+    }else{
+      if(active>=0)show(-1);
+      requestAnimationFrame(()=>{if(!notes.hidden)notes.scrollIntoView({block:'start',behavior:'instant'})});
+    }
+  }
+  function align(slide=false){
+    requestAnimationFrame(()=>{
+      if(active<0)return;
+      const controls=document.querySelector('.file-tabs');
+      controls.scrollIntoView({block:'start',behavior:slide && !reduced.matches?'smooth':'instant'});
+    });
+  }
+  function select(index){
+    const closing=index===active;
+    if(closing && history.state?.fromStory){history.back();return}
+    show(closing?-1:index);
+    history.replaceState(history.state,'',closing?'#notes':'#'+panels[index].id);
+    if(!closing)align(true);
+    else tabs[index].focus({preventScroll:true});
   }
   tabs.forEach((tab,i)=>{
-    tab.onclick=()=>{
-      show(i);
-      history.replaceState(null,'','#'+panels[i].id);
+    tab.onclick=()=>select(i);
+    panels[i].querySelector('.collapse-demo').onclick=()=>{
+      select(i);
+      if(history.state?.fromStory)return;
+      tab.scrollIntoView({block:'center',behavior:'instant'});
     };
     tab.onkeydown=e=>{
       if(!['ArrowLeft','ArrowRight'].includes(e.key)) return;
@@ -108,12 +150,12 @@
   let origin=null;
   file.addEventListener('touchstart',e=>{origin=e.touches.length===1?e.touches[0]:null},{passive:true});
   file.addEventListener('touchend',e=>{
-    if (!origin) return;
+    if (!origin || active<0) return;
     const dx=e.changedTouches[0].clientX-origin.clientX,dy=e.changedTouches[0].clientY-origin.clientY;
     origin=null;
     if(Math.abs(dx)>65 && Math.abs(dx)>Math.abs(dy)*2) tabs[(active+(dx>0?-1:1)+tabs.length)%tabs.length].click();
   },{passive:true});
-  reduced.addEventListener('change',()=>{if(reduced.matches)show(active)});
+  reduced.addEventListener('change',()=>{if(reduced.matches && active>=0)show(active)});
   addEventListener('hashchange',route);
   route();
 })();

@@ -75,3 +75,22 @@
 @media(max-width:345px) and (orientation:portrait){
   #cinema.with-cuts .film-notes .caption{font-size:11px;letter-spacing:0}
 }
+
+/* The gallery and the viewer share one set of films and one playback position. */
+[data-view="video"] main #films{padding-block:36px 24px}
+#films .film-intro{display:grid;grid-template-columns:1fr 1.7fr;align-items:end;gap:24px}
+#films .film-intro h1{font:610 clamp(25px,2.4vw,34px)/1.35 var(--font);letter-spacing:-.03em;margin:8px 0 0;color:var(--ink)}
+#films .film-intro p{font:15px/1.85 var(--font);color:var(--sub);margin:0;text-wrap:pretty}
+#films .film-intro a,#films .more-works a{color:var(--aqua);font-size:14px;white-space:nowrap;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#58647a}
+#films .more-works{display:flex;flex-wrap:wrap;column-gap:24px;border-top:1px solid var(--line);padding-top:8px;margin-top:26px}
+#films .more-works a{display:flex;align-items:center;min-height:44px}
+#films .filters{margin:20px 0;border-top:1px solid var(--line);padding-top:15px}
+#films .film-intro .caption{color:var(--blue)}
+@media(max-width:760px){
+ [data-view="video"] main #films{padding-top:22px}
+ #films .film-intro{display:block}
+ #films .film-intro p{font-size:14px;line-height:1.75;margin-top:9px}
+ #films .filters{margin:14px 0;padding-top:10px}
+ #films .more-works{column-gap:12px}
+ #films .more-works a{font-size:13px}
+}

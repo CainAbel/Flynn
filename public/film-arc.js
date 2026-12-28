@@ -14,11 +14,10 @@
   const reg=document.createElement('div');
   reg.className='arc-register';
   reg.innerHTML='<span class="arc-call" aria-hidden="true"><i></i><b></b></span>'+
-    '<label class="arc-rail"><input type="range" min="1" step="1" aria-label="拖动选片，松开播放"></label>'+
-    '<time aria-hidden="true"></time>';
+    '<label class="arc-rail"><input type="range" min="1" step="1" aria-label="拖动选片，松开播放"></label>';
   strip.before(holder);
   holder.append(strip,reg);
-  const range=reg.querySelector('input'), number=reg.querySelector('i'), title=reg.querySelector('b'), duration=reg.querySelector('time');
+  const range=reg.querySelector('input'), number=reg.querySelector('i'), title=reg.querySelector('b');
   range.max=picks.length;
   const selected=()=>picks.findIndex(p=>p.getAttribute('aria-pressed')==='true');
   const pad=n=>String(n+1).padStart(2,'0');
@@ -43,8 +42,8 @@
       });
     }
     number.textContent=pad(i);
-    title.textContent=index<0?'拖动选片':data[i].title;
-    duration.textContent=data[i].duration;
+    number.toggleAttribute("data-preview",index>=0 && i!==current && !tracking);
+    title.textContent=index<0||i===current||tracking?'/ '+picks.length:data[i].title;
     if(!tracking){
       range.value=current+1;
       range.setAttribute('aria-valuetext',pad(current)+'，'+data[current].title);

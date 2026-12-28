@@ -3,8 +3,8 @@
 #films.arc-on .projection{width:var(--measure);max-width:1192px}
 #films.arc-on .projection-body{
  position:relative;isolation:isolate;display:grid;width:100%;grid-template-columns:minmax(0,32%) minmax(0,1fr);
- grid-template-rows:auto auto auto minmax(min-content,1fr) auto;
- grid-template-areas:"screen label" "screen copy" "screen actions" "screen films" "screen credits";
+ align-content:center;grid-template-rows:auto auto auto;
+ grid-template-areas:"screen copy" "screen films" "screen credits";
  gap:0 clamp(30px,5.6vw,96px);align-items:start
 }
 #films.arc-on .projection-body::before{
@@ -12,24 +12,30 @@
  background:radial-gradient(ellipse at 19% 50%,rgb(var(--arc-tint) / .15),transparent 58%)
 }
 #films.arc-on #screen.phone{
- grid-area:screen;width:min(100%,43svh);max-height:none;height:auto;aspect-ratio:9/16;align-self:center;
+ grid-area:screen;width:min(100%,38svh);max-height:none;height:auto;aspect-ratio:9/16;align-self:center;
  background:#0b0d12;box-shadow:0 0 80px rgb(var(--arc-tint) / .12)
 }
 #films.arc-on .phone video{object-fit:contain}
 #films.arc-on .film-copy{display:contents}
-#films.arc-on .reel-no{grid-area:label;align-self:center;color:#a2b2c4;letter-spacing:.05em;font-size:12px}
-#films.arc-on .cut-info{grid-area:copy;margin:0;padding:18px 0 12px;max-width:min(28em,86%)}
+#films.arc-on .cut-info{
+ grid-area:copy;align-self:end;display:flex;align-items:baseline;gap:6px 15px;
+ flex-wrap:wrap;margin:0;padding:0;max-width:100%
+}
 #films.arc-on .cut-info h3{max-width:none}
-#films.arc-on .cut-info p{max-width:30em;text-wrap:pretty}
-#films.arc-on .take{margin-block:10px}
-#films.arc-on .pencil-cam{position:absolute;top:24px;right:0;width:clamp(64px,7.5vw,105px);margin:0}
-/* The spinning hubs use clipped copies of the full camera. Contain their
-   rotating boxes so WebKit never counts a transparent corner as page width. */
-#films.arc-on .pencil-cam.reel-camera{overflow:clip;contain:paint}
-#films.arc-on .take-actions{grid-area:actions;align-self:start;margin:0}
-#films.arc-on .take-actions .watch-cut{background:#e3effb}
-#films.arc-on .reel-credits{grid-area:credits;align-self:end;margin-top:12px;padding-top:16px}
-#films.arc-on .reel-credits p{max-width:100%;text-wrap:pretty;color:#a1a9b7}
+#films.arc-on .cut-info p{flex-basis:100%;max-width:34em;text-wrap:pretty}
+#films.arc-on .take{margin:0;color:#adb9c9;gap:7px;font-family:var(--font)}
+#films.arc-on .take span::after{content:none}
+#films.arc-on .take span+span::before{content:"·";margin-right:7px}
+#films.arc-on .reel-credits{
+ grid-area:credits;align-self:start;display:flex;align-items:center;flex-wrap:wrap;
+ gap:0 clamp(14px,2.3vw,32px);margin:4px 0 0;padding:4px 0 0
+}
+#films.arc-on .reel-credits :is(a,button){margin:0;font:500 14px/1.4 var(--font);min-height:44px}
+#films.arc-on .reel-credits .share-cut{margin-left:auto;color:#b8c4d6}
+#films.arc-on .share-cut:hover{color:#fff}
+#films.arc-on #channelName span{display:none}
+#films.arc-on .phone .phone-head{opacity:1;pointer-events:none;background:none}
+#films.arc-on .phone-head button{pointer-events:auto;background:#0005;backdrop-filter:blur(8px)}
 #films.arc-on .arc-shelf{
  --frame:clamp(78px,7.2vw,109px);--gap:clamp(7px,.65vw,11px);
  grid-area:films;min-width:0;align-self:center;position:relative;isolation:isolate;margin:12px 0 2px
@@ -54,18 +60,14 @@
 #films.arc-on .strip [aria-pressed=true]::after{border:2px solid #eff7ff}
 #films.arc-on .strip [aria-pressed=true]{z-index:1;box-shadow:0 0 25px rgb(var(--arc-tint) / .3)}
 #films.arc-on .strip img{pointer-events:none;-webkit-user-drag:none;opacity:.78}
-#films.arc-on .strip button span{
- pointer-events:none;padding:20px 8px 7px;font:550 12px/1.2 var(--mono);font-variant-numeric:tabular-nums;
- letter-spacing:.015em;color:#fff;background:linear-gradient(transparent,#000b)
-}
 #films.arc-on .strip button:is([aria-pressed=true],.pointed,:focus-visible) img{opacity:1;transform:none}
 #films.arc-on .strip button:is(.pointed,:focus-visible){z-index:3}
 #films.arc-on .strip button:focus-visible{outline:2px solid var(--ink-edge);outline-offset:3px}
 #films.arc-on .arc-register{
- display:grid;grid-template-columns:120px minmax(60px,1fr) auto;gap:18px;align-items:center;
+ display:grid;grid-template-columns:auto minmax(60px,1fr);gap:18px;align-items:center;
  min-height:44px;font:12px/1.35 var(--mono);letter-spacing:.02em;color:#aebaca
 }
-#films.arc-on .arc-call{display:flex;align-items:center;gap:10px;min-width:0;white-space:nowrap}
+#films.arc-on .arc-call{display:flex;align-items:center;gap:6px;width:54px;white-space:nowrap}
 #films.arc-on .arc-call b{font:500 13px/1.4 var(--font);color:#d7e1ef;overflow:hidden;text-overflow:ellipsis}
 #films.arc-on .arc-call i{font-style:normal;color:var(--ink-edge)}
 #films.arc-on .arc-rail{display:flex;position:relative;min-width:0}
@@ -95,42 +97,42 @@
  #films.arc-on .cut-info{padding:10px 0;max-width:81%}
  #films.arc-on .arc-shelf{--frame:76px;margin-top:6px}
  #films.arc-on .cut-info p{font-size:14px;line-height:1.7}
- #films.arc-on .reel-credits{margin-top:4px;padding-top:12px}
 }
 @media(max-width:760px) and (min-height:521px), (max-width:760px) and (orientation:portrait){
  #films.arc-on .projection-body{
-  grid-template-columns:minmax(0,1fr);grid-template-areas:"screen" "films" "label" "copy" "actions" "credits";gap:0;grid-template-rows:auto
+  grid-template-columns:minmax(0,1fr);grid-template-areas:"screen" "copy" "films" "credits";gap:0;grid-template-rows:auto
  }
- #films.arc-on #screen.phone{width:min(100%,clamp(140px,calc((100svh - 354px) * .5625),325px))}
+ #films.arc-on #screen.phone{width:min(100%,clamp(140px,calc((100svh - 409px) * .5625),325px))}
  #films.arc-on .cut-info{max-width:none;padding:10px 0}
- #films.arc-on .cut-info h3{max-width:calc(100% - 70px)}
- #films.arc-on .arc-shelf{--frame:clamp(62px,19vw,88px);margin:3px 0 14px}
- #films.arc-on .pencil-cam{grid-area:copy;top:4px;right:0;width:58px}
- #films.arc-on .arc-register{gap:12px;grid-template-columns:108px minmax(60px,1fr) auto}
- #films.arc-on .arc-call{gap:7px}
+ #films.arc-on .cut-info h3{font-size:19px}
+ #films.arc-on .cut-info p{font-size:13px;line-height:1.6}
+ #films.arc-on .reel-credits{justify-content:space-between;gap:0 8px;padding:0}
+ #films.arc-on .reel-credits :is(a,button){font-size:13px}
+ #films.arc-on .reel-credits .share-cut{margin:0}
+ #films.arc-on{padding-bottom:13px}
+ #films.arc-on .arc-shelf{--frame:clamp(50px,14vw,70px);margin:0}
+ #films.arc-on .arc-register{gap:12px;grid-template-columns:auto minmax(60px,1fr)}
+
  #films.arc-on .arc-call b{font-size:12px}
- #films.arc-on .arc-register time{font-size:11px}
- #films.arc-on .reel-no{padding-top:13px;border-top:1px solid var(--rule)}
+
  #films.arc-on .strip{height:calc(var(--frame)*2.2);padding-inline:13px}
- #films.arc-on .reel-credits{margin-top:15px}
  #films.arc-on .projection-line span{display:inline;font-size:11px}
  #films.arc-on .projection-line i{display:none}
 }
 @media(max-height:520px) and (orientation:landscape){
  #films.arc-on .projection-body{
   width:100%;gap:0 17px;grid-template-columns:max(144px,calc(var(--reel-height)*.5625)) minmax(0,1fr);
-  grid-template-areas:"screen films" "screen label" "screen copy" "screen actions" "screen credits";grid-template-rows:auto
+  grid-template-areas:"screen copy" "screen films" "screen credits";grid-template-rows:auto
  }
  #films.arc-on #screen.phone{width:100%;height:var(--reel-height);align-self:start;aspect-ratio:auto}
- #films.arc-on .pencil-cam{display:none}
  #films.arc-on .arc-shelf{--frame:clamp(51px,14svh,70px);margin:0 0 10px}
  #films.arc-on .strip{height:calc(var(--frame) * 2.15);padding-inline:11px}
- #films.arc-on .arc-register{gap:12px;grid-template-columns:108px minmax(60px,1fr) auto}
- #films.arc-on .cut-info{max-width:100%;padding-top:9px}
- #films.arc-on .reel-no{border-top:1px solid var(--rule);padding-top:10px}
+ #films.arc-on .arc-register{gap:12px;grid-template-columns:auto minmax(60px,1fr)}
+ #films.arc-on .cut-info{max-width:100%;padding:5px 0}
+ #films.arc-on .reel-credits :is(a,button){font-size:12px}
 }
 @media(max-height:680px) and (orientation:portrait){
- #films.arc-on .arc-shelf{--frame:58px}
+ #films.arc-on .arc-shelf{--frame:48px}
  #films.arc-on #screen.phone{width:min(100%,max(141px,calc((100svh - 296px) * .5625)))}
 }
 @media(prefers-reduced-motion:reduce){
@@ -145,7 +147,6 @@
  #films.arc-on .cut-info{padding-block:11px}
  #films.arc-on .reel-credits{padding-top:10px;margin-top:4px}
  #films.arc-on .cut-info p{font-size:14px;line-height:1.75}
- #films.arc-on .take{margin-block:8px}
 }
 @media(max-height:680px) and (orientation:portrait), (max-height:520px) and (orientation:landscape){
  #films.arc-on .phone-track{padding-inline:0;gap:4px;font-size:11px}
@@ -154,3 +155,8 @@
  #films.arc-on .phone #channelName svg{flex:none}
  #films.arc-on .phone .phone-head{padding-inline:2px}
 }
+@media(max-width:354px){
+ #films.arc-on .reel-credits :is(a,button){font-size:12px}
+ #films.arc-on .cut-info{gap:4px 10px}
+}
+#films.arc-on .arc-call:has(i[data-preview]){width:116px}

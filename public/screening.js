@@ -18,13 +18,11 @@
     const pick = picks[index], v = films[index];
     const data = get('button[data-film="' + v.dataset.key + '"]').dataset;
     picks.forEach((node, i) => node.setAttribute('aria-pressed', String(i === index)));
-    get('.reel-no b').textContent = String(index+1).padStart(2,'0');
     get('.cut-info h3').textContent = v.dataset.title;
     get('.take span').textContent = data.genre;
     get('.take span:nth-child(2)').textContent = pick.dataset.lang;
-    get('.take time').textContent = v.dataset.duration;
     get('.cut-info p').textContent = data.info;
-    share.textContent = '复制单片链接';
+    share.textContent = '复制本片链接';
     if (initial) return;
     const y = pick.offsetTop, x = pick.offsetLeft;
     if (y < strip.scrollTop || y + pick.offsetHeight > strip.scrollTop + strip.clientHeight ||
@@ -61,7 +59,7 @@
       select(next);
     });
   });
-  get('.watch-cut').onclick = () => get('#channelName').click();
+  get('#channelName').classList.add('watch-cut');
   share.onclick = async () => {
     const link = new URL('video/#film-' + films[current].dataset.key,
       new URL(document.body.dataset.base, document.body.dataset.url)).href;
@@ -69,8 +67,8 @@
       await navigator.clipboard.writeText(link);
       share.textContent = '已复制';
       clearTimeout(reset);
-      reset = setTimeout(() => { share.textContent = '复制单片链接'; }, 1600);
-    } catch { window.prompt('复制单片链接', link); }
+      reset = setTimeout(() => { share.textContent = '复制本片链接'; }, 1600);
+    } catch { window.prompt('复制本片链接', link); }
   };
   const observer = new MutationObserver(render);
   for (const film of films) observer.observe(film, {attributes:true,attributeFilter:['hidden']});

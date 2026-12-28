@@ -126,9 +126,43 @@
     swipe=null;
     if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.6)select(clamp(index-Math.sign(dx)));
   },{passive:true});
+  // The reader can return to the same employer or chapter even after a cold reload.
+  const about=document.getElementById('about'), lookup=path.querySelector('[href="#about"]');
+  function career(open){
+    about.hidden=!open;
+    lookup.setAttribute('aria-expanded',String(open));
+    lookup.textContent=open?'收起任职':'七段任职';
+  }
+  function reveal(){
+    if(location.hash!=='#about')return;
+    career(true);
+    requestAnimationFrame(()=>{
+      if(location.hash==='#about')about.scrollIntoView({block:'start',behavior:'instant'});
+    });
+  }
+  function fold(){
+    career(false);
+    if(location.hash==='#about')history.replaceState(history.state,'','#path');
+    lookup.focus({preventScroll:true});
+    path.scrollIntoView({behavior:'instant',block:'start'});
+  }
+  lookup.addEventListener('click',e=>{
+    if(!about.hidden && !e.ctrlKey && !e.shiftKey && !e.metaKey){e.preventDefault();fold()}
+  });
+  about.querySelector('button').onclick=fold;
+  window.addEventListener('hashchange',()=>{
+    if(location.hash==='#path' && !about.hidden)career(false);
+    reveal();
+  });
+  window.addEventListener('pagehide',()=>{
+    history.replaceState({...history.state,turn:keys[index],jobs:!about.hidden},'');
+  });
+  if(history.state?.jobs)career(true);
+  reveal();
   const query=new URLSearchParams(location.search);
   const requested=query.getAll('chapter');
-  if(location.hash==='#path'&&requested.length===1&&keys.includes(requested[0]))select(keys.indexOf(requested[0]),true);
+  if(keys.includes(history.state?.turn))select(keys.indexOf(history.state.turn),true);
+  else if(location.hash==='#path'&&requested.length===1&&keys.includes(requested[0]))select(keys.indexOf(requested[0]),true);
   window.decoratePath=url=>{if(index!==initial)url.searchParams.set('chapter',keys[index])};
   calm.addEventListener('change',()=>{move(index,true);stories.forEach(p=>p.getAnimations().forEach(a=>a.cancel()))});
   new ResizeObserver(dimensions).observe(canvas);

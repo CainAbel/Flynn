@@ -150,7 +150,7 @@ def index():
              style="--i:{i}" data-label="{row.context}" data-count="{len(row.cases)}">
              <span class="legend"><strong>{row.title}</strong><small>{len(row.cases)} 个案例</small></span></a>"""
     return f"""<div class="cabinet">
-      <div class="capline"><h2 id="industry-title">行业与领域</h2><span>按业务场景看项目</span></div>
+      <div class="capline"><h2 id="industry-title">行业索引</h2></div>
       <div id="field-map" class="optics rack"><canvas class="trace-view" aria-hidden="true"></canvas><div class="layers">{plates}</div></div>
       <div class="dial"><label><span>滑动预览</span>
         <input type="range" min="0" max="5" step="1" value="0" aria-label="按行业预览案例" aria-valuetext="{sectors[0].title}"/></label>

@@ -374,12 +374,6 @@ slices.forEach((button,n)=>button.addEventListener('click',()=>{
   showSlice(n);
   history.replaceState(null,'','#'+button.dataset.slice);
 }));
-if(view==='video') {
-  $('.lead .solid').onclick=e=>{
-    if(e.metaKey||e.ctrlKey||e.shiftKey||!$('#channelName'))return;
-    e.preventDefault(); $('#channelName').click();
-  };
-}
 const newRules=$('#new-rules');
 if(newRules) newRules.addEventListener('toggle',()=>{
   if(!newRules.open){
@@ -424,6 +418,10 @@ showSection();
 // Saved links can point to sections that used to appear on every page.
 function followArchiveLink() {
   const key = location.hash.slice(1);
+  if (view === 'video' && /^channel(?:-bili|-red|-wx)?$/.test(key)) {
+    location.replace(home + '#' + key);
+    return;
+  }
   if (!key || document.getElementById(key)) return;
   const routes = [
     [/^(job-|cv-|journey$|creative$)/, "resume/"],

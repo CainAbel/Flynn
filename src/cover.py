@@ -1,8 +1,9 @@
 """Interactive examples on the home page. All people, shops and messages are fictional."""
+import writing
+
 studies=[
     ('team','机构版 Team','Dealism Team','一次配置多个达人账号，按帖看效果',
      'UGC 营销机构不用再逐个账号搭建接待流程、手工拼报表。品牌能直接看到每位达人的哪篇帖子带来了私信和商品链接点击。',
-     '我独立设计、开发并推广 Team。运营批量下发销售 Agent、品牌知识和自动化规则。达人各自修改话术，互不影响。',
      'agency','看分发与归因设计','manual','官方使用指南',
      [('机构运营 · 选定已授权账号','同一场露营活动，两种内容','亲子达人发搭帐教程，户外达人发装备测评。品牌希望两边都能接住问价，引导顾客访问商品页。','分发品牌接待方案'),
       ('达人核对 · 两份独立配置','共用品牌知识，各自选帖和话术','亲子号绑定搭帐教程，户外号绑定测评。各自改开场白，核对后再启用。','查看内容表现'),
@@ -10,14 +11,12 @@ studies=[
       ('品牌方 · 只读报告','下次活动，哪类内容值得再做？','下次优先测试装备测评。品牌能直接查看报告。要判断哪篇带来更多订单，还需关联成交记录。','重新体验')]),
     ('agent','销售 Agent','Dealism Sales Agent','把一句「多少钱」变成可跟进的商机',
      '顾客在社媒上问价，AI 依据店铺资料追问需求、推荐商品，引导预约或留资。销售接手时，已经知道顾客要什么、何时要。',
-     '我设计了知识导入、试聊和接管流程。评测时既查顾客有没有得到下一步建议，也查 AI 有没有越权承诺。',
      'agent','看对话设计与评测','agent','官方产品页',
      [('识别需求 · 先问影响报价的条件','租一顶帐篷多少钱？','我按人数帮您选。几个人用，哪天来取呢？','顾客补充需求'),
       ('推荐方案 · 依据店铺价目表','两个人，周六取，就租一天。','双人帐适合你们，租一天 99 元。需要帮您查周六的库存吗？','顾客要求预留'),
       ('销售接手 · 先查库存再承诺','好，下午四点能给我留一顶吗？','周六下午四点取双人帐，租一天。我现在查库存，有货再跟您确认预留。','重新体验')]),
     ('billing','商业化','Dealism · 商业化复盘','涨价后付费回落，应该降价吗？',
      '我复盘试用漏斗，发现用完额度却没看过付费页的商家，平均用量反而更高。AI 开始做批量分析后，按回复条数也难以反映成本。',
-     '最终保留订阅，按任务扣积分。我设计了用量明细和旧权益迁移。迁移前后，新客首订和单渠道首次续费基本持平，分币种净收款有升有降，尚不能确认整体增收。',
      'credits','读改造决策与复盘','credits','官方积分说明',
      [('业务问题 · 试用到付费','用完额度，商家得到了什么？','一家店把额度花在导入资料上，另一家用它接待了顾客。两家都用完了额度，续用的理由却不同。','比较两种方案'),
       ('我的取舍 · 成本与购买意愿','只需要自动接待的商家，该怎么买？','降低门槛能吸引价格敏感的商家。但对还没接到顾客的人，降价也没有回答“为什么值得买”。','看实际落地'),
@@ -27,8 +26,11 @@ studies=[
 
 def render(ext):
     selector,panels='',''
-    for n,(key,tab,product,title,text,outcome,slug,more,ref,evidence,steps) in enumerate(studies):
-        selector+=f'<button type="button" aria-pressed="{str(n==0).lower()}" aria-controls="file-{key}">{tab}</button>'
+    for n,(key,tab,product,title,text,slug,more,ref,evidence,steps) in enumerate(studies):
+        # One button pairs a live example with its decision essay.
+        index,caption={'team':(2,'分发达人规则'),'agent':(0,'模拟一次问价'),'billing':(1,'比较定价方案')}[key]
+        article=writing.essays[index]
+        selector+=f'<button type="button" aria-expanded="false" aria-controls="file-{key}" aria-label="{tab} · {caption}">{writing.sketch(index)}<span>{caption}</span></button>'
         frames=''
         for i,(role,event,why,action) in enumerate(steps):
             icon=['mountain','mail','check','inbox'][i] if key=='team' else ['inbox','clock','check','locked'][i]
@@ -49,15 +51,16 @@ def render(ext):
                 body=f'<div class="use-case"><strong>{event}</strong><div role="group" aria-label="{role}">{switches}</div><p aria-live="polite">{why}</p></div>'
             frames+=f'<section data-frame="{i}" data-go="{action}"{" hidden" if i else ""}><div class="role-line"><b>{role}</b><small>{i+1} / {len(steps)}</small></div>{body}</section>'
         identity={'team':'山野露营 · 达人推广','agent':'山野露营 · 顾客私信','billing':'从试用到首次订阅'}[key]
-        panels+=f"""<article id="file-{key}"{' hidden' if n else ''}>
+        panels+=f"""<article id="file-{key}" hidden>
         <div class="file-byline"><b>{product}</b><button type="button" class="sequence" aria-pressed="false">自动演示</button></div>
-        <h3>{title}</h3><p>{text}</p>
+        <div class="argument"><h3>{title}</h3><p>{text}</p>
+          <a href="./writing/#{article[0]}"><small>决策随笔</small>{article[2]}</a></div>
         <div class="simulation" data-topic="{key}">
           <div class="scenery"><span>{identity}</span><small>{"脱敏复盘 · 场景示意" if key=="billing" else "模拟体验"}</small></div>
           <div class="scenes" aria-live="polite">{frames}</div>
           <div class="scene-controls"><button type="button" class="back-step" disabled>上一步</button><button type="button" class="go-step"><span>{steps[0][3]}</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
-        </div><p>{outcome}</p>
-        <div class="file-links"><a href="./resume/#cv-{slug}">{more}</a>{ext(ref,evidence)}</div></article>"""
+        </div>
+        <div class="file-links"><a href="./resume/#cv-{slug}">{more}</a>{ext(ref,evidence)}<button type="button" class="collapse-demo">收起演示</button></div></article>"""
     symbols="""<svg class="story-icons" aria-hidden="true"><defs>
      <g id="scene-mountain"><path d="m2 19 7-13 4 7 3-5 6 11zM7 10l2 2 2-2"/></g>
      <g id="scene-mail"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></g>
@@ -67,7 +70,7 @@ def render(ext):
      <g id="scene-clock"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>
      <g id="scene-locked"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></g>
     </defs></svg>"""
-    return f"""<div class="casefile">{symbols}<div class="file-tabs" role="group" aria-label="选择项目经历">{selector}</div><div class="file-body" aria-live="polite">{panels}</div></div>"""
+    return f"""<div class="casefile">{symbols}<div id="letters"><h2>交互演示</h2><a href="./writing/">产品随笔</a></div><div class="file-tabs" role="group" aria-label="选择演示">{selector}</div><div class="file-body" aria-live="polite">{panels}</div></div>"""
 
 def featured_work(view, ext):
     if view == 'gov':

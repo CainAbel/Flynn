@@ -51,7 +51,7 @@
  .sheet-actions :is(button,a){display:grid;place-items:center;min-height:44px;border-radius:9px;font:550 14px var(--font);color:#e0e2e8;background:transparent}
  .sheet-actions .sheet-read{color:#21150e;background:var(--copper)}
  .sheet-actions :active,.sheet-top button:active{filter:brightness(.82)}
- .sheet-actions button:disabled{opacity:.46}
+ .sheet-actions button:disabled{visibility:hidden}
 }
 @media(max-width:365px){
  .highlights span,.highlights small{font-size:10.5px}
@@ -71,7 +71,7 @@
 }
 @media(max-height:620px) and (orientation:portrait){
  #project-sheet{height:96dvh}
- .sheet-scroll .brief strong{display:none}
+ .sheet-scroll .brief strong{font-size:15px;margin-bottom:1px}
  .sheet-top{padding-block:12px 4px}
  #project-sheet .work-detail{padding-top:7px}
  .sheet-actions{padding-block:5px max(6px,env(safe-area-inset-bottom))}
@@ -82,7 +82,8 @@
  #project-sheet .sheet-actions{padding-block:3px max(4px,env(safe-area-inset-bottom))}
  #project-sheet .work-detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
  #project-sheet .case-trail{grid-column:1/-1}
- .sheet-scroll .brief strong{display:none}
+ .sheet-scroll .brief{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 16px}
+ .sheet-scroll .brief strong{font-size:15px;margin:0}
 }
 @media(prefers-reduced-motion:no-preference){
  @keyframes present-page{from{transform:translateY(60px);opacity:.65}to{transform:translateY(0);opacity:1}}

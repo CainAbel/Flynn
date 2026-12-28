@@ -285,6 +285,7 @@ def story(c, n, ext, job=None):
     links=''
     for key,label in c.links:
         dest=destination(key)
+        if primary and dest == primary[0]: continue
         links+=f'<a class="external" href="{dest}">{label}</a>' if dest else ext(key,label)
     sector=field_for(c.id)
     links+=f'<a href="../#field-{sector.key}">领域 · {sector.title}</a>'
@@ -316,7 +317,7 @@ def render(ext, full=True):
         jump=''
         if key=='dealism':
             jump='<div class="chapter-links">'+''.join(f'<a href="#cv-{target}">{label}</a>' for target,label in [
-                ('agent','销售与知识'),('benchmark','评测'),('assistant','商家助手'),('credits','计费与支付'),('instagram','自动化与推广'),('agency','Team'),('studio','AIUGC'),('makmok','MakMok')])+'</div>'
+                ('agent','销售与知识'),('inbox','Inbox'),('benchmark','评测'),('assistant','商家助手'),('credits','计费与支付'),('instagram','自动化与推广'),('agency','Team'),('studio','AIUGC'),('makmok','MakMok')])+'</div>'
         content.append(f'<section id="job-{key}"><div class="job-name">{name}</div><div class="job-body"><h3>{short}</h3><p class="job-lead">{lead}</p>{jump}{articles}</div></section>')
     content.append('<div class="school"><time>2014.09 – 2018.06</time><strong>重庆邮电大学</strong><span>信息管理与信息系统 · 本科</span></div>')
     content.append('<section id="creative"><h2>个人创作与独立项目</h2>'+''.join(story(c,n+i,ext) for i,c in enumerate(work['creative'],1))+'</section>')

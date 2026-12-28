@@ -1,7 +1,7 @@
 // The drawn bylines respond like stretched strings. No background animation.
 (() => {
   const calm=matchMedia('(prefers-reduced-motion: reduce)');
-  for(const link of document.querySelectorAll('#letters a')){
+  for(const link of document.querySelectorAll('.file-tabs button')){
     const drawing=link.querySelector('.weave'),lines=[...drawing.children];
     let position=0,target=0,raf=0;
     function frame(){

@@ -4,7 +4,7 @@
 
 [完整履历](https://flynn-works.pages.dev/resume/) 按七段经历整理 25 个工作案例和 3 项个人实践。先看结果，展开查看业务背景、个人决策、改写的场景或实测案例、脱敏数据与复盘。单个案例可复制链接，打印自动展开全部内容。
 
-[首页](https://flynn-works.pages.dev/) 可按能力追到项目结果和职业经历。可以浏览[个人账号](https://flynn-works.pages.dev/#channel)，体验个人项目 [minip](https://flynn-works.pages.dev/#minip) 的矩阵账号与代发布排期演示，或单独分享[独立交付](https://flynn-works.pages.dev/#file-team)、[评测取舍](https://flynn-works.pages.dev/#file-agent)和[商业化](https://flynn-works.pages.dev/#file-billing)。浏览者可以[对照客服转接策略](https://flynn-works.pages.dev/product/#case6)、[运行老客跟进测试](https://flynn-works.pages.dev/product/#agent)，体验评论转私信、团队接入和支付状态，观看 11 支 Code to Video 样片，也可以从项目旁的链接找到产品官网和公开报道。虚构情境与脱敏复盘分别标注。
+[首页](https://flynn-works.pages.dev/) 先展示职责和三项结果，可从[时间线](https://flynn-works.pages.dev/#path)展开七段任职。五个 Dealism 项目共用[交互演示](https://flynn-works.pages.dev/#notes)，每个场景都附有决策随笔和对应案例。可以浏览[个人账号](https://flynn-works.pages.dev/#channel)，体验个人项目 [minip](https://flynn-works.pages.dev/#minip) 的矩阵账号与代发布排期演示，或单独分享[独立交付](https://flynn-works.pages.dev/#file-team)、[评测取舍](https://flynn-works.pages.dev/#file-agent)和[商业化](https://flynn-works.pages.dev/#file-billing)。浏览者可以[对照客服转接策略](https://flynn-works.pages.dev/product/#case6)、[运行老客跟进测试](https://flynn-works.pages.dev/product/#agent)，体验评论转私信、团队接入和支付状态，观看 11 支 Code to Video 样片，也可以从项目旁的链接找到产品官网和公开报道。虚构情境与脱敏复盘分别标注。
 
 按阅读方向分享 [AI 产品精选](https://flynn-works.pages.dev/ai/)、[独立开发精选](https://flynn-works.pages.dev/indie/) 或 [创作精选](https://flynn-works.pages.dev/creator/)。每组含三篇，首页与完整履历保留全部项目。站内搜索只读取静态索引。[我的八年](https://flynn-works.pages.dev/#path) 可以拖动时间线，也能单独分享其中一段。[产品随笔](https://flynn-works.pages.dev/writing/) 支持切换数据对照组。分享链接只接受预设的章节、对照、图表或 minip 步骤。默认播放进度只保留在当前标签页，也可以主动分享[某个镜头](https://flynn-works.pages.dev/video/?shot=24#film-key)。
 

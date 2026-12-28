@@ -12,7 +12,7 @@
   const sections=[...document.querySelectorAll('main section[id],main article[id],#skills,#walkthrough,#supervision,#union,#membership')];
   const small=matchMedia('(max-width:760px)');
   const chapters=[...library.querySelectorAll('.library-chapter')];
-  const context={path:'我的八年',letters:'产品随笔',skills:'通用能力',industries:'业务领域',projects:'代表项目',films:'短片放映室',notes:'决策手记',channel:'个人账号',minip:'minip',about:'职业经历'};
+  const context={path:'我的八年',letters:'产品随笔',skills:'通用能力',industries:'业务领域',projects:'代表项目',films:'短片放映室',notes:'交互演示',channel:'个人账号',minip:'minip',about:'职业经历'};
   function locationKey(){
     if(view==='writing')return document.querySelector('.essay:not([hidden])')?.id||'';
     if(document.body.classList.contains('trail')){
@@ -23,6 +23,7 @@
       if(selected?.matches('.trail-case') && selected.querySelector('details[open]') &&
          box.top<innerHeight-50 && box.bottom>70)return selected.id;
     }
+    if(home && scrollY>32 && scrollY+innerHeight>=document.documentElement.scrollHeight-2 && document.getElementById('industries').getBoundingClientRect().top<innerHeight*.72)return 'industries';
     if(home&&scrollY<32&&!['#skills','#industries'].includes(location.hash))return '';
     const line=Math.min(240,innerHeight*.38);
     const visible=sections.filter(el=>{
@@ -57,7 +58,7 @@
     }
     if(!current)return '';
     if(home && current.id==='channel')return 'channel-'+document.querySelector('.oh-tabs [aria-pressed=true]').getAttribute('aria-controls').slice(3);
-    if(home && current.id==='notes')return current.querySelector('article:not([hidden])').id;
+    if(home && current.id==='notes')return current.querySelector('article:not([hidden])')?.id||'notes';
     return current.id;
   }
   // The share URL contains only public case identifiers and selected, predefined views.
@@ -98,7 +99,7 @@
     raf=0;
     if(!home)return;
     const key=locationKey();
-    const label=key.startsWith('work-')?'产品项目':key.startsWith('file-')?'决策手记':key.startsWith('channel-')?'个人账号':context[key]||'左逸飞';
+    const label=key.startsWith('work-')?'产品项目':key.startsWith('file-')?'交互演示':key.startsWith('channel-')?'个人账号':context[key]||'左逸飞';
     if(crumb.textContent!==label)crumb.textContent=label;
     bar.style.setProperty('--read',Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)));
   }

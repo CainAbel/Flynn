@@ -57,10 +57,11 @@ def card(i,t):
     <span class="poster"><img src="./media/films/{k}.jpg" loading="lazy" width="504" height="896" alt="" /><i><svg><use href="#play"/></svg></i><time>{dur}</time></span>
     <strong>{title}</strong><small>{style} · {lang}</small></button>'''
 gallery=f'''<section id="films" class="films"><div class="wrap">
-{heading('MAKMOK　/　CODE TO VIDEO','用代码拍短片','11 支样片，三种语言。点击海报，直接观看有声版。')}
-<p class="filmdesc">我为 MakMok 提供 Code to Video 样片和配套制作工作流。以多语种版本为例，我保留角色动作和镜头，替换配音，再按语速调整字幕和镜头时长。</p><div class="refs"><a href="../resume/#cv-makmok">看镜头与工作流拆解</a><a href="../resume/#cv-studio">另看 AIUGC 开发</a></div>
+<div class="film-intro" id="screen"><div><small class="caption">MAKMOK　/　CODE TO VIDEO</small><h1>短片放映室</h1></div>
+<p>我为 MakMok 制作了这 {len(films)} 支样片和配套工作流。换一种语言时，我会按新台词的节奏重排动作、镜头和字幕。<a href="../resume/#cv-makmok">看制作过程</a></p></div>
 <div class="filters" aria-label="按画风筛选">{''.join(f'<button aria-pressed="{str(i==0).lower()}">{label}</button>' for i,label in enumerate(['全部','动态漫画','三维模拟','二维卡通','低多边形','三维叙事']))}</div>
 <div class="shelf">{''.join(card(i,t) for i,t in enumerate(films))}</div>
+<div class="more-works"><a href="../resume/#cv-studio">AIUGC · 多语种制作工具</a><a id="channel" href="../#channel">我的个人账号与作品</a></div>
 </div></section>
 <dialog id="cinema" aria-labelledby="film-title"><div class="cinema-frame">
 <video id="film-player" playsinline controls preload="none"></video>
@@ -78,7 +79,7 @@ gov=f'''<section id="gov" class="wrap public-work">
 <div class="government-row" id="union"><h3>浙江数字工会</h3><p>我把组织归属和审批权限分开设计，支持浙里办、浙政钉双端发布，主持全省培训。浙江省总工会与鄂州市总工会的系统均已移交投用。在微信中搜索「浙江数字工会」可查看小程序。</p><div class="refs"><a href="../resume/#cv-permissions">看权限设计</a><a href="../resume/#cv-delivery">看两地交付</a>{ext('unionrelease','双端发布记录')}{ext('unionflow','入会与转会流程')}{ext('union','省总工会案例')}{ext('zjapp','小程序入口说明')}</div></div>
 {union_demo.render()}
 </section>'''
-sections={'projects':projects,'build':build,'films':gallery,'gov':gov,'channel':(src/'accounts.html').read_text()}
+sections={'projects':projects,'build':build,'films':gallery,'gov':gov}
 player=(src/'player.html').read_text()
 review=(src/'review.html').read_text()
 icon='''<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
@@ -89,9 +90,9 @@ icon='''<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" hei
 routes={
 'product':('AI 产品','AI 产品经理 · 出海 SaaS','Dealism 的五个产品场景','我在 Dealism 负责销售 Agent、自动化和商业化，让商家把社媒问价变成可跟进的线索，并独立开发营销机构版 Team。','看决策复盘','projects'),
 'build':('独立开发','独立产品负责人','从达人接入到品牌复盘','我独立设计、开发并推广 Dealism Team。UGC 营销机构可以一次配置多个达人账号，保留各自的话术，再用内容表现向品牌解释下次该投什么。','体验活动交付','build'),
-'video':('内容创作','AI 内容产品经理','用代码讲故事','我为 MakMok 提供 Code to Video 样片和配套制作工作流。这里收录了 11 支样片。另有我开发的 AIUGC 数字人工具介绍，以及我的三个个人账号、B 站代表作与小红书复盘。','播放样片','films channel'),
+'video':('短片放映室','Code to Video','MakMok 样片','我为 MakMok 提供 Code to Video 样片和制作工作流。按画风挑选短片，观看英语、西班牙语和葡萄牙语版本。','','films'),
 'gov':('政企项目','政企产品经理','从文件审查到省级交付','在数字浙江和工福科技，我把一线人员使用的审查指引、组织权限和审批规则做进系统，负责业务汇报、试用反馈和培训交付。','看政企案例','gov')}
-(out/'index.html').write_text(studio.render(host, icon, player, gallery, films, card, cover.render(ext)))
+(out/'index.html').write_text(studio.render(host, icon, player, gallery, films, cover.render(ext)))
 for route,(label,role,tagline,about,cta,order) in routes.items():
     view=route
     seq=order.split()
@@ -106,19 +107,20 @@ for route,(label,role,tagline,about,cta,order) in routes.items():
         return f'../{folder}/#{target}'
     focus={
         'build':[('build','独立开发','从达人授权到品牌复盘'),('cv-agency','实际使用','约 56% 同一规则跨周运行，含代建和测试账号'),('cv-attribution','商业验证','规则跨周运行，能证明机构付费吗？')],
-        'video':[('films','11 支样片','5 种画风，3 种语言'),('cv-studio','AIUGC 工具','数字人制作与多语种预览'),('channel','个人账号','小红书 30 天曝光超 70 万')],
         'gov':[('gov','智能审查','将文件疑点和原始依据关联'),('supervision','法治监督','从问题线索到全省培训'),('union','数字工会','如何设计跨层级的审批权限')]
     }.get(view,[])
     proof=''.join(f'<a href="{destination(target)}"><small>0{i}</small><b>{name}</b><span>{desc}</span></a>' for i,(target,name,desc) in enumerate(focus,1))
     if route=='product':
         proof=(src/'showcase.html').read_text()+'<p id="module-lead">选择上方项目，体验关键操作。</p><div id="module-outcome" aria-live="polite"></div><a href="'+base+'resume/#cv-agent" id="module-detail">读项目详情</a><a id="module-evidence" href="'+links["onca"]+'" target="_blank" rel="noopener noreferrer">官方产品页</a>'
         proof+='<span hidden>'+''.join(f'<i id="module-{m}"></i>' for m in ['agent','inbox','billing','automation','team'])+'</span>'
-    viewer='<link rel="stylesheet" href="../phone.css"/><script defer src="../phone.js"></script><link rel="stylesheet" href="../film-touch.css"/><script defer src="../film-touch.js"></script>' if view=='video' else ''
+    viewer='<link rel="stylesheet" href="../phone.css"/><link rel="stylesheet" href="../film-touch.css"/><script defer src="../film-touch.js"></script>' if view=='video' else ''
     picture = host+('media/reel.jpg' if view=='video' else 'media/flynn.jpg')
     feature=cover.featured_work(view,ext) if view in ('gov','build') else player
     hero=f'''<div class="wrap hero"><div class="lead"><div class="eyebrow"><i></i>Flynn 左逸飞　/　作品</div>
 <h1>{label}</h1><h2>{tagline}</h2><p data-bio>{about}</p><div class="{"project-selector" if view=="product" else "focus"}">{proof}</div><div class="ctas"><a class="solid" href="#{'walkthrough' if view=='build' else seq[0]}">{cta}</a>{action}</div></div>
 {review + '<div id="module-stage" hidden></div>' if view == 'product' else feature}</div>'''
+    if view=='video':
+        hero=''
     html=f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>{title}</title><meta name="description" content="{about}"/>
@@ -126,9 +128,9 @@ for route,(label,role,tagline,about,cta,order) in routes.items():
 <meta property="og:type" content="website"/><meta property="og:url" content="{pageurl}"/><meta property="og:image" content="{picture}"/>
 <meta name="theme-color" content="#0c0d0f"/><meta name="referrer" content="no-referrer"/>
 <link rel="icon" href="{base}mark.svg"/><link rel="stylesheet" href="{base}style.css"/><link rel="stylesheet" href="{base}portfolio.css"/><link rel="stylesheet" href="{base}cv.css"/><link rel="stylesheet" href="{base}review.css"/>
-<link rel="stylesheet" href="{base}showcase.css"/><link rel="stylesheet" href="{base}cover.css"/><link rel="stylesheet" href="{base}interaction.css"/><link rel="stylesheet" href="{base}signal.css"/><link rel="stylesheet" href="{base}reel.css"/>
+<link rel="stylesheet" href="{base}showcase.css"/><link rel="stylesheet" href="{base}cover.css"/><link rel="stylesheet" href="{base}interaction.css"/><link rel="stylesheet" href="{base}signal.css"/>
 <script defer src="{base}reader.js"></script><script defer src="{base}vendor/anime.min.js"></script><script defer src="{base}showcase.js"></script><script defer src="{base}app.js"></script><script defer src="{base}review.js"></script>
-<script defer src="{base}interaction.js"></script><script defer src="{base}reel.js"></script>{viewer}<link rel="stylesheet" href="../edition.css"/><script defer src="../edition.js"></script><link rel="stylesheet" href="../finder.css"/><script defer src="../finder.js"></script><link rel="stylesheet" href="../navigation.css"/></head>
+<script defer src="{base}interaction.js"></script>{viewer}<link rel="stylesheet" href="../edition.css"/><script defer src="../edition.js"></script><link rel="stylesheet" href="../finder.css"/><script defer src="../finder.js"></script><link rel="stylesheet" href="../navigation.css"/></head>
 <body data-view="{view}" data-base="{base}" data-url="{pageurl}">{icon}
 {navigation.header(view)}
 <div class="intro signal" id="home">{hero}</div>
@@ -140,6 +142,7 @@ for route,(label,role,tagline,about,cta,order) in routes.items():
     if view=='gov':
         html=html.replace('</head>','<link rel="stylesheet" href="../union-demo.css"/><script defer src="../union-demo.js"></script></head>')
     if view=='video':
+        html=html.replace('<div class="intro signal" id="home"></div>','<div id="home"></div>')
         html=html.replace('</head>','<link rel="stylesheet" href="../cuts.css"/><script defer src="../cuts.js"></script></head>')
     page=out/route/'index.html'
     page.parent.mkdir(exist_ok=True)
@@ -156,19 +159,14 @@ page.write_text(f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8
 <link rel="icon" href="../mark.svg"/><link rel="stylesheet" href="../style.css"/><link rel="stylesheet" href="../portfolio.css"/><link rel="stylesheet" href="../cv.css"/><link rel="stylesheet" href="../review.css"/>
 <link rel="stylesheet" href="../showcase.css"/><link rel="stylesheet" href="../archive.css"/><script defer src="../reader.js"></script><script defer src="../cv.js"></script><link rel="stylesheet" href="../edition.css"/><script defer src="../edition.js"></script><link rel="stylesheet" href="../finder.css"/><script defer src="../finder.js"></script><link rel="stylesheet" href="../navigation.css"/></head>
 <body class="cvpage" data-base="../" data-url="{host}resume/">{navigation.header('resume')}<div class="intro" id="home">
-<div class="wrap cvhero"><small class="caption">项目档案　 /　杭州　 /　7 段经历　·　25 个工作案例</small>
+<div class="wrap cvhero"><small class="caption">杭州　/　2018 至今　/　7 段工作经历</small>
 <h1>Flynn <em>左逸飞</em></h1><h2>AI 产品经理 · 出海 SaaS 与独立开发</h2>
-<p>我负责 Dealism 销售 Agent、自动化和商业化的产品设计，独立开发并推广 Team 版。做增长时，我关心客户付费后还会不会回来。做政务 AI 时，我开始逐项验证模型的判断。这两件事都影响了我做销售 Agent 的方式。</p>
-<div class="cvproof projects-five">
-<a href="#cv-benchmark"><b>Agent 评测</b><strong>约 60% 至 78%</strong><span>客服离线通过率</span></a>
-<a href="#cv-inbox"><b>Inbox</b><strong>约 14% 至 20%</strong><span>注册当日激活率</span></a>
-<a href="#cv-credits"><b>商业化</b><strong>首订约 0.5% 持平</strong><span>单渠道月付首次续扣约 50% 至 52%</span></a>
-<a href="#cv-instagram"><b>Automation</b><strong>提高约 14 个百分点</strong><span>新注册账号首周跑通 Instagram 的比例</span></a>
-<a href="#cv-agency"><b>Team</b><strong>约 56%</strong><span>同一规则跨周运行，含代建和测试账号</span></a></div>
-{trails.links()}
-<div class="read-note"><a href="../#path">看八年工作里的四个转折</a>　数据已取整，点开项目可查看样本范围与对照条件。</div>
-<div class="ability-paths"><b>通用能力</b>{''.join(f'<a href="../#skill-{r.key}">{r.title}</a>' for r in abilities.paths)}</div>
-<div class="ability-paths"><b>业务能力</b>{''.join(f'<a href="../#field-{r.key}">{r.title}</a>' for r in abilities.sectors)}</div>
+<p>在 Dealism，我负责销售 Agent、自动化和计费。做教育 SaaS 时，我学会追踪用户的首次使用。做政务 AI 时，我学会逐项验收模型的判断。</p>
+<a class="arc-jump" href="../#path"><img src="../mark.svg" width="106" height="106" alt=""/>八年里的四个转折</a>
+<div class="cvproof career-arc" role="navigation" aria-label="从教务、政务 AI 到出海 SaaS 的三个案例">
+<a href="#cv-schools"><b>有赞教育</b><strong>售课后，机构排课了吗？</strong><span>美育机构教务激活率相对提升约 12%</span></a>
+<a href="#cv-review-ai"><b>数字浙江</b><strong>哪些法规审查项可以交给 AI？</strong><span>一期达标事项的审查精准率约 70%</span></a>
+<a href="#cv-instagram"><b>Dealism</b><strong>授权后，店主跑通规则了吗？</strong><span>Instagram 首周激活率提高约 14 个百分点</span></a></div>
 </div></div>
 <main id="directory" class="wrap cvgrid"><aside><div class="cvindex"><span class="caption">INDEX　/　履历目录</span>{toc}<a href="#creative"><time>＋</time>个人作品</a><button id="print-cv">打印履历</button><a href="#home">回到顶部</a></div></aside>
 <div class="cvmain"><div class="archive-bar"><div><b>项目经历</b><span>25 个工作案例 · 3 项个人实践</span></div><button id="expand-all" aria-expanded="false">全部展开 ＋</button></div>{career.render(ext, True)}

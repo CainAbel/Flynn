@@ -67,10 +67,21 @@
       e.preventDefault(); openLink();
     }
   });
-  openLink(); sync();
+  sync();
   const anchors = [...document.querySelectorAll('.cvindex a:not([href="#home"])')];
+  const launch = document.querySelector('.reader a[href="#directory"]');
+  const jobLabels = new Map(anchors.map(a => [a.hash,a.lastChild.textContent]));
+  let previousJob;
   const current = () => {
     const active = anchors.filter(a => document.querySelector(a.hash).getBoundingClientRect().top < innerHeight / 3).at(-1);
+    if (active === previousJob) return;
+    previousJob = active;
+    const label = jobLabels.get(active?.hash);
+    const text = label || '职业经历';
+    if (launch && launch.textContent !== text) {
+      launch.textContent = text;
+      launch.setAttribute('aria-label',label ? '履历目录，当前为' + label : '履历目录');
+    }
     for (const a of anchors) {
       if (a === active) a.setAttribute('aria-current','location');
       else a.removeAttribute('aria-current');
@@ -80,8 +91,7 @@
   current();
 
   document.addEventListener('DOMContentLoaded', () => {
-    const launch = document.querySelector('.reader a[href="#directory"]');
-    if (!launch || !window.HTMLDialogElement?.prototype.showModal) return;
+    if (!launch || !window.HTMLDialogElement?.prototype.showModal) return openLink();
     const records = all.map(item => item.closest('article'));
     const sheet = document.createElement('dialog');
     sheet.id = 'cv-map';
@@ -92,16 +102,7 @@
       <h3>工作经历与个人作品</h3><div class="map-jobs"></div><a href="#home">回到履历开头</a></div>`;
     const subjects = sheet.querySelector('.map-topics');
     const jobs = sheet.querySelector('.map-jobs');
-    const chapters = document.querySelector('.chapter-links');
-    for (const entry of document.querySelectorAll('#job-dealism .record')) {
-      const path = `[href="#${entry.id}"]`;
-      const source = chapters?.querySelector(path) || document.querySelector('.cvproof ' + path + ' b');
-      if (!source) continue;
-      const link = document.createElement('a');
-      link.href = '#' + entry.id;
-      link.textContent = source.textContent;
-      subjects.append(link);
-    }
+    document.querySelectorAll('#job-dealism .chapter-links a').forEach(a => subjects.append(a.cloneNode(true)));
     anchors.forEach(a => jobs.append(a.cloneNode(true)));
     const close = () => sheet.close();
     sheet.querySelector('button').onclick = close;
@@ -121,7 +122,7 @@
       const item = e.currentTarget.closest('.record') || visibleRecord();
       const section = item ? '#' + item.closest('section').id : anchors.find(x=>x.hasAttribute('aria-current'))?.hash;
       const topic = item?.closest('#job-dealism') && [...subjects.children]
-        .filter(a => document.querySelector(a.hash).offsetTop <= item.offsetTop).at(-1);
+        .filter(a => records.indexOf(document.querySelector(a.hash)) <= records.indexOf(item)).at(-1);
       for (const a of sheet.querySelectorAll('a')) {
         if (a === topic || a.hash === section) a.setAttribute('aria-current','location');
         else a.removeAttribute('aria-current');
@@ -138,7 +139,16 @@
       }
       launch.setAttribute('aria-haspopup','dialog');
       if (sheet.isConnected) return;
+      // Replace the two inline indices on phones only after the compact directory is ready.
       document.body.append(sheet);
+      document.body.classList.add('cv-browse');
+      const jump = document.createElement('button');
+      jump.type = 'button';
+      jump.className = 'browse-jobs';
+      jump.textContent = '按经历查找';
+      jump.setAttribute('aria-haspopup','dialog');
+      jump.onclick = browse;
+      toggle.before(jump);
       records.forEach((record,i) => {
         const next = records[i+1];
         const end = document.createElement('div');
@@ -147,11 +157,18 @@
         end.querySelector('button').onclick = browse;
         const a = end.querySelector('a');
         a.href = next ? '#' + next.id : '#home';
-        a.textContent = next ? '下一篇　' + next.querySelector('.field').lastChild.textContent : '回到履历开头';
+        if (next) {
+          const mirror = record.querySelector('.refs a[href="#' + next.id + '"]');
+          if (mirror) mirror.classList.add('also-next');
+          const section = next.closest('section');
+          const prefix = section === record.closest('section') ? '下一篇' : jobLabels.get('#' + section.id);
+          a.textContent = prefix + '　' + (mirror?.textContent || next.querySelector('.field').lastChild.textContent);
+        } else a.textContent = '回到履历开头';
         record.querySelector('.detail-body').append(end);
       });
     };
     mount();
+    openLink(); current();
     compact.addEventListener('change',mount);
     window.addEventListener('popstate', () => { if (sheet.open) close(); });
     document.addEventListener('click', e => {

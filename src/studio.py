@@ -6,19 +6,9 @@ import skill_evidence
 import career
 import screening
 import navigation
-import writing
 import thread
-import trails
 
 from spotlight import listing
-
-def notes(cases):
-    data=[
-        ('team','一套规则，<br>怎么交给多个达人？','我把品牌配置分发成独立副本。默认先让达人核对帖子和话术，也支持运营确认范围后直接启用。下发成功且观察满两周的接收账号中，约 56% 两周都跑通同一规则，约 48% 至少运行了 7 天。Team 含代建和测试账号。','agency','查看规则复用'),
-        ('agent','顾客问价，<br>AI 该在哪一步停下？','和强化转接版相比，调整版商品问答通过率从约 13% 升至 80%，应转人工命中率却从约 96% 降至 85%。我会把投诉、退款和明确要求人工的场景单独复测。','benchmark','对照三个版本'),
-        ('billing','涨价后付费回落，<br>我先查了试用记录','一周抽样里，约七成用完额度的账号没有打开过付费页。有的商家光是导入历史消息就会用完额度。我测算了基础接待、分析与跟进的成本，提出单卖基础接待，最终保留订阅周期，按任务计量。','credits','核对首订与续费')]
-    left=''.join(f'<div data-note="{k}"{"" if n==0 else " hidden"}><h2>{heading}</h2><p>{body}</p><a href="./resume/#cv-{slug}">{label}</a></div>' for n,(k,heading,body,slug,label) in enumerate(data))
-    return f'<section id="notes"><div class="frame notes"><div class="margin-note"><small>DEALISM　/　决策手记</small>{left}</div>{cases}</div></section>'
 
 def about():
     past=[
@@ -33,24 +23,19 @@ def about():
         cases={c.id for c in career.work[key]}
         return ' '.join(p.key for p in abilities.paths if p.cases & cases)
     jobs=''.join(f'<a data-career="{signature(key)}" href="./resume/#job-{key}"><time>{date}</time><strong>{name}</strong><span>{scope}</span></a>' for (key,date,*_), (name,scope) in zip(career.jobs,past))
-    return f"""<section class="frame block" id="about">
-    <div class="partition"><b>经历</b><a href="./resume/">完整履历与作品</a></div>
-    <div class="bio"><div class="bio-letter">
-      <div class="bio-byline"><h2>Flynn<span>.</span></h2><h3>左逸飞 · 杭州</h3></div>
-      <p class="bio-question">最后一步，谁来拍板？</p>
-      <p>做<a href="./gov/#membership">数字工会</a>时，我把查看权和审批权分开。到了 Dealism，我把同样的思路用在消息上。店员接手后，AI 可以继续拟稿，<a href="./product/#module-inbox">下一句发不发</a>，由店员决定。</p>
-      <p>运营<a href="#channel">自己的账号</a>时，我又遇到一个选择。观众想持续追的内容，该做成主号的一个栏目，还是值得单开一个号？我把这个判断放在了 <a href="#minip">minip</a> 的第一步。等账号定下来，再选制作工作流。</p>
-      <small>我用 Figma 画交互，用 SQL 查使用路径，和 Codex、Claude 一起写代码。做短片时，我用 Blender、Remotion 和 FFmpeg 处理镜头与声音。</small>
-      <a class="earlier" href="./journey/">五段过往经历，怎样影响我做 AI 产品</a>
-    </div>
-    <div class="years">{jobs}</div></div></section>"""
+    return f"""<section id="about" class="frame" aria-label="七段任职经历" hidden>
+    <div class="tenure"><h2>任职时间与项目</h2><a href="./resume/">完整履历</a>
+       <button type="button" aria-label="收起任职经历">收起</button></div>
+    <div class="years">{jobs}</div>
+    <div class="toolkit"><p>我用 Figma 设计交互，SQL 分析使用路径，和 Codex、Claude 一起写代码。短片制作常用 Blender、Remotion 和 FFmpeg。</p>
+    <a class="earlier" href="./journey/">早期五段工作怎样影响了我做 AI 产品</a></div></section>"""
 
-def render(host, icon, deck, gallery, films, card, cases):
+def render(host, icon, deck, gallery, films, cases):
     bio = '我是 Flynn，做海外 AI 销售产品，独立设计、开发和推广 Dealism Team。这里有产品决策、使用结果、独立项目和短片作品。'
     cinema=gallery[gallery.index('<dialog'):]
     side=(Path(__file__).parent/'offhours.html').read_text()
-    css=''.join(f'<link rel="stylesheet" href="./{f}.css"/>' for f in ['style','portfolio','cover','abilities','phone','studio','screening','offhours','terminal','finder','companion','pocket','lens','navigation','skill-evidence','composition','case-flow','biography','minip','personal','thread','film-arc'])
-    js=''.join(f'<script defer src="./{f}.js"></script>' for f in ['reader','vendor/anime.min','app','studio','abilities','phone','screening','offhours','cover','scope','finder','companion','lens','pocket','skill-evidence','composition','minip','personal','thread','film-arc'])
+    css=''.join(f'<link rel="stylesheet" href="./{f}.css"/>' for f in ['style','portfolio','cover','abilities','phone','studio','screening','offhours','terminal','finder','pocket','lens','navigation','skill-evidence','composition','case-flow','biography','minip','personal','thread','film-arc','reading'])
+    js=''.join(f'<script defer src="./{f}.js"></script>' for f in ['reader','vendor/anime.min','app','studio','abilities','phone','screening','offhours','cover','scope','finder','lens','pocket','skill-evidence','composition','minip','personal','thread','film-arc'])
     return f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
@@ -66,24 +51,21 @@ def render(host, icon, deck, gallery, films, card, cases):
 <div class="signature"><h1>Flynn</h1>
 <h2>AI 产品经理 <i>/</i> 独立开发者</h2></div>
 <div class="intro-copy">
-<p>我做了 <a href="#path">8 年产品</a>。在 <a data-axis="ai" href="./product/">Dealism</a>，我负责销售 Agent 和<a data-axis="business" href="#work-billing">商业化</a>。为让营销机构能同时管理多位达人，我独立设计、开发并推广了 <a data-axis="build" href="#work-team">Team 版</a>。</p>
-<p>我也运营<a data-axis="growth" href="#channel">三个内容账号</a>，正在独立开发 <a class="building" data-axis="build" href="#minip"><i aria-hidden="true"></i>minip</a>，帮创作者从一个 IP 主号规划矩阵、制作内容和排期。</p>
+<p><a href="#path">8 年产品经验</a>。我负责 Dealism 的销售 Agent 和<a data-axis="business" href="#work-billing">商业化</a>，独立开发并推广机构版 <a data-axis="build" href="#work-team">Team</a>。</p>
 </div>
-<div class="highlights" role="group" aria-label="重点成果">
-<a href="#work-agent" data-axis="ai"><strong>78%</strong><span>客服离线通过率<small>Agent 原版约 60%</small></span></a>
-<a href="#work-automation" data-axis="growth"><strong>+14<em>个百分点</em></strong><span>首周激活率<small>Instagram 新客</small></span></a>
-<a href="#work-team" data-axis="build"><strong>56%</strong><span>Team 跨周复用<small>含代建和测试账号</small></span></a>
+<div class="highlights" role="group" aria-label="Dealism 三项结果，数据取整，点开可查看对照">
+<a href="#work-agent" data-axis="ai"><strong>78%</strong><span>客服离线通过率<small>原版约 60%</small></span></a>
+<a href="#work-automation" data-axis="growth"><strong>+14<em>个百分点</em></strong><span>新客首周激活<small>IG · 11 月比 9 月</small></span></a>
+<a href="#work-team" data-axis="build"><strong>56%</strong><span>Team 跨周复用<small>含代建及测试</small></span></a>
 </div>
-<div class="enter"><a href="./ai/">AI 产品精选</a><a href="./resume/">完整经历</a><a class="fan" href="#films" aria-label="看我为 MakMok 做的 11 支短片"><i aria-hidden="true"><img alt="" src="./media/loops/station.jpg"><img alt="" src="./media/loops/key.jpg"><img alt="" src="./media/loops/bus.jpg"></i>看短片</a></div>
+<div class="enter"><a href="#projects">代表项目</a><a href="./resume/">完整履历</a><a href="#films">短片</a><a class="building" href="#minip"><i aria-hidden="true"></i>minip</a></div>
 </div>{composition.figure()}</section>
 {abilities.reader(career.work)}
-{thread.render()}
-{listing()}<div class="frame by-topic">{trails.links('./')}</div>
-{writing.shelf()}
-{skill_evidence.render()}{notes(cases)}
-{screening.home(films,card,deck)}{cinema}
+{thread.render()}{about()}
+{listing(cases)}
+{screening.home(films,deck)}{cinema}
 {side}
-{about()}
+{skill_evidence.render()}
 </main>
 <footer class="frame colophon"><a href="#home">Flynn</a><a href="https://github.com/CainAbel/Flynn" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#home">回到顶部</a></footer>
 <div id="announce" role="status" hidden></div></body></html>"""

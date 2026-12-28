@@ -15,9 +15,9 @@
      <button type="button" class="sheet-close" aria-label="关闭项目" autofocus>×</button>
     </div>
     <div class="sheet-scroll" tabindex="0"><div class="brief"><strong></strong><span></span></div><div class="work-detail"></div></div>
-    <div class="sheet-actions"><button type="button" class="previous">上一篇</button>
+    <div class="sheet-actions"><button type="button" class="previous">上个项目</button>
      <a class="sheet-read" href="./resume/">阅读详版</a>
-     <button type="button" class="following">下一篇</button></div>`;
+     <button type="button" class="following">下个项目</button></div>`;
   document.body.append(sheet);
   const find=s=>sheet.querySelector(s);
   const scroller=find('.sheet-scroll');
@@ -62,6 +62,35 @@
     if(calm.matches || !distance)return;
     node.animate([{opacity:.2,transform:'translateX('+distance+'px)'},{opacity:1,transform:'none'}],{duration,easing:ease});
   }
+  // A detail page may evict this document from the phone's back/forward cache.
+  // Save reading positions on this entry only. Shared links still start clean.
+  function remember(){
+    positions.set(current,scroller.scrollTop);
+    const visit={project:entries[current].id,origin,rows:entries.map((entry,i)=>({
+      id:entry.id,top:positions.get(i),choice:readings.get(i),
+      compare:!!entry.querySelector('.trace [aria-checked="true"]')
+    })).filter(row=>row.top || row.choice || row.compare)};
+    history.replaceState({...history.state,visit},'');
+  }
+  function resume(i){
+    const visit=history.state?.visit;
+    if(visit?.project!==entries[i].id)return;
+    origin=visit.origin;
+    for(const row of visit.rows){
+      const n=idx('#'+row.id);
+      if(n<0)continue;
+      if(row.top)positions.set(n,row.top);
+      if(row.choice)readings.set(n,row.choice);
+      if(row.compare)entries[n].querySelector('.trace [aria-checked="false"]')?.click();
+    }
+  }
+  // The related list should offer other paths, including the original case
+  // when a different decision has taken its place in the sticky action.
+  function alternatives(evidence){
+    for(const a of content.querySelectorAll('.case-trail a')){
+      a.hidden=a.href===action.href || a.href===evidence?.href;
+    }
+  }
   // After a decision is selected, the persistent action opens that exact record.
   sheet.addEventListener('click',e=>{
     const button=e.target.closest('[data-facet]');
@@ -72,8 +101,7 @@
     readings.set(current,key);
     action.href=evidence.href;
     action.textContent='看'+evidence.textContent;
-    const ref=find('.case-trail a[href*="resume/#cv-"]');
-    if(ref)ref.hidden=false;
+    alternatives(evidence);
     if(!e.detail)return;
     glide(action,5,170);
     // On short phones the reader can tap a choice while its answer is still
@@ -107,7 +135,7 @@
     const more=find('.case-trail a[href*="resume/#cv-"]');
     action.href=more?.href||'./resume/';
     action.textContent=label;
-    if(more)more.hidden=true;
+    alternatives(find('[data-reading]:not([hidden]) a'));
     neighbor('.previous',i-1);
     neighbor('.following',i+1);
     find('.facet-line')?.remove();
@@ -176,6 +204,7 @@
   function route(){
     const i=idx(location.hash);
     if(i<0||!small.matches){hide();return}
+    if(!sheet.open)resume(i);
     if(!sheet.open||i!==current)change(i);
   }
   document.addEventListener('click',e=>{
@@ -183,6 +212,8 @@
     const target=e.target.closest('.work-item summary, a[href]');
     if(!target)return;
     if(sheet.contains(target)){
+      if(target.origin!==location.origin || target.target==='_blank')return;
+      remember();
       if(target.pathname===location.pathname && target.hash) hide();
       return;
     }
@@ -216,6 +247,7 @@
     if(e.clientY<box.top || e.clientX<box.left || e.clientX>box.right)leave();
   });
   sheet.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||e.defaultPrevented)return;
     if(e.key==='ArrowLeft')step(-1);
     if(e.key==='ArrowRight')step(1);
   });
@@ -297,5 +329,9 @@
   addEventListener('hashchange',route);
   addEventListener('pageshow',route);
   addEventListener('popstate',route);
-  route();
+  // A restored decision also needs the glyph and evidence listeners installed
+  // by composition.js, which follows this deferred script.
+  if(history.state?.visit && document.readyState!=='complete')
+    document.addEventListener('DOMContentLoaded',route,{once:true});
+  else route();
 })();
