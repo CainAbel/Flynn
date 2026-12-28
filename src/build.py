@@ -108,7 +108,7 @@ for route,(label,role,tagline,about,cta,order) in routes.items():
     if route=='product':
         proof=(src/'showcase.html').read_text()+'<p id="module-lead">选择上方项目，体验关键操作。</p><div id="module-outcome" aria-live="polite"></div><a href="'+base+'resume/#cv-agent" id="module-detail">读项目详情</a><a id="module-evidence" href="'+links["onca"]+'" target="_blank" rel="noopener noreferrer">官方产品页</a>'
         proof+='<span hidden>'+''.join(f'<i id="module-{m}"></i>' for m in ['agent','inbox','billing','automation','team'])+'</span>'
-    viewer='<link rel="stylesheet" href="../phone.css"/><script defer src="../phone.js"></script>' if view=='video' else ''
+    viewer='<link rel="stylesheet" href="../phone.css"/><script defer src="../phone.js"></script><link rel="stylesheet" href="../film-touch.css"/><script defer src="../film-touch.js"></script>' if view=='video' else ''
     picture = host+('media/reel.jpg' if view=='video' else 'media/flynn.jpg')
     feature=cover.featured_work(view,ext) if view in ('gov','build') else player
     hero=f'''<div class="wrap hero"><div class="lead"><div class="eyebrow"><i></i>Flynn 左逸飞　/　作品</div>
@@ -122,8 +122,8 @@ for route,(label,role,tagline,about,cta,order) in routes.items():
 <meta name="theme-color" content="#0c0d0f"/><meta name="referrer" content="no-referrer"/>
 <link rel="icon" href="{base}mark.svg"/><link rel="stylesheet" href="{base}style.css"/><link rel="stylesheet" href="{base}portfolio.css"/><link rel="stylesheet" href="{base}cv.css"/><link rel="stylesheet" href="{base}review.css"/>
 <link rel="stylesheet" href="{base}showcase.css"/><link rel="stylesheet" href="{base}cover.css"/><link rel="stylesheet" href="{base}interaction.css"/><link rel="stylesheet" href="{base}signal.css"/><link rel="stylesheet" href="{base}reel.css"/>
-<script defer src="{base}vendor/anime.min.js"></script><script defer src="{base}showcase.js"></script><script defer src="{base}app.js"></script><script defer src="{base}review.js"></script>
-<script defer src="{base}interaction.js"></script><script defer src="{base}reel.js"></script><script defer src="{base}reader.js"></script>{viewer}<link rel="stylesheet" href="../edition.css"/><script defer src="../edition.js"></script><link rel="stylesheet" href="../finder.css"/><script defer src="../finder.js"></script><link rel="stylesheet" href="../navigation.css"/></head>
+<script defer src="{base}reader.js"></script><script defer src="{base}vendor/anime.min.js"></script><script defer src="{base}showcase.js"></script><script defer src="{base}app.js"></script><script defer src="{base}review.js"></script>
+<script defer src="{base}interaction.js"></script><script defer src="{base}reel.js"></script>{viewer}<link rel="stylesheet" href="../edition.css"/><script defer src="../edition.js"></script><link rel="stylesheet" href="../finder.css"/><script defer src="../finder.js"></script><link rel="stylesheet" href="../navigation.css"/></head>
 <body data-view="{view}" data-base="{base}" data-url="{pageurl}">{icon}
 {navigation.header(view)}
 <div class="intro signal" id="home">{hero}</div>
@@ -143,7 +143,7 @@ page.write_text(f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8
 <meta name="theme-color" content="#0c0d0f"/><title>Flynn 左逸飞 · 项目经历与作品</title><meta name="description" content="AI 产品、独立开发和推广。查看左逸飞的七段工作经历、产品决策、作品和相关报道。"/>
 <meta property="og:image" content="{host}media/flynn.jpg"/><meta property="og:title" content="Flynn 左逸飞 · 项目经历与作品"/>
 <link rel="icon" href="../mark.svg"/><link rel="stylesheet" href="../style.css"/><link rel="stylesheet" href="../portfolio.css"/><link rel="stylesheet" href="../cv.css"/><link rel="stylesheet" href="../review.css"/>
-<link rel="stylesheet" href="../showcase.css"/><link rel="stylesheet" href="../archive.css"/><script defer src="../cv.js"></script><script defer src="../reader.js"></script><link rel="stylesheet" href="../edition.css"/><script defer src="../edition.js"></script><link rel="stylesheet" href="../finder.css"/><script defer src="../finder.js"></script><link rel="stylesheet" href="../navigation.css"/></head>
+<link rel="stylesheet" href="../showcase.css"/><link rel="stylesheet" href="../archive.css"/><script defer src="../reader.js"></script><script defer src="../cv.js"></script><link rel="stylesheet" href="../edition.css"/><script defer src="../edition.js"></script><link rel="stylesheet" href="../finder.css"/><script defer src="../finder.js"></script><link rel="stylesheet" href="../navigation.css"/></head>
 <body class="cvpage" data-base="../" data-url="{host}resume/">{navigation.header('resume')}<div class="intro" id="home">
 <div class="wrap cvhero"><small class="caption">项目档案　 /　杭州　 /　7 段经历　·　25 个工作案例</small>
 <h1>Flynn <em>左逸飞</em></h1><h2>AI 产品经理 · 出海 SaaS 与独立开发</h2>
@@ -166,3 +166,27 @@ page.write_text(f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8
 # Tiny static search index, limited to titles and public navigation.
 import finder
 finder.build(out, career, abilities, films)
+
+# A returning visitor may have an earlier version of the reader in cache.
+# Keep stable page URLs and only change the asset URL if its bytes changed.
+import hashlib
+import re
+from functools import lru_cache
+
+@lru_cache(maxsize=None)
+def versioned(relative):
+    path=(out/relative).resolve()
+    assert path.is_relative_to(out)
+    tag=hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+    return f'{relative}?rev={tag}'
+
+def asset_url(match):
+    return match['start'] + versioned(match['path']) + '"'
+
+for rendered in [out/'index.html',*(out/k/'index.html' for k in (*routes,'resume'))]:
+    markup=rendered.read_text()
+    markup=re.sub(r'(?P<start>(?:src|href)="\.\.?/)(?P<path>[\w./-]+\.(?:js|css))"', asset_url, markup)
+    markup=markup.replace('<body ', f'<body data-index="{versioned("find.json")}" ',1)
+    markup=markup.replace(host+'media/flynn.jpg"',host+versioned('media/flynn.jpg')+'"')
+    markup=markup.replace(host+'media/reel.jpg"',host+versioned('media/reel.jpg')+'"')
+    rendered.write_text(markup)

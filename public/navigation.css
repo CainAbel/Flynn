@@ -84,3 +84,4 @@
 }
 @media(max-width:354px){#library .library-chapter button small{font-size:10px}.reader .station button{min-width:39px}.reader .station .place{gap:5px;font-size:12px}}
 @media print{body>.reader,#library{display:none!important}}
+.reader .station button:disabled{cursor:progress;opacity:.52}

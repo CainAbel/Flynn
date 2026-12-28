@@ -95,6 +95,11 @@ def evidence(key):
         cols=''.join(f'<th scope="col">{escape(c)}</th>' for c in header)
         content=''.join(f'<tr><th scope="row">{escape(name)}</th><td>{escape(before)}</td><td>{escape(after)}</td></tr>' for name,before,after in rows)
         data=f'<table aria-label="{escape(result.metric)}等指标对照"><thead><tr>{cols}</tr></thead><tbody>{content}</tbody></table>'
+    if key=='credits':
+        data+="""<h4>为什么要让商家先接待一位顾客？</h4>
+        <p>5 月一周注册样本中，只有数十个账号耗尽额度，其中约七成没看过付费页。这组人均积分消耗反而比访问过付费页的人高约 43%。导入历史消息也会扣量，压缩试用可能让商家在接待首位顾客之前就要付费。</p>
+        <p>7 月初我再按后续活跃情况回看首日。持续活跃组中，约 81% 首日生成过面向顾客的建议回复，只在首日出现的用户中约 12%。于是我建议把导入和首次接待拆开验收。接下来要逐条查建议有没有真正发出、顾客有没有继续问价。</p>
+        <small>两次分析来自不同样本。后一次按后续行为分组，无法据此推断建议回复提高了留存率。</small>"""
     if key=='instagram':
         data+="""<h4>顾客点了开场按钮，跟进发出去了吗？</h4>
         <p>我把流程拆成开场私信、顾客点按钮、执行跟进。下面看各月新建 Instagram 规则启用早期的使用情况，和按注册月统计的商家漏斗分开计算。</p>

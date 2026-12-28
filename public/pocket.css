@@ -20,7 +20,7 @@
    position:fixed;inset:auto 0 0;margin:0 auto;padding:0;
    border:1px solid #414348;border-bottom:0;width:100%;max-width:620px;
    border-radius:21px 21px 0 0;color:var(--ink);background:#151619;
-   height:min(88vh,724px);height:min(88dvh,724px);max-height:calc(96dvh - env(safe-area-inset-top,0px));
+   height:min(92vh,810px);height:min(92dvh,810px);max-height:calc(96dvh - env(safe-area-inset-top,0px));
    overflow:hidden;overscroll-behavior:contain;
    box-shadow:0 -14px 48px #0006;text-align:left;
  }
@@ -36,20 +36,20 @@
  .sheet-top button{min-width:44px;min-height:44px;white-space:nowrap;color:var(--ink);font:400 24px var(--font)}
  .sheet-top .sheet-copy{margin-left:auto;min-width:56px;color:var(--ice);font:530 13px var(--font)}
  .sheet-top button:focus-visible{outline-offset:-6px;border-radius:12px;outline:1px solid #7b818b}
- .sheet-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;scrollbar-width:thin}
+ .sheet-scroll{flex:1;scroll-padding-block:10px 24px;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;scrollbar-width:thin}
  .sheet-scroll:focus{outline:0}
  .sheet-scroll .brief{padding:16px var(--edge) 0}
  .sheet-scroll .brief strong{display:block;font:600 17px/1.5 var(--font);margin-bottom:5px;text-wrap:balance}
  .sheet-scroll .brief span{color:var(--ice);font:500 14px/1.6 var(--font)}
- #project-sheet .work-detail{display:flex;flex-direction:column;gap:17px;padding:15px var(--edge) 14px}
+ #project-sheet .work-detail{display:flex;flex-direction:column;gap:14px;padding:15px var(--edge) 14px}
  #project-sheet h3{font:560 15px/1.55 var(--font);color:var(--ink);text-wrap:pretty}
  #project-sheet p{font:15px/1.74 var(--font);color:#c8cbd0;margin:5px 0 0}
- #project-sheet .case-trail{gap:0 17px;align-items:center;border-top:1px solid var(--rule);width:100%;padding-top:4px}
+ #project-sheet .case-trail{gap:0 16px;align-items:center;border-top:1px solid var(--rule);width:100%;padding-top:4px}
  #project-sheet .case-trail a{display:inline-flex;align-items:center;min-height:44px;line-height:1.4;font-size:14px;text-decoration:none}
  #project-sheet .case-trail a:first-child{color:var(--copper)}
  .sheet-actions{flex-shrink:0;display:grid;grid-template-columns:1fr 1.34fr 1fr;place-items:stretch;gap:8px;
     background:#191b1e;padding:8px 14px max(9px,env(safe-area-inset-bottom));border-top:1px solid #393a3f}
- .sheet-actions :is(button,a){display:grid;place-items:center;min-height:44px;border-radius:9px;font:550 14px var(--font);color:#e0e2e8;background:#26282d}
+ .sheet-actions :is(button,a){display:grid;place-items:center;min-height:44px;border-radius:9px;font:550 14px var(--font);color:#e0e2e8;background:transparent}
  .sheet-actions .sheet-read{color:#21150e;background:var(--copper)}
  .sheet-actions :active,.sheet-top button:active{filter:brightness(.82)}
  .sheet-actions button:disabled{opacity:.46}

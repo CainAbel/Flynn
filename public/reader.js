@@ -108,6 +108,8 @@
     toggle.setAttribute('aria-expanded','true');
     if(typeof sync==='function')sync();
   };
+  toggle.disabled=false;
+  share.disabled=false;
   small.addEventListener('change',()=>{if(library.open)position()});
   library.querySelector('.library-top button').onclick=()=>library.close();
   library.addEventListener('click',e=>{

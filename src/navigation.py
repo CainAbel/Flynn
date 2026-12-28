@@ -8,7 +8,7 @@ groups = [
      [('通用能力雷达','#skills'),('业务领域','#industries')]+[(p.title,'#skill-'+p.key) for p in abilities.paths]),
     ('project','产品项目','AI 销售、开发与交付',
      'M3 6Q3 4 5 4H10L13 7H21V20H3Z M3 10H21 M8 15H14',
-     [('代表项目','#projects'),('Dealism 产品演示','product/'),('销售 Agent','#work-agent'),('Inbox 接管','#work-inbox'),('商业化复盘','#work-billing'),('激活与留存','product/#metrics'),
+     [('代表项目','#projects'),('Dealism 产品演示','product/'),('销售 Agent','#work-agent'),('Inbox 接管','#work-inbox'),('Instagram 自动化','#work-automation'),('商业化复盘','#work-billing'),('激活与留存','product/#metrics'),
       ('Team 独立开发','build/'),('AIUGC 生产工具','#work-aiugc'),('政务与工会','gov/'),('minip · 开发中','#minip')]),
     ('creative','内容作品','样片、工作流与个人账号',
      'M4 3H20V21H4Z M4 7H20 M4 17H20 M10 10 14 12 10 14Z',
@@ -37,11 +37,11 @@ def header(view):
     return f"""<header class="reader" aria-label="全站导航"><div class="station">
        <a class="reader-brand" href="{home}" aria-label="Flynn 个人主页"><img src="{base}mark.svg" width="26" height="26" alt=""/>Flynn</a>
        <div class="place">{context}</div>{place}
-       <button class="open-search find-shortcut" aria-label="搜索案例、能力与短片" title="搜索">
+       <button disabled class="open-search find-shortcut" aria-label="搜索案例、能力与短片" title="搜索">
         <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><kbd>⌘ K</kbd></button>
-       <button class="link-here" type="button" aria-label="复制当前链接" title="复制当前链接">
+       <button disabled class="link-here" type="button" aria-label="复制当前链接" title="复制当前链接">
          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M5 15H4V4H15V5"/></svg><span>复制链接</span></button>
-       <button class="library-switch" aria-haspopup="dialog" aria-expanded="false" aria-controls="library">
+       <button disabled class="library-switch" aria-haspopup="dialog" aria-expanded="false" aria-controls="library">
          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5H20M4 12H15M4 19H18"/></svg>目录</button></div>
        <div class="copy-feedback" role="status" hidden>已复制</div>
     </header>

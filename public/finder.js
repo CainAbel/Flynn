@@ -73,7 +73,7 @@
     status.textContent = '正在读取作品索引…';
     loading = true;
     try {
-      const res = await fetch(new URL('find.json',base),{mode:'same-origin'});
+      const res = await fetch(new URL(document.body.dataset.index || 'find.json',base),{mode:'same-origin'});
       if (!res.ok) throw Error();
       rows = (await res.json()).map(r => ({...r,terms:[r.title,r.subtitle,r.kind,r.keywords].map(clean)}));
       render();
@@ -83,6 +83,7 @@
   }
   dialog.addEventListener('close',()=>{if(typeof sync==='function')sync()});
   launcher?.addEventListener('click',open);
+  if(launcher)launcher.disabled=false;
   dialog.querySelector('button').onclick = () => dialog.close();
   dialog.onclick = e => { if (e.target===dialog) dialog.close(); };
   input.oninput = render;

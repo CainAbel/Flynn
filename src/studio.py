@@ -40,8 +40,8 @@ def render(host, icon, deck, gallery, films, card, cases):
     bio = '我是 Flynn，做海外 AI 销售产品，独立设计、开发和推广 Dealism Team。这里有产品决策、使用结果、独立项目和短片作品。'
     cinema=gallery[gallery.index('<dialog'):]
     side=(Path(__file__).parent/'offhours.html').read_text()
-    css=''.join(f'<link rel="stylesheet" href="./{f}.css"/>' for f in ['style','portfolio','cover','abilities','phone','studio','screening','offhours','terminal','finder','companion','pocket','navigation'])
-    js=''.join(f'<script defer src="./{f}.js"></script>' for f in ['vendor/anime.min','app','reader','studio','abilities','phone','screening','offhours','cover','scope','finder','companion','pocket'])
+    css=''.join(f'<link rel="stylesheet" href="./{f}.css"/>' for f in ['style','portfolio','cover','abilities','phone','studio','screening','offhours','terminal','finder','companion','pocket','lens','navigation'])
+    js=''.join(f'<script defer src="./{f}.js"></script>' for f in ['reader','vendor/anime.min','app','studio','abilities','phone','screening','offhours','cover','scope','finder','companion','lens','pocket'])
     return f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
