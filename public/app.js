@@ -74,7 +74,7 @@ const cases = [
     text: "同一条口播要覆盖不同市场。我开发了数字人生产工具和运营看板，让团队可以切换脚本、配音和画面，保留不同语种版本的对应关系。",
     link: '<a href="'+home+'resume/#cv-studio">看 AIUGC 工具介绍</a>',
     question: "同一段口播，如何适配三个市场？",
-    hint: "切换语种，查看台词、配音与交付前的检查项。",
+    hint: "切换市场，查看本地化台词与交付检查项。",
     tabs: ["巴西", "墨西哥", "美国"],
     title: "版本预览",
     items: [
@@ -226,10 +226,6 @@ async function copy(v) {
     window.prompt("复制链接", v);
   }
 }
-$("#share-page").onclick = () => {
-  const target = /^#(?:field-|industries$|skill-|skills$|file-|module-|case[0-6]|job-|cv-|agent$|metrics$|about$|projects$|minip$|notes$|films$|channel$|build$|gov$)/.test(location.hash);
-  copy(url + (target ? location.hash : ""));
-};
 if (dialog) $("#film-share").onclick = () => copy(new URL("video/", new URL(home, url)).href + "#film-" + selected.dataset.film);
 function playFilm(card, autoplay = true) {
   selected = card;
@@ -295,39 +291,31 @@ window.addEventListener("hashchange", onHash);
 onHash();
 }
 
-// Demonstration only. The two cohorts and all counts below are fictional.
-const demoGroups = [
-  {
-    rows:[["首周授权",400,400,1000,1000],["授权后建规则",160,280,400,400],["建规则后成功执行",120,210,160,280],["注册到首周激活",120,210,1000,1000]],
-    why:"两组差距集中在授权后建规则。先检查模板选择和首条规则的配置路径。"
-  },
-  {
-    rows:[["次周再次运行",60,105,120,210]],
-    why:"次周运行的账号更多，持续运行率仍为 50%。增长来自首周激活规模扩大。"
-  },
-  {
-    rows:[["两周内到达收银台",40,60,1000,1000],["到达后首次实付",20,20,40,60],["注册到首次实付",20,20,1000,1000]],
-    why:"结账完成率从 50% 降到 33.3%。我会先按渠道和国家拆分，看相似客群的支付失败率是否也上升。"
-  }
-];
-function showMetrics(i) {
-  $$("#metric-switch button").forEach((b,n) => b.setAttribute("aria-pressed", n===i));
-  const { rows, why } = demoGroups[i];
-  if ($("#metric-note")) $("#metric-note").textContent = $$("#metric-switch button")[i].title;
-  const intro = $(".labintro p");
-  intro.textContent = ["授权比例一样，为什么有更多人跑通了第一条规则？","运行账号增加后，还要看原来的规则有没有继续工作。","在这组模拟数据里，到达收银台的账号变多，首次实付人数却持平。"][i];
-  $("#chart").innerHTML = rows.map(([label,a,b,x,y])=>{
-    const bar=(num,total)=> {
-      const pct = Math.round(1000*num/total)/10;
-      return '<div><i style="width:'+pct+'%"></i><b>'+pct+'%</b><small>'+num+' / '+total+'</small></div>';
-    };
-    return '<div class="barpair"><span>'+label+'</span>'+bar(a,x)+bar(b,y)+'</div>';
-  }).join("");
-  $("#inference").textContent=why;
+// Comparisons are rendered from the same rounded values as the case archive.
+const slices = $$('[data-slice]');
+function showSlice(index) {
+  slices.forEach((button,n)=>{
+    button.setAttribute('aria-pressed', String(n===index));
+    document.getElementById(button.getAttribute('aria-controls')).hidden = n!==index;
+  });
 }
-$$("#metric-switch button").forEach((b,n)=>b.onclick=()=>showMetrics(n));
-if ($("#chart")) showMetrics(2);
+slices.forEach((button,n)=>button.addEventListener('click',()=>{
+  showSlice(n);
+  history.replaceState(null,'','#'+button.dataset.slice);
+}));
+if(view==='video') {
+  $('.lead .solid').onclick=e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||!$('#channelName'))return;
+    e.preventDefault(); $('#channelName').click();
+  };
+}
 function showSection() {
+  const idx=slices.findIndex(button=>'#'+button.dataset.slice===location.hash);
+  if(idx>=0) {
+    showSlice(idx);
+    requestAnimationFrame(()=>$('#metrics').scrollIntoView({block:'start',behavior:'instant'}));
+    return;
+  }
   const match = location.hash.match(/^#case([0-6])$/);
   const node = document.getElementById(location.hash.slice(1));
   if (!node) return;
@@ -351,7 +339,7 @@ function followArchiveLink() {
   if (!key || document.getElementById(key)) return;
   const routes = [
     [/^(job-|cv-|journey$|creative$)/, "resume/"],
-    [/^(case[0-6]$|module-|projects$|metrics$|agent$)/, "product/"],
+    [/^(case[0-6]$|module-|projects$|metrics(?:-|$)|agent$)/, "product/"],
     [/^(films$|film-|channel$)/, "video/"],
     [/^build$/, "build/"], [/^gov$/, "gov/"],
     [/^(file-|minip$|about$|notes$)/, ""]

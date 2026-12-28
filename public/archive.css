@@ -1,4 +1,43 @@
 /* Career archive */
+.case-next,#cv-map:not([open]){display:none}
+@media screen and (max-width:900px){
+ html:has(body.cvpage){scroll-behavior:auto}
+ html:has(#cv-map[open]){overflow:hidden}
+ .cvpage .reader [aria-haspopup="dialog"]{color:var(--aqua)}
+ .cvpage .case-next{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:7px;margin:14px 0 -10px;font:13px/1.6 var(--font)}
+ .case-next>*{min-height:44px;display:flex;align-items:center}
+ .case-next button{flex:none;color:var(--aqua)}
+ .case-next a{text-align:right;color:var(--blue)}
+ #cv-map{inset:auto 0 0;margin:0 auto;background:var(--paper);color:var(--ink);border:1px solid #3b3e45;border-bottom:0;border-radius:16px 16px 0 0;width:min(100%,520px);max-width:none;padding:0;max-height:92vh;max-height:92dvh;box-shadow:0 0 60px #000a}
+ #cv-map[open]{display:flex;flex-direction:column}
+ #cv-map::backdrop{background:#07080ac9;backdrop-filter:blur(4px)}
+ #cv-map .map-bar{display:flex;align-items:center;justify-content:space-between;padding:4px 5%;border-bottom:1px solid var(--line);font:16px/1.5 var(--font)}
+ #cv-map button,#cv-map a{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--aqua);font:13px/1.4 var(--font)}
+ #cv-map button{min-width:44px}
+ #cv-map #map-title:focus{outline:0}
+ #cv-map .map-body{padding:0 5% calc(8px + env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain}
+ #cv-map h3{font:500 13px/1.6 var(--font);margin:17px 0 9px;color:var(--dim)}
+ #cv-map .map-topics,#cv-map .map-jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #cv-map .map-jobs{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:10px}
+ #cv-map .map-topics a,#cv-map .map-jobs a{background:var(--raised);color:var(--ink);border-radius:5px;padding:5px 2px;font-size:14px}
+ #cv-map .map-jobs a{justify-content:flex-start;padding-left:12px;gap:7px}
+ #cv-map time{font:12px var(--mono);min-width:30px;color:var(--dim)}
+ #cv-map .map-body a:is([aria-current],:active){background:#33261e;box-shadow:inset 0 0 0 1px #995a2f;color:var(--blue)}
+ #cv-map a[aria-current] time{color:inherit}
+}
+@media screen and (max-width:360px){
+ #cv-map .map-topics a,#cv-map .map-jobs a{font-size:13px}
+ #cv-map .map-jobs a{padding-left:8px;gap:3px}
+}
+@media screen and (max-height:610px){
+ #cv-map h3{margin:10px 0 6px}
+ #cv-map .map-jobs{margin-bottom:0}
+}
+@media screen and (max-width:900px) and (prefers-reduced-motion:no-preference){
+ #cv-map[open]{animation:map-rise .21s cubic-bezier(.2,.85,.3,1) both}
+ @keyframes map-rise{from{opacity:0;transform:translateY(28px)}}
+}
+@media print{#cv-map,.case-next{display:none!important}}
 .cvpage{--ink:#181b22;--sub:#424854;--blue:#2148d3;--line:#d7d9d4;--paper:#f8f8f4;--accent:#f6532d}
 .cvpage .intro{background:#f6f6f0}
 .cvpage .cvhero{padding:44px 0 32px}

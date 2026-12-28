@@ -2,7 +2,7 @@
   const all = [...document.querySelectorAll('.record-detail')];
   const toggle = document.getElementById('expand-all');
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
-  const share = document.getElementById("share-cv");
+  const compact = matchMedia('screen and (max-width:900px)');
   const base = document.body.dataset.url;
   async function copy(button, link) {
     try {
@@ -12,18 +12,28 @@
       setTimeout(() => { button.textContent = label; }, 1600);
     } catch { window.prompt("复制链接",link); }
   }
-  share.setAttribute("aria-label", share.textContent);
-  share.onclick = () => copy(share,base);
   function sync() {
     const expanded = all.every(node => node.open);
     toggle.textContent = expanded ? '全部收起 −' : '全部展开 ＋';
     toggle.setAttribute("aria-expanded",String(expanded));
   }
-  function openLink() {
+  function openLink(event) {
+    // Keep the previous reading position even if a case opened above it.
+    const spot = event?.type === 'hashchange' && compact.matches && history.state?.cvSpot;
+    const origin = spot && document.getElementById(spot.id);
+    if (origin) {
+      requestAnimationFrame(() => scrollBy({
+        top:origin.getBoundingClientRect().top - spot.top, behavior:'instant'
+      }));
+      return;
+    }
     const record = document.getElementById(location.hash.slice(1));
     if (!record?.matches('.record')) return;
     record.querySelector("details").open = true;
-    requestAnimationFrame(() => record.scrollIntoView({block:'start',behavior:'instant'}));
+    requestAnimationFrame(() => {
+      if (compact.matches && event) record.querySelector('summary').focus({preventScroll:true});
+      record.scrollIntoView({block:'start',behavior:'instant'});
+    });
   }
   for (const item of all) {
     const article = item.closest('article');
@@ -68,6 +78,91 @@
   };
   addEventListener("scroll",current,{passive:true});
   current();
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const launch = document.querySelector('.reader a[href="#directory"]');
+    if (!launch || !window.HTMLDialogElement?.prototype.showModal) return;
+    const records = all.map(item => item.closest('article'));
+    const sheet = document.createElement('dialog');
+    sheet.id = 'cv-map';
+    sheet.setAttribute('aria-labelledby','map-title');
+    sheet.innerHTML = `<div class="map-bar"><b id="map-title" tabindex="-1" autofocus>履历目录</b>
+      <button type="button">关闭</button></div>
+      <div class="map-body"><h3>Dealism 与创作工具</h3><div class="map-topics"></div>
+      <h3>工作经历与个人作品</h3><div class="map-jobs"></div><a href="#home">回到履历开头</a></div>`;
+    const subjects = sheet.querySelector('.map-topics');
+    const jobs = sheet.querySelector('.map-jobs');
+    const chapters = document.querySelector('.chapter-links');
+    for (const entry of document.querySelectorAll('#job-dealism .record')) {
+      const path = `[href="#${entry.id}"]`;
+      const source = chapters?.querySelector(path) || document.querySelector('.cvproof ' + path + ' b');
+      if (!source) continue;
+      const link = document.createElement('a');
+      link.href = '#' + entry.id;
+      link.textContent = source.textContent;
+      subjects.append(link);
+    }
+    anchors.forEach(a => jobs.append(a.cloneNode(true)));
+    const close = () => sheet.close();
+    sheet.querySelector('button').onclick = close;
+    sheet.onclick = e => {
+      if (e.target === sheet || e.target.closest('a')) close();
+    };
+    function visibleRecord() {
+      const y = Math.min(innerHeight / 3, 220);
+      return records.find(el => {
+        const rect = el.getBoundingClientRect();
+        return rect.top <= y && rect.bottom > y;
+      });
+    }
+    function browse(e) {
+      if (!compact.matches || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const item = e.currentTarget.closest('.record') || visibleRecord();
+      const section = item ? '#' + item.closest('section').id : anchors.find(x=>x.hasAttribute('aria-current'))?.hash;
+      const topic = item?.closest('#job-dealism') && [...subjects.children]
+        .filter(a => document.querySelector(a.hash).offsetTop <= item.offsetTop).at(-1);
+      for (const a of sheet.querySelectorAll('a')) {
+        if (a === topic || a.hash === section) a.setAttribute('aria-current','location');
+        else a.removeAttribute('aria-current');
+      }
+      sheet.showModal();
+      sheet.querySelector('.map-body').scrollTop = 0;
+    }
+    launch.addEventListener('click', browse);
+    const mount = () => {
+      if (!compact.matches) {
+        if (sheet.open) close();
+        launch.removeAttribute('aria-haspopup');
+        return;
+      }
+      launch.setAttribute('aria-haspopup','dialog');
+      if (sheet.isConnected) return;
+      document.body.append(sheet);
+      records.forEach((record,i) => {
+        const next = records[i+1];
+        const end = document.createElement('div');
+        end.className = 'case-next';
+        end.innerHTML = '<button type="button" aria-haspopup="dialog">履历目录</button><a></a>';
+        end.querySelector('button').onclick = browse;
+        const a = end.querySelector('a');
+        a.href = next ? '#' + next.id : '#home';
+        a.textContent = next ? '下一篇　' + next.querySelector('.field').lastChild.textContent : '回到履历开头';
+        record.querySelector('.detail-body').append(end);
+      });
+    };
+    mount();
+    compact.addEventListener('change',mount);
+    window.addEventListener('popstate', () => { if (sheet.open) close(); });
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!compact.matches || !a || e.defaultPrevented || a.hash === location.hash ||
+          e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const item = visibleRecord() || document.querySelector('#directory');
+      const cvSpot = {id:item.id, top:item.getBoundingClientRect().top};
+      history.replaceState({...history.state,cvSpot},'');
+    });
+  });
   let previous = [];
   addEventListener('beforeprint', () => {
     previous = all.map(node => node.open);

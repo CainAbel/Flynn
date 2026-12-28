@@ -37,14 +37,14 @@ work = {
  Case('knowledge','知识库 · 试聊校验','品牌活动能不能当作这家店的报价依据？',
       '流失回访让我调整了优先级。我建议先解决商品归属、报价依据与转接，再扩大自主学习范围。',
       '商家反馈过错价和答出别家商品的问题。我把试聊原问、模型引用内容、商家配置和转人工原因放在一起看，发现资料丰富的店也可能缺少最关键的价格和适用条件。',
-      '我设计从链接、文件和授权历史对话学习知识的流程，区分商品事实、销售策略和单次承诺。校验按销售目标叠加行业要求，试聊错误当场提示，多字段冲突集中处理，缺少事实时请商家补充。',
+      '我设计了从商家链接、文件和已授权的历史对话提取问答、销售策略与语义去重的方案。在试聊中就地提示单条错误，把跨字段冲突汇总到设置页。遇到价格或服务范围缺失，请商家补充，再用原问题复测。',
       '校验示例','品牌官网写着周末有折扣，本地门店却没有确认参与。即使搜索找到了原文，也要先核对门店、商品和有效期，不能直接把品牌活动写进顾客报价。',
       '我分别核查试聊和真实收件箱对搜索知识的使用。检索频繁只能说明依赖程度，判断可靠性还要回看商品是否属于本店、价格是否有效。',
       (('#module-agent','看询价示例'),('#cv-benchmark','看评测方法'))),
  Case('inbox','Inbox · 人机协同','销售接手后，谁还有权发下一条消息？',
       '我把顾客要求转人工和销售主动回复拆成两条流程。销售接手后，AI 保留拟稿能力，发送交给人决定。',
       '同一位顾客可能在 WhatsApp 收到销售的回复，随后又收到 AI 的另一套说法。只判断渠道是否授权，解释不了当前这段对话究竟由谁接待。',
-      '顾客主动要求人工时，先告知交接，再暂停 Autopilot。销售主动发言时，退回 Copilot 提供草稿。我把会话状态和联系人放在一起，PC 保留对照上下文的空间，移动端优先呈现待接手的会话。',
+      '我在联调时提出两条验收路径。系统转接时，先告知顾客，再暂停 Autopilot。销售在渠道里主动发言时，AI 立即退回 Copilot，只给销售拟稿。我把会话状态和联系人放在一起，PC 保留对照上下文的空间，移动端优先呈现待接手的会话。',
       '交接示例','顾客问能否破例退款，销售已经答应代为申请。即使助手能检索到标准退款规则，也只能给销售准备参考回复，不能再面向顾客作第二次承诺。',
       '排查没有回复的会话时，我先看有无来信，再查开关、接管、绑定和渠道状态，最后分开看生成、提交和回执。按注册日观察，新账号进入真实接待的比例有所提高。',
       (('#module-inbox','切换接待模式'),('inbox','官方收件箱'),('#cv-benchmark','对比转接策略'))),
@@ -66,7 +66,7 @@ work = {
       '我为定时任务、对话分析、老客跟进设计验收标准，人工复核时把联系人有歧义的自动通过用例改判失败。',
       '助手开始执行任务后，回答看起来合理，实际对象、时区或范围仍然可能错。旧的自动评分会把创建成功直接记成任务完成。',
       '定时任务核时区、周期、触发和交付。对话分析先限定时间与去重单位，再抽检原句。老客跟进要检查最近回复、拒收、历史触达，以及对象、内容、时间、授权是否都已确认。',
-      '复测记录','用户只补充了发送时间，系统却可能把它当作最终授权。另一个“查无此人”的负例在测试环境里确实有同名联系人。我把测试数据错误与产品错误拆开，清理历史上下文后重跑受影响用例。',
+      '复测记录','老客跟进测试中，系统找到了多位同名联系人。商家只说了“确认”，助手便自行挑选一人、创建任务。旧评测判通过。我回放整段对话，发现收件人从未被明确选中，改判失败。另有“查无此人”的测试数据与环境不符，我将这类问题单独处理。',
       '我收紧了成功判定。未到执行时间的任务保留待验证状态。更正误判后没有用旧批次通过率代替新标准下的结果。',
       (('#agent','运行老客跟进用例'),('#case4','检查三类失败'),('onca','DealOnca 官网'))),
  Case('credits','商业化 · 订阅与积分','涨价后付费回落，我先查额度花在了哪里',
@@ -75,7 +75,7 @@ work = {
       '我测算基础接待、批量分析和老客跟进的成本，建议基础接待可单独购买。实际交付保留订阅，设计用量明细和旧权益迁移，参与改写回复扣费公式、测试边界。7 月调整系数，8 月分批迁移。',
       '试用路径示例','两家店同时用完额度，一家只导入了资料，另一家已经接到顾客。我把第一次生成面向顾客的回复单独标出来，再看商家是否进入付费页、完成首订。',
       '我对比迁移前后的注册组与单渠道月付样本。整体续扣上升时，老订阅占比也在上升。按币种看净收款方向不同。下一步会测试把有效咨询和余额一起展示，追踪实付、退款和首次续费。',
-      (('#module-billing','体验计量取舍'),('#case2','核对经营结果'),('#cv-payments','巴西本地支付'),('credits','官方积分说明'),('pricing','用量估算'))),
+      (('#module-billing','体验计量取舍'),('#metrics-renew','核对续费口径'),('#cv-payments','巴西本地支付'),('credits','官方积分说明'),('pricing','用量估算'))),
  Case('payments','支付 · Stripe、dLocal 与 Pix','一笔款收到之后，权益何时生效？',
       '我负责 Stripe 和 dLocal 接入，支持巴西用户使用 Pix 付款，并梳理订阅取消、宽限、暂停与恢复。',
       '接入本地支付时，原有的绑卡试用路径不能直接套用。用户需要知道这次是否付款、下次何时扣款，以及当前权益可以使用多久。',
@@ -89,7 +89,7 @@ work = {
       '我改为同账号、同访客、同帖只开场一次。普通留言不占用机会，多条规则同时命中时只选范围更具体的一条。顾客点按钮后继续跟进，自然回复交给销售 Agent 或 Inbox。',
       '规则示例','一位顾客上周在婚摄作品下问报价，今天又在毕业照帖子下问价。虽然共用模板，两次咨询对应不同服务。新帖重新判断，同一帖子重复留言则不再打扰。',
       '我用 SQL 对照外部新注册账号的授权、创建、首次执行和次周运行。改善集中在授权后建规则。要继续追到付费，需要同时核对有效咨询与结账流失。',
-      (('#module-automation','试评论转私信'),('#metrics','漏斗演示'),('#cv-outreach','推广与获客'),('ig','产品功能'),('safety','触达规则'))),
+      (('#module-automation','试评论转私信'),('#metrics','核对激活与复用'),('#cv-outreach','推广与获客'),('ig','产品功能'),('safety','触达规则'))),
  Case('outreach','Automation · 运维与推广','从失败日报到每天筛选重点商家',
       '我开发了失败日报和有条件的批量重试，也搭建了按经营场景筛客、查重和发邮件的每日流程。',
       '热门帖子可能产生密集咨询。运营既需要看失败集中在哪些账号，也要避免重复发送。推广时，只有粉丝规模无法判断商家是否真的需要 AI 销售。',
@@ -250,7 +250,16 @@ def destination(key):
     folder='' if k.startswith('file-') or k=='minip' else 'video/' if k.startswith('film') or k=='channel' else (k+'/' if k in ('gov','build') else 'product/')
     return '../'+folder+key
 
-def story(c, n, ext):
+def story(c, n, ext, job=None):
+    if job:
+        key,date,org=job
+        name='交易哲学 · Dealism' if key=='dealism' else org
+        if c.id in ('studio','makmok'): name='交易哲学'
+        breadcrumb=f'<a href="#job-{key}">{name}　{date}</a>'
+    else:
+        breadcrumb='<a href="#creative">个人作品与独立项目</a>'
+    primary=next(((destination(k),t) for k,t in c.links if k.startswith('#') and not k.startswith('#cv-')),None)
+    if primary: breadcrumb+=f'<a href="{primary[0]}">{primary[1]}</a>'
     result=results[c.id]
     links=''
     for key,label in c.links:
@@ -267,7 +276,7 @@ def story(c, n, ext):
         <span class="outcome">{c.outcome}</span>
         <span class="headline-result"><strong>{result.value}</strong><span>{result.metric}</span></span>
         <span class="toggle-label"><span>看决策、数据与案例</span><span>收起详情</span></span></summary>
-        <div class="detail-body"><p><b>为什么做</b>{c.problem}</p><p><b>我怎么做</b>{c.action}</p>
+        <div class="detail-body"><div class="entry-context">{breadcrumb}</div><p><b>为什么做</b>{c.problem}</p><p><b>我怎么做</b>{c.action}</p>
         <div class="vignette"><b>{c.kind}</b><p>{c.example}</p></div>
         {evidence(c.id)}
         <p class="evidence"><b>复盘与下一步</b>{reflections.get(c.id, c.evidence)}</p>
@@ -280,7 +289,7 @@ def render(ext, full=True):
     n=0
     for key,date,org,role,short,lead in jobs:
         cases=work[key]
-        articles=''.join(story(c,n+i,ext) for i,c in enumerate(cases,1))
+        articles=''.join(story(c,n+i,ext,(key,date,org)) for i,c in enumerate(cases,1))
         n+=len(cases)
         name=f'<time>{date}</time><b>{org}<small>{role}</small></b>'
         jump=''

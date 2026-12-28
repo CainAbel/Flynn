@@ -132,3 +132,50 @@
   .strip button:hover img {transform:none}
   .strip img {transition:none}
 }
+
+/* Leave room for the reader, bottom switcher and home indicator on short screens. */
+#films.screening .take-actions button {min-height:44px}
+@media (max-width:760px), (orientation:landscape) and (max-height:520px) {
+  #films.screening {scroll-margin-top:0;padding-top:16px}
+  #films .projection-line {margin-bottom:13px}
+  #films .projection-body {
+    width:clamp(min(245px,100%),calc((100svh - 206px - env(safe-area-inset-bottom)) * .5625 + 56px),min(500px,100%));
+    grid-template-columns:minmax(0,1fr) clamp(46px,17%,72px);
+  }
+  #films .phone#screen {max-height:max(182px,calc(100svh - 192px - env(safe-area-inset-bottom)))}
+  #films .phone video {object-fit:contain}
+  #films .strip {touch-action:pan-y pinch-zoom}
+  #films .strip button {min-height:44px}
+  #films :is(.take-actions button,.phone button,.strip button) {
+    scroll-margin-bottom:calc(66px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-height:520px) {
+  #films .phone-head,#films .phone-controls {padding-block:0}
+}
+@media (orientation:landscape) and (max-height:520px) {
+  #films .projection {max-width:calc(100% - 2 * max(env(safe-area-inset-left),env(safe-area-inset-right)))}
+  #films.screening {--reel-height:max(180px,calc(100svh - 128px - env(safe-area-inset-bottom)));padding-top:0}
+  #films .projection-line {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #films .projection-body {
+    width:100%;
+    grid-template-columns:max(144px,calc(var(--reel-height) * .5625)) 48px minmax(0,1fr);
+    align-items:start;gap:12px;
+  }
+  #films .phone#screen {align-self:start;--inset:4px;aspect-ratio:auto;height:var(--reel-height);max-height:none}
+  #films .phone-actions {gap:0}
+  #films .phone-head {padding:0 2px}
+  #films .phone-controls {padding:0 4px}
+  #films .phone-track {gap:5px;padding:0 2px;font-size:11px}
+  #films #channelName {padding-inline:3px;gap:4px;min-width:0;font-size:12px}
+  #films #channelName span {overflow:hidden;text-overflow:ellipsis}
+  #films #channelName svg {flex:none}
+  #films .strip {height:var(--reel-height);min-height:0;gap:5px}
+  #films .film-copy {grid-column:auto;padding:0}
+  #films .pencil-cam {display:none}
+  #films .cut-info {padding:6px 0 9px}
+  #films .cut-info h3 {font-size:19px;max-width:none}
+  #films .take {margin:6px 0;font-size:12px}
+  #films .cut-info p {font-size:13px;line-height:1.5}
+  #films .reel-credits {margin-top:15px}
+}

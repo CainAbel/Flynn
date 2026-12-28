@@ -23,7 +23,7 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory public
 - `src/studio.py`、`public/studio.js`、`public/studio.css` 管理个人首页。minip 使用本站原创的虚构文本演示栏目切换。
 - `public/reader.js` 保留当前章节的分享入口，`public/app.js` 将旧的跨页锚点引导到对应专题。
 - `src/cover.py`、`public/cover.js` 和 `public/cover.css` 管理首页项目切换，以及独立开发和政企项目的首屏。
-- `src/career.py` 维护项目正文。 `src/results.py` 保存逐项审核过的公开量级、约数、样本说明与复盘，`public/cv.js` 与 `public/archive.css` 处理逐项展开、分享和打印，`src/lab.html` 提供模拟数据分析区。
+- `src/career.py` 维护项目正文。 `src/results.py` 保存逐项审核过的公开量级、约数、样本说明与复盘，`public/cv.js` 与 `public/archive.css` 处理逐项展开、分享和打印，`src/scorebook.py` 从同一份数据生成产品页的阶段对照。
 - `src/links.json`、`src/player.html`、`src/accounts.html` 分别维护项目参考、无边框竖屏播放器和个人账号。
 - `public/app.js` 实现产品模拟、筛选、单片分享和播放互斥。
 - `public/style.css` 与 `public/portfolio.css` 管理布局、排版及移动端交互。站点尊重系统的减少动画偏好。
@@ -40,6 +40,10 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory public
 作品用于个人履历展示。公开项目报道仅供了解背景。视频与图像素材未授予第三方转载或商业使用许可。
 
 ## 交互
+
+- `src/navigation.py`、`public/navigation.css` 与 `public/reader.js` 提供全站目录、位置与当前章节分享。
+- `src/spotlight.py` 提供七个代表项目。桌面直接展开，手机端 `public/pocket.js` 复用相同文案和链接。单个项目以 `#work-team` 等地址分享。
+- [激活与复用](https://flynn-works.pages.dev/product/#metrics)、[首订](https://flynn-works.pages.dev/product/#metrics-paid)和[续费](https://flynn-works.pages.dev/product/#metrics-renew)分别说明样本人群和观察期。使用情况与经营结果独立解读。
 
 - `public/scope.js` 绘制六轴雷达的等高线和六层电路板，`public/terminal.css` 管理首页的深色主题与手绘元素。所有能力与行业都可以点击、用键盘操作和独立分享。
 - `src/finder.py` 构建公开搜索索引 `public/find.json`。点击放大镜或按 ⌘ K、Ctrl K、/ 即可搜索专题、案例、能力和短片。搜索词只在浏览器内处理。

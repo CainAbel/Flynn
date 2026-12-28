@@ -7,12 +7,14 @@
   const press = find('#pressScreen');
   const toggle = find('#status');
   const sound = find('.sound-toggle');
+  const viewer = document.querySelector('#cinema');
+  const full = document.querySelector('#film-player');
   const expand = find('#channelName');
   const seek = find('input');
   const elapsed = find('.elapsed');
   const error = find('.phone-error');
   let index = 0, active = films[0], visible = false, muted = true;
-  let playing = !reduce.matches, timer, swipe, seeking = false;
+  let playing = !reduce.matches, timer, swipe, seeking = false, expanded = false;
   const clock = t => {
     const seconds = Math.floor(t || 0);
     return [Math.floor(seconds/60), seconds%60].map(n => String(n).padStart(2, '0')).join(':');
@@ -42,7 +44,7 @@
     sound.setAttribute('aria-label', muted ? '打开声音' : '静音');
     wake();
   }
-  const canPlay = () => playing && visible && !document.hidden && !document.querySelector('dialog[open]');
+  const canPlay = () => playing && visible && !expanded && !document.hidden && !document.querySelector('dialog[open]');
   // app.js also calls this on opening and closing the full-film viewer.
   sync = function() {
     const video = active;
@@ -106,9 +108,21 @@
     if (!card) return;
     const time = active.ended ? 0 : active.currentTime;
     card.click();
-    const full = document.querySelector('#film-player');
-    if (full && time > 0) full.currentTime = time;
+    expanded = !!viewer?.open;
+    if (expanded && time > 0) full.currentTime = time;
   };
+  // Return to the exact cut and position before app.js releases the modal's source.
+  viewer?.addEventListener('close', () => {
+    if (!expanded) return;
+    expanded = false;
+    const current = films.findIndex(film => film.src === full.src);
+    if (current < 0) return;
+    const time = full.ended ? 0 : full.currentTime;
+    playing = playing && !full.paused;
+    if (current !== index) choose(current - index);
+    if (!active.error) active.currentTime = time;
+    progress();
+  }, true);
   toggle.onclick = switchPlay;
   sound.onclick = () => {
     muted = !muted;
@@ -126,10 +140,9 @@
   press.onpointerup = e => {
     if (!e.isPrimary || !swipe) return;
     const dx = e.clientX - swipe.x;
-    if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(e.clientY - swipe.y)) {
-      swipe.moved = true;
-      choose(dx < 0 ? 1 : -1);
-    }
+    const dy = e.clientY - swipe.y;
+    swipe.moved = Math.hypot(dx,dy) > 14;
+    if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy) * 1.4) choose(dx < 0 ? 1 : -1);
   };
   press.onpointercancel = () => {swipe = null};
   press.onclick = e => {

@@ -55,6 +55,15 @@
    a.addEventListener('pointerenter',()=>light(a));
    a.addEventListener('focus',()=>light(a));
  }
+ // The first three results and the radar are two ways into the same work.
+ for(const link of document.querySelectorAll('[data-axis]')){
+   const preview=()=>{
+     const axis=cabinet.querySelector('.axis[href="#skill-'+link.dataset.axis+'"]');
+     if(axis && !axis.closest('[hidden]')) light(axis);
+   };
+   link.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')preview()});
+   link.addEventListener('focus',preview);
+ }
  const graph=cabinet.querySelector('.radar');
  const svg=graph.querySelector('svg');
  function shift(el){

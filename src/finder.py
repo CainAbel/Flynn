@@ -19,14 +19,27 @@ def build(out, career, abilities, films):
     for key, title, subtitle in [
         ('minip', 'minip', '开发中的个人项目'),
         ('channel', '个人账号', 'B 站、小红书与视频号 · 梦梦茶话会'),
+        ('channel-bili', '日常解剖室', 'B 站 · 历史推演与内容选题'),
+        ('channel-red', '小红看综艺', '小红书 · 观看与封面点击'),
+        ('channel-wx', '梦梦茶话会', '微信视频号 · 个人账号'),
         ('films', '短片放映室', 'MakMok · 样片与工作流'),
-        ('projects', '项目索引', '产品、开发与政企交付'),
+        ('projects', '代表项目', '产品、开发与政企交付'),
         ('notes', 'Dealism 决策手记', 'Team、销售 Agent 与商业化'),
         ('about', '职业经历', 'Flynn · 工作与工具'),
         ('skills', '通用能力', '按能力查看项目'),
         ('industries', '业务能力', '按行业与领域浏览')
     ]:
         add('#'+key, '首页', title, subtitle)
+    from spotlight import stories
+    for s in stories:
+        add('#work-'+s.slug, '代表项目', s.title, s.choice, ' '.join((s.owner,s.signal,s.slug)))
+    for key,title,subtitle in [
+        ('metrics','激活','首次跑通 Instagram'),
+        ('metrics-repeat','次周复用','原规则是否继续执行'),
+        ('metrics-paid','首订','积分迁移前后'),
+        ('metrics-renew','续费','两种续扣口径与净收款')
+    ]:
+        add('product/#'+key, '数据复盘', title, subtitle, 'Dealism 数据')
     aliases = {
         'payments':'巴西 billing Pix dLocal Stripe', 'credits':'积分制 商业化 续费 计费 净收款 收入 首订 转化 billing',
         'instagram':'ins ig 评论转私信 关键词 按钮 跟进 复用', 'agency':'agency 达人 规则分发 协作',

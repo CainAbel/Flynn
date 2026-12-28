@@ -5,26 +5,48 @@
 <meta name="description" content="我是 Flynn，做海外 AI 销售产品，独立设计、开发和推广 Dealism Team。这里有产品决策、使用结果、独立项目和短片作品。"/><meta name="theme-color" content="#0c0d0f"/>
 <meta property="og:title" content="Flynn 左逸飞 · AI 产品经理与独立开发者"/><meta property="og:description" content="我是 Flynn，做海外 AI 销售产品，独立设计、开发和推广 Dealism Team。这里有产品决策、使用结果、独立项目和短片作品。"/>
 <meta property="og:image" content="https://flynn-works.pages.dev/media/flynn.jpg"/><meta property="og:url" content="https://flynn-works.pages.dev/"/>
-<link rel="icon" href="./mark.svg"/><link rel="preload" as="image" href="./media/computer.webp"/><link rel="stylesheet" href="./style.css"/><link rel="stylesheet" href="./portfolio.css"/><link rel="stylesheet" href="./cover.css"/><link rel="stylesheet" href="./abilities.css"/><link rel="stylesheet" href="./phone.css"/><link rel="stylesheet" href="./studio.css"/><link rel="stylesheet" href="./screening.css"/><link rel="stylesheet" href="./offhours.css"/><link rel="stylesheet" href="./terminal.css"/><link rel="stylesheet" href="./finder.css"/><script defer src="./vendor/anime.min.js"></script><script defer src="./app.js"></script><script defer src="./reader.js"></script><script defer src="./studio.js"></script><script defer src="./abilities.js"></script><script defer src="./phone.js"></script><script defer src="./screening.js"></script><script defer src="./offhours.js"></script><script defer src="./cover.js"></script><script defer src="./scope.js"></script><script defer src="./finder.js"></script></head>
+<link rel="icon" href="./mark.svg"/><link rel="preload" as="image" href="./media/computer.webp"/><link rel="stylesheet" href="./style.css"/><link rel="stylesheet" href="./portfolio.css"/><link rel="stylesheet" href="./cover.css"/><link rel="stylesheet" href="./abilities.css"/><link rel="stylesheet" href="./phone.css"/><link rel="stylesheet" href="./studio.css"/><link rel="stylesheet" href="./screening.css"/><link rel="stylesheet" href="./offhours.css"/><link rel="stylesheet" href="./terminal.css"/><link rel="stylesheet" href="./finder.css"/><link rel="stylesheet" href="./companion.css"/><link rel="stylesheet" href="./pocket.css"/><link rel="stylesheet" href="./navigation.css"/><script defer src="./vendor/anime.min.js"></script><script defer src="./app.js"></script><script defer src="./reader.js"></script><script defer src="./studio.js"></script><script defer src="./abilities.js"></script><script defer src="./phone.js"></script><script defer src="./screening.js"></script><script defer src="./offhours.js"></script><script defer src="./cover.js"></script><script defer src="./scope.js"></script><script defer src="./finder.js"></script><script defer src="./companion.js"></script><script defer src="./pocket.js"></script></head>
 <body data-view="studio" data-base="./" data-url="https://flynn-works.pages.dev/" id="home"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
 <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m6 4 13 8-13 8Z"/></symbol></defs></svg>
-<header class="frame mast"><a class="brand" href="#home"><img src="./mark.svg" width="26" height="26" alt="">flynn<span>/</span>左逸飞</a>
-<nav aria-label="个人主页"><a href="#skills">能力</a><a href="#projects">作品</a><a href="#films">短片</a><a href="#channel">账号</a><a href="#minip">minip</a><a href="#about">经历</a></nav>
-<div class="here"><button class="open-search" aria-label="搜索项目与经历"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><kbd>⌘ K</kbd></button><span>杭州 <time id="local-time"></time></span><button id="share-page" aria-label="复制当前链接" title="复制当前链接"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="12" height="12" x="8" y="8" rx="2"/><path d="M5 15H4V4H15V5"/></svg></button></div>
-</header>
+<header class="reader" aria-label="全站导航"><div class="station">
+       <a class="reader-brand" href="#home" aria-label="Flynn 个人主页"><img src="./mark.svg" width="26" height="26" alt=""/>Flynn</a>
+       <div class="place"><span>左逸飞</span></div><span class="at-home">杭州 <time id="local-time"></time></span>
+       <button class="open-search find-shortcut" aria-label="搜索案例、能力与短片" title="搜索">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><kbd>⌘ K</kbd></button>
+       <button class="link-here" type="button" aria-label="复制当前链接" title="复制当前链接">
+         <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M5 15H4V4H15V5"/></svg><span>复制链接</span></button>
+       <button class="library-switch" aria-haspopup="dialog" aria-expanded="false" aria-controls="library">
+         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5H20M4 12H15M4 19H18"/></svg>目录</button></div>
+       <div class="copy-feedback" role="status" hidden>已复制</div>
+    </header>
+    <dialog id="library" aria-labelledby="library-name"><div class="library-top"><b id="library-name">Flynn　/　站点目录</b>
+       <button type="button" aria-label="关闭目录" autofocus>关闭</button></div>
+       <nav aria-label="站点目录"><div class="library-chapter" data-section="ability">
+        <button type="button" aria-expanded="true" aria-controls="nav-ability"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 21 7 21 17 12 22 3 17 3 7Z M12 6 17 9 17 15 12 18 7 15 7 9Z M12 12 21 7"/></svg>
+          <strong>能力地图</strong><small>通用能力与行业经验</small><i aria-hidden="true"></i></button>
+        <div class="library-list" id="nav-ability"><a href="./#skills">通用能力雷达</a><a href="./#industries">业务领域</a><a href="./#skill-insight">业务洞察</a><a href="./#skill-business">产品决策</a><a href="./#skill-ai">AI 落地</a><a href="./#skill-build">独立交付</a><a href="./#skill-collab">协作推进</a><a href="./#skill-growth">结果复盘</a></div></div><div class="library-chapter" data-section="project">
+        <button type="button" aria-expanded="true" aria-controls="nav-project"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6Q3 4 5 4H10L13 7H21V20H3Z M3 10H21 M8 15H14"/></svg>
+          <strong>产品项目</strong><small>AI 销售、开发与交付</small><i aria-hidden="true"></i></button>
+        <div class="library-list" id="nav-project"><a href="./#projects">代表项目</a><a href="./product/">Dealism 产品演示</a><a href="./#work-agent">销售 Agent</a><a href="./#work-inbox">Inbox 接管</a><a href="./#work-billing">商业化复盘</a><a href="./product/#metrics">激活与留存</a><a href="./build/">Team 独立开发</a><a href="./#work-aiugc">AIUGC 生产工具</a><a href="./gov/">政务与工会</a><a href="./#minip">minip · 开发中</a></div></div><div class="library-chapter" data-section="creative">
+        <button type="button" aria-expanded="true" aria-controls="nav-creative"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3H20V21H4Z M4 7H20 M4 17H20 M10 10 14 12 10 14Z"/></svg>
+          <strong>内容作品</strong><small>样片、工作流与个人账号</small><i aria-hidden="true"></i></button>
+        <div class="library-list" id="nav-creative"><a href="./video/">全部内容作品</a><a href="./#films">短片放映室</a><a href="./resume/#cv-makmok">MakMok 制作方法</a><a href="./#channel-bili">B 站 · 日常解剖室</a><a href="./#channel-red">小红书 · 小红看综艺</a><a href="./#channel-wx">视频号 · 梦梦茶话会</a></div></div><div class="library-chapter" data-section="career">
+        <button type="button" aria-expanded="true" aria-controls="nav-career"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12A8 8 0 1 1 12 4 M13 1 16 4 13 7 M12 8V13L16 15"/></svg>
+          <strong>职业经历</strong><small>七段经历与项目档案</small><i aria-hidden="true"></i></button>
+        <div class="library-list" id="nav-career"><a href="./resume/">完整经历与作品</a><a href="./#about">关于我与工具</a><a href="./resume/#job-dealism">交易哲学</a><a href="./resume/#job-zanai">有赞 ZanAI</a><a href="./resume/#job-zhejiang">数字浙江</a><a href="./resume/#job-union">工福科技</a><a href="./resume/#job-education-saas">有赞教育</a><a href="./resume/#job-weishi">高途微师</a><a href="./resume/#job-iflytek">科大讯飞</a></div></div></nav></dialog>
 <main>
 <section class="frame opening"><div class="hello">
 <div class="signature"><div><h1>Flynn<span aria-hidden="true"></span></h1><h2>AI 产品经理 <i>/</i> 独立开发者</h2></div><img src="media/computer.webp" width="152" height="152" alt="" fetchpriority="high"/></div>
-<p>8 年产品经验。在 <a href="./product/">Dealism</a>，我负责销售 Agent、人机交接、订阅计费和海外支付。我还独立设计、开发并推广了 <a href="./build/">Team 版</a>，帮营销机构管理多个达人账号。</p>
+<p>8 年产品经验。我在 <a href="./product/">Dealism</a> 负责海外销售 Agent 和商业化设计，帮商家把社媒问价变成可跟进的询盘。我还独立设计、开发并推广了 <a href="#work-team">Team 版</a>，让营销机构一次给多位达人配好接待规则。</p>
 <div class="highlights" role="group" aria-label="重点成果">
-<a href="./resume/#cv-benchmark"><strong>78%</strong><span>客服离线通过率<small>调整前约 60%</small></span></a>
-<a href="./resume/#cv-instagram"><strong>+14<em>个百分点</em></strong><span>首周激活率变化<small>Instagram 新账号</small></span></a>
-<a href="./resume/#cv-agency"><strong>56%</strong><span>同一规则跨周运行<small>Team 接收账号</small></span></a>
+<a href="#work-agent" data-axis="ai"><strong>78%</strong><span>客服离线通过率<small>Agent 原版约 60%</small></span></a>
+<a href="#work-automation" data-axis="growth"><strong>+14<em>个百分点</em></strong><span>首周激活率变化<small>新客跑通 Instagram</small></span></a>
+<a href="#work-team" data-axis="build"><strong>56%</strong><span>Team 规则跨周运行<small>含代建和测试</small></span></a>
 </div>
-<div class="enter"><a class="primary" href="#skill-ai" aria-haspopup="dialog">看 AI 落地案例</a><a href="./resume/">完整经历与作品</a></div>
+<div class="enter"><a class="primary" href="#work-agent">看产品决策</a><a href="./resume/">7 段经历与作品</a><a href="#films">看短片</a></div>
 </div><div class="cabinet" id="skills">
       <div class="capline"><div class="mode"><a href="#skills" aria-controls="skill-map" aria-current="true"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 1 18 5.5V14.5L10 19 2 14.5V5.5Z M10 5 14 7.5V12.5L10 15 6 12.5V7.5Z"/></svg>通用能力</a><a href="#industries" aria-controls="field-map"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M1 6 10 1 19 6 10 11Z M1 10 10 15 19 10 M1 14 10 19 19 14"/></svg>业务能力</a></div><span id="mode-note">轴长代表关联案例数</span></div>
       <div id="skill-map" class="optics radar" data-scale="19.0">
@@ -77,8 +99,8 @@
             data-i="4" data-label="工福科技 · 浙江与鄂州" data-count="6" data-result="2 套" data-unit="工会系统移交投用"
             aria-label="协作推进，6 个关联案例，工福科技 · 浙江与鄂州，工会系统移交投用2 套">
             <strong>协作推进</strong><small>6 <span>个案例</span></small></a><a class="axis" style="left:10%;top:32.4%" href="#skill-growth" aria-haspopup="dialog"
-            data-i="5" data-label="Instagram · 11 月新规则" data-count="8" data-result="37%" data-unit="开场私信按钮触发率"
-            aria-label="结果复盘，8 个关联案例，Instagram · 11 月新规则，开场私信按钮触发率37%">
+            data-i="5" data-label="Instagram · 9 月与 11 月注册组" data-count="8" data-result="+14" data-unit="首周激活提高的百分点"
+            aria-label="结果复盘，8 个关联案例，Instagram · 9 月与 11 月注册组，首周激活提高的百分点+14">
             <strong>结果复盘</strong><small>8 <span>个案例</span></small></a></div>
         </div>
       <div id="field-map" class="optics rack" hidden><canvas class="trace-view" aria-hidden="true"></canvas><div class="layers"><a class="jacket facet" data-i="0" href="#field-sales" aria-haspopup="dialog"
@@ -105,7 +127,7 @@
       <div class="judgment"><small>从配置助手到第一位真实顾客</small><h3>商家已经和 AI 聊过了，为什么还没开始接待？</h3><p>我把商家和配置助手的对话、顾客与销售 Agent 的对话拆开看。有人看到“已学会”就离开，有人试问价格却被转人工。前者没看到下一步，后者还不敢把顾客交给 AI。</p>
       <div class="card-comparison"><div class="switch-data" role="group" aria-label="选择对照项"><button type="button" aria-pressed="true" data-chart="0">新手路径</button><button type="button" aria-pressed="false" data-chart="1">知识搜索</button></div>
       <div aria-live="polite"><div class="vs"><div><small>用过配置助手</small><b>接近全部</b></div><div><small>接待过真实顾客</small><b>约 7%</b></div><p>5 月新账号抽样。两种对话的对象不同，这次排查用于定位问题。</p></div><div class="vs" hidden><div><small>试聊用户</small><b>约 91%</b></div><div><small>收件箱用户</small><b>约 31%</b></div><p>7 月两组用户各自去重，比较用过知识搜索的比例。两组人不同，不能直接算成流失。</p></div></div></div>
-      <p>我在 PC 上让商家对照资料试问报价，App 先收集经营目标。试聊结束后可以继续验证，也可以连接渠道。后续要追踪商家何时完成第一次真实接待。</p><div class="read-work"><a href="./resume/#cv-agent">完整案例与数据</a><a href="./product/#module-agent">体验商家试聊</a></div></div>
+      <p>我在 PC 上让商家对照资料试问报价，App 先收集经营目标。试聊结束后可以继续验证，也可以连接渠道。后续要追踪商家何时完成第一次真实接待。</p><div class="read-work"><a href="./resume/#cv-agent">完整案例与数据</a><a href="./product/#module-agent">看顾客询价与销售接手</a></div></div>
       <div class="origins"><h3>这项能力是怎么练出来的</h3><div class="through"><a href="./resume/#cv-schools"><b>有赞教育 </b><span>我沿售课订单回访美育机构，找到教务人员切回线下记录的环节。迭代后，教务激活率相对提升约 12%。</span></a><a href="./resume/#cv-reception"><b>有赞 ZanAI </b><span>我区分商家售前与内部 SDR 的线索接待，让两种入口分别留下销售下一步需要的信息。</span></a><a href="./resume/#cv-agent"><b>Dealism </b><span>我把完成配置和接待真实顾客分开，重新设计商家试聊、验证报价和连接渠道的顺序。</span></a></div>
       <div class="related"><a href="./resume/#cv-merchant">商家首次使用</a><a href="./resume/#cv-knowledge">试聊与实聊</a><a href="./resume/#cv-outreach">目标客户筛选</a><a href="./resume/#cv-solutions">政企岗位调研</a><a href="./resume/#cv-agency">机构需求</a><a href="./resume/#cv-minip">创作流程</a></div></div>
       </div></article><article class="spread tint-1" id="skill-business" data-skill="business" hidden>
@@ -159,7 +181,7 @@
       <div class="spread-body sector-body">
       <div class="judgment"><small>有赞 ZanAI · Dealism</small><h3>谁来接住下一条顾客消息？</h3><p>在有赞，我为企微商家和内部销售分别设计首轮接待。到 Dealism，我把 Instagram 的评论转入私信，让销售 Agent 根据店铺资料回答、追问或交接。销售从 Inbox 接手后，AI 只拟稿，发送权回到人手里。</p>
         <div class="read-work"><a href="./product/#module-agent">体验销售接待</a></div>
-      </div><div class="sector-list"><h3>项目与成果</h3><a href="./resume/#cv-agent"><div><b>销售 Agent · PC 与 App</b><small>新账号有过真实顾客对话</small></div><strong>约 7%</strong></a><a href="./resume/#cv-reception"><div><b>有赞 ZanAI · 销售 Agent</b><small>商家企微售前与内部 SDR</small></div><strong>两条接待流程</strong></a><a href="./resume/#cv-knowledge"><div><b>知识库 · 试聊校验</b><small>试聊和真实接待中用过知识搜索的用户占比</small></div><strong>约 91% 与 31%</strong></a><a href="./resume/#cv-inbox"><div><b>Inbox · 人机协同</b><small>新注册账号当日 Inbox 激活率</small></div><strong>约 14% 至 20%</strong></a><a href="./resume/#cv-benchmark"><div><b>Agent 评测 · 多轮对话</b><small>客服专项离线通过率</small></div><strong>约 60% 至 78%</strong></a><a href="./resume/#cv-assistant"><div><b>商家助手 SA · 定时任务</b><small>两端共用一套任务追问方案</small></div><strong>PC 与 App</strong></a><a href="./resume/#cv-evaluation"><div><b>DealOnca · Harness 评测</b><small>定时任务、对话分析的跨日使用占比</small></div><strong>各约两成</strong></a><a href="./resume/#cv-instagram"><div><b>Instagram Automation · 激活与留存</b><small>Instagram 新账号首周激活率</small></div><strong>提高约 14 个百分点</strong></a><a href="./resume/#cv-outreach"><div><b>Automation · 运维与推广</b><small>筛查后符合条件的重点商家占比</small></div><strong>约一成</strong></a></div>
+      </div><div class="sector-list"><h3>项目与成果</h3><a href="./resume/#cv-agent"><div><b>销售 Agent · PC 与 App</b><small>新账号有过真实顾客对话</small></div><strong>约 7%</strong></a><a href="./resume/#cv-reception"><div><b>有赞 ZanAI · 销售 Agent</b><small>商家企微售前与内部 SDR</small></div><strong>两条接待流程</strong></a><a href="./resume/#cv-knowledge"><div><b>知识库 · 试聊校验</b><small>试聊和真实接待中用过知识搜索的用户占比</small></div><strong>约 91% 与 31%</strong></a><a href="./resume/#cv-inbox"><div><b>Inbox · 人机协同</b><small>新注册账号当日 Inbox 激活率</small></div><strong>约 14% 至 20%</strong></a><a href="./resume/#cv-benchmark"><div><b>Agent 评测 · 多轮对话</b><small>客服专项离线通过率</small></div><strong>约 60% 至 78%</strong></a><a href="./resume/#cv-assistant"><div><b>商家助手 SA · 定时任务</b><small>两端共用一套任务追问方案</small></div><strong>PC 与 App</strong></a><a href="./resume/#cv-evaluation"><div><b>DealOnca · Harness 评测</b><small>定时任务、对话分析的跨日使用占比</small></div><strong>各约两成</strong></a><a href="./resume/#cv-instagram"><div><b>Instagram Automation · 激活与留存</b><small>外部新注册账号首周跑通 Instagram 的比例</small></div><strong>提高约 14 个百分点</strong></a><a href="./resume/#cv-outreach"><div><b>Automation · 运维与推广</b><small>筛查后符合条件的重点商家占比</small></div><strong>约一成</strong></a></div>
       </div></article><article class="spread tint-1" id="field-payments" data-field="payments" hidden>
       <div class="spread-title"><span>02</span><h2>海外订阅与支付</h2><svg class="etching" aria-hidden="true" viewBox="-85 -85 170 170"><g><path d="M-81 -5 Q-49 -47 -16 -29 T54 -44 L82 -83"/><path d="M-81 -1 Q-49 -43 -16 -25 T54 -40 L82 -79"/><path d="M-81 3 Q-49 -39 -16 -21 T54 -36 L82 -75"/><path d="M-81 7 Q-49 -35 -16 -17 T54 -32 L82 -71"/><path d="M-81 11 Q-49 -31 -16 -13 T54 -28 L82 -67"/><path d="M-81 15 Q-49 -27 -16 -9 T54 -24 L82 -63"/><path d="M-81 19 Q-49 -23 -16 -5 T54 -20 L82 -59"/><path d="M-81 23 Q-49 -19 -16 -1 T54 -16 L82 -55"/><path d="M-81 27 Q-49 -15 -16 3 T54 -12 L82 -51"/><path d="M-81 31 Q-49 -11 -16 7 T54 -8 L82 -47"/><path d="M-81 35 Q-49 -7 -16 11 T54 -4 L82 -43"/><path d="M-81 39 Q-49 -3 -16 15 T54 0 L82 -39"/><path d="M-81 43 Q-49 1 -16 19 T54 4 L82 -35"/><path d="M-81 47 Q-49 5 -16 23 T54 8 L82 -31"/><path d="M-81 51 Q-49 9 -16 27 T54 12 L82 -27"/><path d="M-81 55 Q-49 13 -16 31 T54 16 L82 -23"/><path d="M-81 59 Q-49 17 -16 35 T54 20 L82 -19"/><path d="M-81 63 Q-49 21 -16 39 T54 24 L82 -15"/><path d="M-81 67 Q-49 25 -16 43 T54 28 L82 -11"/><path d="M-81 71 Q-49 29 -16 47 T54 32 L82 -7"/><path d="M-81 75 Q-49 33 -16 51 T54 36 L82 -3"/><path d="M-81 79 Q-49 37 -16 55 T54 40 L82 1"/></g></svg></div>
       <div class="spread-body sector-body">
@@ -193,33 +215,71 @@
       </div></article>
        </dialog>
 <section id="projects" class="frame block">
-
-    <div class="work-head"><h2>项目索引</h2><a href="#notes">体验 Dealism</a><a href="./resume/">全部 28 个案例</a></div>
-    <div class="work-rail"><article class="work-item" style="--i:0" data-slot="0">
-        <div class="work-row"><a class="open-work" href="./product/#case6"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 8 Q19 5 32 9 L34 25 12 27 6 32 7 25 5 10Z M13 14v3m12-4v3m-11 5q6 3 10-1 M19 7 19 3m-2 0 4 0"/></svg>
-         <h3>Sales Agent</h3><em>顾客问价时，AI 该回答还是转人工？</em><span>销售接待与评测</span></a><button class="reveal-work" aria-label="查看 Sales Agent 成果与案例" aria-expanded="false" aria-controls="work-0"><i></i></button></div>
-        <div class="work-detail" id="work-0" hidden><div><b>78%</b><span>客服专项离线通过率，原版约 60%</span></div><p>同一批客服题复测。可查价就回答，缺少条件就追问，需承诺库存再交给销售。</p><div class="case-trail"><a href="./resume/#cv-agent">产品设计</a><a href="./resume/#cv-knowledge">知识库</a><a href="./resume/#cv-benchmark">评测对照</a><a href="./resume/#cv-evaluation">跟进评测</a></div></div></article><article class="work-item" style="--i:1" data-slot="1">
-        <div class="work-row"><a class="open-work" href="./product/#module-inbox"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 12 29 7 36 26 12 33Z M5 12 21 20 29 8 M11 31 16 19M23 18 34 25"/></svg>
-         <h3>Inbox</h3><em>人工接手后，怎样避免 AI 抢答？</em><span>人机协同</span></a><button class="reveal-work" aria-label="查看 Inbox 成果与案例" aria-expanded="false" aria-controls="work-1"><i></i></button></div>
-        <div class="work-detail" id="work-1" hidden><div><b>+6 个百分点</b><span>新账号当日激活率同期变化</span></div><p>我拆分接管状态与发送权限。外部注册组 9 月约 14%，11 月约 20%，同期开通路径也有变化。</p><div class="case-trail"><a href="./resume/#cv-inbox">接管策略</a><a href="./resume/#cv-assistant">商家助手</a></div></div></article><article class="work-item" style="--i:2" data-slot="2">
-        <div class="work-row"><a class="open-work" href="./product/#module-automation"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 8Q19 5 29 7L27 20 16 22 10 27 11 22 6 22Z M14 12 22 11M13 16 19 15 M32 15 34 27 29 27 31 33 24 29 17 29"/></svg>
-         <h3>Automation</h3><em>一条评论，怎样变成可跟进的私信？</em><span>Instagram 评论转私信</span></a><button class="reveal-work" aria-label="查看 Automation 成果与案例" aria-expanded="false" aria-controls="work-2"><i></i></button></div>
-        <div class="work-detail" id="work-2" hidden><div><b>约 37%</b><span>带跟进的开场私信触发按钮的比例</span></div><p>11 月新建规则首 14 天内，点按钮触发的跟进约 96% 执行成功。按执行记录统计。</p><div class="case-trail"><a href="./resume/#cv-instagram">激活与跟进</a><a href="./resume/#cv-outreach">获客推广</a></div></div></article><article class="work-item" style="--i:3" data-slot="3">
-        <div class="work-row"><a class="open-work" href="./build/"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4a5 5 0 1 0 1 0M17 14 10 22M23 14l6 8 M8 22a5 5 0 1 0 1 0M29 22a5 5 0 1 0 1 0M15 28h8"/></svg>
-         <h3>Team</h3><em>一套品牌规则，怎样交给多个达人？</em><span>独立开发与推广</span></a><button class="reveal-work" aria-label="查看 Team 成果与案例" aria-expanded="false" aria-controls="work-3"><i></i></button></div>
-        <div class="work-detail" id="work-3" hidden><div><b>约 48%</b><span>接收账号中，同一规则两周运行至少 7 天</span></div><p>我把品牌配置分发给不同达人，允许独立调整话术。按成功送达账号去重，含代建及测试。</p><div class="case-trail"><a href="./resume/#cv-agency">开发与采用</a><a href="./resume/#cv-attribution">效果归因</a></div></div></article><article class="work-item" style="--i:4" data-slot="4">
-        <div class="work-row"><a class="open-work" href="./product/#module-billing"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 11 L31 5 Q34 6 36 26 L9 33Z M6 17 32 11M12 25l7-2 M27 20l4-1 1 4-4 1Z"/></svg>
-         <h3>Billing</h3><em>试用额度用完了，商家为什么还没买？</em><span>订阅、积分与海外支付</span></a><button class="reveal-work" aria-label="查看 Billing 成果与案例" aria-expanded="false" aria-controls="work-4"><i></i></button></div>
-        <div class="work-detail" id="work-4" hidden><div><b>约 5 万</b><span>历史账号分批完成用量迁移</span></div><p>我设计任务计量与旧权益迁移。新客两周首订约 0.5% 持平，首次续扣约 50% 至 52%。</p><div class="case-trail"><a href="./resume/#cv-credits">改造复盘</a><a href="./resume/#cv-payments">巴西支付</a></div></div></article><article class="work-item" style="--i:5" data-slot="5">
-        <div class="work-row"><a class="open-work" href="./video/"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 13 28 14 27 30 5 28Z M28 18 36 14 35 29 28 24 M11 4a4 4 0 1 0 1 0 M23 3a5 5 0 1 0 1 0 M13 18 20 21 13 25Z"/></svg>
-         <h3>AIUGC</h3><em>如何复用画面，批量制作多语种视频？</em><span>数字人生产与数据看板</span></a><button class="reveal-work" aria-label="查看 AIUGC 成果与案例" aria-expanded="false" aria-controls="work-5"><i></i></button></div>
-        <div class="work-detail" id="work-5" hidden><div><b>多语种</b><span>素材、音轨与成片版本可回查</span></div><p>我开发 AIUGC 的数字人工具和看板。另为 MakMok 提供 11 支样片及其制作工作流。</p><div class="case-trail"><a href="./resume/#cv-studio">工具开发</a><a href="./resume/#cv-makmok">样片制作</a></div></div></article><article class="work-item" style="--i:6" data-slot="6">
-        <div class="work-row"><a class="open-work" href="./gov/"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 4 27 6 25 18 M17 32 5 30 8 4 M12 12l9 1M11 17l5 1 M23 16a7 7 0 1 0 1 0 M28 29l6 6"/></svg>
-         <h3>Public Tech</h3><em>审查人员如何追溯 AI 判断的法规依据？</em><span>数字浙江与工福科技</span></a><button class="reveal-work" aria-label="查看 Public Tech 成果与案例" aria-expanded="false" aria-controls="work-6"><i></i></button></div>
-        <div class="work-detail" id="work-6" hidden><div><b>约 70%</b><span>一期达标事项范围内的审查精准率</span></div><p>把法规拆成可核查的事项，每条疑点附上原文与依据。另有监督应用初验和两地工会系统交付。</p><div class="case-trail"><a href="./resume/#cv-review-ai">智能审查</a><a href="./resume/#cv-supervision">法治监督</a><a href="./resume/#cv-permissions">审批权限</a><a href="./resume/#cv-delivery">两地交付</a></div></div></article>
-      <div class="work-cursor" aria-hidden="true"><div class="work-print">
-        <small></small><b></b><span></span><em></em></div></div>
-    </div></section><section id="notes"><div class="frame notes"><div class="margin-note"><small>DEALISM　/　决策手记</small><div data-note="team"><h2>一套规则，<br>怎么交给多个达人？</h2><p>我把品牌的标准配置做成每个账号都能修改的副本。交付后沿同一条规则追踪，约 56% 的接收账号两周都有执行，约 48% 在两周内至少有 7 天成功处理评论。样本包含代建和测试账号。</p><a href="./resume/#cv-agency">查看规则复用</a></div><div data-note="agent" hidden><h2>顾客问价，<br>AI 该在哪一步停下？</h2><p>和强化转接版相比，调整版商品问答通过率从约 13% 升至 80%，应转人工命中率却从约 96% 降至 85%。我会把投诉、退款和明确要求人工的场景单独复测。</p><a href="./resume/#cv-benchmark">对照三个版本</a></div><div data-note="billing" hidden><h2>额度用完了，<br>为什么没人买？</h2><p>一周抽样里，约七成用完额度的账号没有打开过付费页。有的商家光是导入历史消息就会用完额度。我测算了基础接待、分析与跟进的成本，提出单卖基础接待，最终保留订阅周期，按任务计量。</p><a href="./resume/#cv-credits">核对首订与续费</a></div></div><div class="casefile"><svg class="story-icons" aria-hidden="true"><defs>
+    <div class="work-head"><h2>代表项目</h2><a href="./product/">产品演示</a><a href="./resume/">全部 28 个案例</a></div>
+    <div class="work-rail"><article class="work-item" id="work-agent"><details>
+        <summary class="work-row"><span class="open-work">
+          <svg aria-hidden="true" viewBox="0 0 40 40"><path pathLength="1" d="M8 8 Q19 5 32 9 L34 25 12 27 6 32 7 25 5 10Z M13 14v3m12-4v3m-11 5q6 3 10-1 M19 7 19 3m-2 0 4 0"/></svg>
+          <strong>Sales Agent</strong><em>把报价交给 AI，把库存承诺留给店员</em><span>客服离线通过率约 60% 至 78%</span></span>
+          <span aria-hidden="true" class="reveal-work"><i></i></span></summary>
+        <div class="work-detail">
+         <div><h3>我负责销售 Agent 的 PC 和 App 方案、知识校验与多轮评测。</h3><p>抽样时，几乎所有新用户都和配置助手聊过，只有约 7% 留下了真正的顾客对话。我把试聊提前到渠道授权前。商家先拿自己店里的商品试一次，看到 AI 会问什么、凭什么报价，再决定要不要让它接客。</p></div>
+         <div><h3>客服题通过率改善，转接仍有风险</h3><p>我建立了约 200 条固定多轮用例。调整版对比原版，客服专项约从 60% 升至 78%。换成和强化转接版比较，商品问答约从 13% 回到 80%，应转人工命中却从约 96% 降至 85%。退款和投诉需要单独复测。</p></div>
+         <div class="case-trail"><a href="#file-agent">试一次顾客问价</a><a href="./resume/#cv-benchmark">三版评测</a><a href="./resume/#cv-agent">跨端设计</a><a href="./resume/#cv-knowledge">知识校验</a><a href="./resume/#cv-evaluation">跟进误判</a><a href="./resume/#cv-reception">有赞 ZanAI</a><button type="button" data-share="work-agent">复制本案链接</button></div>
+        </div></details></article><article class="work-item" id="work-inbox"><details>
+        <summary class="work-row"><span class="open-work">
+          <svg aria-hidden="true" viewBox="0 0 40 40"><path pathLength="1" d="M4 12 29 7 36 26 12 33Z M5 12 21 20 29 8 M11 31 16 19M23 18 34 25"/></svg>
+          <strong>Inbox</strong><em>销售一旦发言，AI 只拟稿</em><span>两种接管路径进入联调</span></span>
+          <span aria-hidden="true" class="reveal-work"><i></i></span></summary>
+        <div class="work-detail">
+         <div><h3>我设计会话状态、发送权限和跨端接管流程，提出联调验收条件。</h3><p>顾客希望找真人时，AI 应先告知转接，再停止自动回复。销售已经在 WhatsApp 发了消息，再补一句“转接中”反而打断对话。我把主动发言视为接管，AI 退回草稿模式，发送权交给销售。</p></div>
+         <div><h3>先查谁能回复，再查有没有发出去</h3><p>我按来信、接管、渠道绑定和发送回执逐层排查。9 月到 11 月，外部注册组当天激活 Inbox 的比例约从 14% 到 20%。同期渠道与新手引导也有变化，尚无法拆出接管设计的独立贡献。</p></div>
+         <div class="case-trail"><a href="product/#module-inbox">切换接待模式</a><a href="./resume/#cv-inbox">联调与排查</a><a href="./resume/#cv-assistant">助手权限</a><a href="./resume/#cv-evaluation">任务验收</a><button type="button" data-share="work-inbox">复制本案链接</button></div>
+        </div></details></article><article class="work-item" id="work-automation"><details>
+        <summary class="work-row"><span class="open-work">
+          <svg aria-hidden="true" viewBox="0 0 40 40"><path pathLength="1" d="M7 8Q19 5 29 7L27 20 16 22 10 27 11 22 6 22Z M14 12 22 11M13 16 19 15 M32 15 34 27 29 27 31 33 24 29 17 29"/></svg>
+          <strong>Automation</strong><em>把评论转私信做成商家能填完的模板</em><span>授权后建规则约 41% 至 73%</span></span>
+          <span aria-hidden="true" class="reveal-work"><i></i></span></summary>
+        <div class="work-detail">
+         <div><h3>我设计 Instagram 评论自动化，跟进执行故障，也做上线后的客户筛选与推广。</h3><p>店主想接住问价，我先做关键词、开场私信和跟进按钮，暂缓通用流程编辑器。同一个人重复留言只发一次，换帖问另一件商品可以重新接待。我还搭了每日工作流，筛选有销售或预约需求的万粉商家，查重后按语种发邮件。</p></div>
+         <div><h3>更多商家跑通了第一条规则</h3><p>对比 9 月和 11 月的全部外部新注册账号，首周跑通 Instagram 的比例提高约 14 个百分点。只看已激活账号，原规则次周再运行约从 40% 升至 59%。流量来源也在变，新客首次实付没有同步改善。</p></div>
+         <div class="case-trail"><a href="product/#module-automation">试一次跨帖问价</a><a href="./resume/#cv-instagram">激活与次周复用</a><a href="./resume/#cv-outreach">筛客与邮件</a><a href="./product/#metrics">看数据对照</a><button type="button" data-share="work-automation">复制本案链接</button></div>
+        </div></details></article><article class="work-item" id="work-team"><details>
+        <summary class="work-row"><span class="open-work">
+          <svg aria-hidden="true" viewBox="0 0 40 40"><path pathLength="1" d="M20 4a5 5 0 1 0 1 0M17 14 10 22M23 14l6 8 M8 22a5 5 0 1 0 1 0M29 22a5 5 0 1 0 1 0M15 28h8"/></svg>
+          <strong>Team</strong><em>机构批量下发，达人各自确认后启用</em><span>约 56% 接收账号跨周运行</span></span>
+          <span aria-hidden="true" class="reveal-work"><i></i></span></summary>
+        <div class="work-detail">
+         <div><h3>我独立完成营销机构版的原型、产品设计、前后端开发、推广演示与维护。</h3><p>机构不想为每个达人重配一遍，达人又担心发错品牌话术。我复用主产品的授权和消息服务，给每个账号分发独立副本。默认只下发，核对帖子和话术后再启用。品牌用只读报告按帖比较私信和点击。</p></div>
+         <div><h3>同一条规则，第二周还在工作吗？</h3><p>我把分发批次、接收账号和执行记录关联起来。在下发成功且观察满两周的账号中，约 69% 至少跑通一次，约 56% 两周都跑通同一规则。样本含代建和测试账号。一个人也能代管多个账号，机构采购和多人协作都要另行验证。</p></div>
+         <div class="case-trail"><a href="#file-team">模拟一次达人活动</a><a href="./resume/#cv-agency">规则使用数据</a><a href="./resume/#cv-attribution">协作与付费</a><a href="./build/">开发与推广</a><button type="button" data-share="work-team">复制本案链接</button></div>
+        </div></details></article><article class="work-item" id="work-billing"><details>
+        <summary class="work-row"><span class="open-work">
+          <svg aria-hidden="true" viewBox="0 0 40 40"><path pathLength="1" d="M4 11 L31 5 Q34 6 36 26 L9 33Z M6 17 32 11M12 25l7-2 M27 20l4-1 1 4-4 1Z"/></svg>
+          <strong>商业化</strong><em>把试用价值和价格门槛分开查</em><span>迁移前后两周首订均约 0.5%</span></span>
+          <span aria-hidden="true" class="reveal-work"><i></i></span></summary>
+        <div class="work-detail">
+         <div><h3>我在 6 月接手计费改造，测算任务成本、设计用量明细和权益迁移，参与修改与测试扣费公式。</h3><p>涨价后新客付费回落。一周抽样里，约七成耗尽额度的账号没打开付费页。导入历史消息也扣量，有人还没接到一次询价。我建议把成本较低的基础接待单卖。最终保留订阅周期，按任务扣积分，8 月分批迁移约 5 万个历史账号。</p></div>
+         <div><h3>首订持平，整体续扣受老客占比影响</h3><p>7 月与 9 月外部注册组的两周首订实付率均约 0.5%。同渠道月付整体续扣约从 44% 到 58%，只看首次续扣则是约 50% 到 52%。外部订阅净收款按雷亚尔计约增 9%，美元约降 50%。现有对照无法证明整体增收。</p></div>
+         <div class="case-trail"><a href="product/#metrics-renew">对照两种续费口径</a><a href="./resume/#cv-credits">迁移与净收款</a><a href="./resume/#cv-payments">Stripe 与巴西 Pix</a><a href="#file-billing">模拟方案取舍</a><button type="button" data-share="work-billing">复制本案链接</button></div>
+        </div></details></article><article class="work-item" id="work-aiugc"><details>
+        <summary class="work-row"><span class="open-work">
+          <svg aria-hidden="true" viewBox="0 0 40 40"><path pathLength="1" d="M7 13 28 14 27 30 5 28Z M28 18 36 14 35 29 28 24 M11 4a4 4 0 1 0 1 0 M23 3a5 5 0 1 0 1 0 M13 18 20 21 13 25Z"/></svg>
+          <strong>AIUGC</strong><em>让运营按脚本和语言找回每一版成片</em><span>数字人制作与数据看板已串联</span></span>
+          <span aria-hidden="true" class="reveal-work"><i></i></span></summary>
+        <div class="work-detail">
+         <div><h3>我开发了内部数字人生产工具与看板。另为 MakMok 制作样片和配套工作流。</h3><p>一条口播同时发往多个市场，替换配音后容易用错字幕或找错成片。我把素材管理、音色复用、批量上传、剪辑模板、预览与发布状态串起来，运营可以按版本追到对应的音轨、画面和数据。</p></div>
+         <div><h3>换一条音轨，还要重排哪些动作？</h3><p>在 MakMok 样片中，我把角色、机位与对白的时间点分开配置。以《那把钥匙》为例，换语言时保留场景和角色，重新对齐手部动作、表情和台词停顿。这里收录了 11 支成片，覆盖 5 种画风和 3 种语言。</p></div>
+         <div class="case-trail"><a href="product/#case3">切换多语种预览</a><a href="./resume/#cv-studio">工具开发</a><a href="./resume/#cv-makmok">样片与工作流</a><a href="#films">播放样片</a><button type="button" data-share="work-aiugc">复制本案链接</button></div>
+        </div></details></article><article class="work-item" id="work-gov"><details>
+        <summary class="work-row"><span class="open-work">
+          <svg aria-hidden="true" viewBox="0 0 40 40"><path pathLength="1" d="M8 4 27 6 25 18 M17 32 5 30 8 4 M12 12l9 1M11 17l5 1 M23 16a7 7 0 1 0 1 0 M28 29l6 6"/></svg>
+          <strong>政务 AI</strong><em>每个审查疑点都能回到原文和依据</em><span>一期达标事项精准率约 70%</span></span>
+          <span aria-hidden="true" class="reveal-work"><i></i></span></summary>
+        <div class="work-detail">
+         <div><h3>在数字浙江，我负责智能备案审查与法治监督应用，跟进业务汇报、基层试用和培训。</h3><p>审查人员要解释具体哪句话、可能违反哪条规定。我把八个领域的两百余项审查指引拆成可核对的事项，保留文件原句、相关依据和适用条件。最终判断交给业务人员。</p></div>
+         <div><h3>验收时把覆盖范围和精准率分开看</h3><p>一期重点模块中约半数事项达标，约 70% 的精准率只对应这部分事项。另一项法治监督应用从反馈中发现公平竞争线索，完成全省培训和初验。公开报道可以核对项目背景。</p></div>
+         <div class="case-trail"><a href="gov/#gov">查审查示例与报道</a><a href="./resume/#cv-review-ai">智能审查</a><a href="./resume/#cv-supervision">法治监督</a><a href="./resume/#cv-permissions">工会权限</a><a href="./resume/#cv-delivery">两地交付</a><button type="button" data-share="work-gov">复制本案链接</button></div>
+        </div></details></article></div></section><section id="notes"><div class="frame notes"><div class="margin-note"><small>DEALISM　/　决策手记</small><div data-note="team"><h2>一套规则，<br>怎么交给多个达人？</h2><p>我把品牌配置分发成独立副本。默认先让达人核对帖子和话术，也支持运营确认范围后直接启用。下发成功且观察满两周的接收账号中，约 56% 两周都跑通同一规则，约 48% 至少运行了 7 天。含代建和测试账号。</p><a href="./resume/#cv-agency">查看规则复用</a></div><div data-note="agent" hidden><h2>顾客问价，<br>AI 该在哪一步停下？</h2><p>和强化转接版相比，调整版商品问答通过率从约 13% 升至 80%，应转人工命中率却从约 96% 降至 85%。我会把投诉、退款和明确要求人工的场景单独复测。</p><a href="./resume/#cv-benchmark">对照三个版本</a></div><div data-note="billing" hidden><h2>涨价后付费回落，<br>我先查了试用记录</h2><p>一周抽样里，约七成用完额度的账号没有打开过付费页。有的商家光是导入历史消息就会用完额度。我测算了基础接待、分析与跟进的成本，提出单卖基础接待，最终保留订阅周期，按任务计量。</p><a href="./resume/#cv-credits">核对首订与续费</a></div></div><div class="casefile"><svg class="story-icons" aria-hidden="true"><defs>
      <g id="scene-mountain"><path d="m2 19 7-13 4 7 3-5 6 11zM7 10l2 2 2-2"/></g>
      <g id="scene-mail"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></g>
      <g id="scene-check"><path d="m4 12 5 5L20 6"/></g>
@@ -454,8 +514,8 @@
 
 <section class="frame block" id="about">
     <div class="partition"><b>经历</b><a href="./resume/">完整履历与作品</a></div>
-    <div class="bio"><div><h2>Flynn<span>.</span></h2><h3>左逸飞 · 杭州</h3><p>从机构里的教务老师到海外店主，我习惯沿着一笔订单、一次询价，找到用户停下来的地方。现在我也自己写代码，把原型交给第一批用户试。</p><small>Figma · SQL · Codex · Claude<br>Blender · Remotion · FFmpeg</small></div>
-    <div class="years"><a href="./resume/#job-dealism"><time>2025.07 – 至今</time><strong>交易哲学</strong><span>AI 销售产品与 Team 独立开发</span></a><a href="./resume/#job-zanai"><time>2025.01 – 2025.07</time><strong>有赞 ZanAI</strong><span>企微助手与内部 SDR 首轮接待</span></a><a href="./resume/#job-zhejiang"><time>2023.10 – 2025.01</time><strong>数字浙江</strong><span>智能备案审查与法治监督</span></a><a href="./resume/#job-union"><time>2022.08 – 2023.09</time><strong>工福科技</strong><span>工会平台、组织与审批权限</span></a><a href="./resume/#job-education-saas"><time>2021.08 – 2022.04</time><strong>有赞教育</strong><span>线下课交易与履约</span></a><a href="./resume/#job-weishi"><time>2019.08 – 2021.08</time><strong>高途微师</strong><span>商家增长、作业产品与内容风控</span></a><a href="./resume/#job-iflytek"><time>2018.07 – 2019.08</time><strong>科大讯飞</strong><span>彩铃订购与个性化推荐</span></a></div></div></section>
+    <div class="bio"><div><h2>Flynn<span>.</span></h2><h3>左逸飞 · 杭州</h3><p>从机构里的教务老师到海外店主，我习惯沿着一笔订单、一次询价，找到用户停下来的地方。现在我也自己写代码，把原型交给第一批用户试。</p><small>我用 Figma 画交互，用 SQL 查使用路径，和 Codex、Claude 一起写代码。做短片时，我用 Blender、Remotion 和 FFmpeg 处理镜头与声音。</small></div>
+    <div class="years"><a href="./resume/#job-dealism"><time>2025.07 – 至今</time><strong>交易哲学</strong><span>AI 销售与计费，独立开发并推广 Team</span></a><a href="./resume/#job-zanai"><time>2025.01 – 2025.07</time><strong>有赞 ZanAI</strong><span>企微助手与内部 SDR 首轮接待</span></a><a href="./resume/#job-zhejiang"><time>2023.10 – 2025.01</time><strong>数字浙江</strong><span>智能审查与法治监督，完成省级初验</span></a><a href="./resume/#job-union"><time>2022.08 – 2023.09</time><strong>工福科技</strong><span>重做审批权限，两地系统移交投用</span></a><a href="./resume/#job-education-saas"><time>2021.08 – 2022.04</time><strong>有赞教育</strong><span>线下课履约，美育教务激活率相对提升约 12%</span></a><a href="./resume/#job-weishi"><time>2019.08 – 2021.08</time><strong>高途微师</strong><span>作业次周留存超 25%，审核成本降低约 90%</span></a><a href="./resume/#job-iflytek"><time>2018.07 – 2019.08</time><strong>科大讯飞</strong><span>彩铃订购率相对提升约 25%</span></a></div></div></section>
 </main>
 <footer class="frame colophon"><a href="#home">Flynn</a><a href="https://github.com/CainAbel/Flynn" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#home">回到顶部</a></footer>
 <div id="announce" role="status" hidden></div></body></html>

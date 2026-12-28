@@ -100,11 +100,6 @@
     });
   });
 
-  watch("#chart", chart => {
-    chart.querySelectorAll(".barpair i").forEach((bar, i) => enter(bar, i * 30, "scaleX(.08)"));
-    enter(find("#inference"), 140);
-  });
-
   const flow = find("#flow");
   const step = find("#step");
   if (flow && step) {

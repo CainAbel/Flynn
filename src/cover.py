@@ -78,7 +78,7 @@ def featured_work(view, ext):
         head,caption = '政企项目交付','公开资料介绍项目背景，个人职责由我陈述。'
     elif view == 'build':
         items = [
-            ('接入','成员注册和品牌授权分别显示。可复用邀请链接，让机构能陆续接入新客户。','manual','使用指南'),
+            ('接入','成员注册和达人账号的渠道授权分别显示。可复用邀请链接，让机构能陆续接入新客户。','manual','使用指南'),
             ('分发','批量分发自动化规则、销售 Agent 和品牌知识。每个账号独立核对帖子与话术。','team','Team 官网'),
             ('归因','按达人和帖子比较私信与链接点击，修正重复归因。品牌方可查只读报告，无需进入运营后台。','#story','交付复盘')]
         head,caption = 'Dealism Team','渠道授权和消息服务沿用主产品。我独立完成机构版从原型到维护和推广演示的工作。'
@@ -86,6 +86,6 @@ def featured_work(view, ext):
         raise ValueError(view)
     rows = ''
     for title,detail,key,link in items:
-        target = ext(key,link) if key!='#story' else '<a class="external" href="../resume/#cv-agency">交付复盘</a>'
+        target = ext(key,link) if key!='#story' else '<a class="external" href="../resume/#cv-attribution">看归因修正</a>'
         rows+=f'<div><h3>{title}</h3>{target}<p>{detail}</p></div>'
     return f'<div class="project-record"><h2>{head}</h2>{rows}<small>{caption}</small></div>'

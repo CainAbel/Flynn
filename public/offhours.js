@@ -7,7 +7,7 @@
   const names = panels.map(panel => panel.querySelector('h3').firstChild.textContent.trim());
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let selected = 0;
-  function change(index) {
+  function change(index,update=true) {
     const prev = selected;
     selected = (index + tabs.length) % tabs.length;
     tabs.forEach((btn, i) => {
@@ -17,6 +17,7 @@
       cards[i].setAttribute('aria-label', i === selected
         ? names[i] + '，点击切换到' + names[(i+1)%tabs.length] : '查看' + names[i]);
     });
+    if(update)history.replaceState(null,'','#channel-'+panels[selected].id.slice(3));
     if (!motion.matches && selected !== prev) {
       cards[selected].animate([{translate:'-10% -8%',rotate:'-4deg'},{translate:'0 0',rotate:'0deg'}],
         {duration:520,easing:'cubic-bezier(.22,.84,.3,1)'});
@@ -34,6 +35,14 @@
     });
     cards[i].addEventListener('click', () => change(i === selected ? i+1 : i));
   });
+  function restoreAccount(){
+    const index=panels.findIndex(panel=>'#channel-'+panel.id.slice(3)===location.hash);
+    if(index<0)return;
+    change(index,false);
+    requestAnimationFrame(()=>root.querySelector('#channel').scrollIntoView({block:'start',behavior:'instant'}));
+  }
+  addEventListener('hashchange',restoreAccount);
+  restoreAccount();
   const stack = root.querySelector('.oh-stack');
   let start;
   stack.addEventListener('touchstart', e => {start=e.touches[0]}, {passive:true});

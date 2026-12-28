@@ -83,21 +83,6 @@
   }
   dialog.addEventListener('close',()=>{if(typeof sync==='function')sync()});
   launcher?.addEventListener('click',open);
-  for(const share of document.querySelectorAll('.reader>div>button,header.wrap>button')){
-    const btn=document.createElement('button');
-    btn.type='button';
-    btn.className='find-shortcut';
-    btn.setAttribute('aria-label','搜索案例、能力与短片');
-    btn.title='搜索  /';
-    btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>';
-    btn.onclick=open;
-    if(share.closest('header')){
-      const group=document.createElement('div');
-      group.className='find-actions';
-      share.before(group);
-      group.append(btn,share);
-    }else share.before(btn);
-  }
   dialog.querySelector('button').onclick = () => dialog.close();
   dialog.onclick = e => { if (e.target===dialog) dialog.close(); };
   input.oninput = render;
