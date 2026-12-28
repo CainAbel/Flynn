@@ -10,6 +10,8 @@
 
 [过往五段工作](https://flynn-works.pages.dev/journey/) 将早期项目与今天的决策放在一起。可直接体验[数字工会会员归属](https://flynn-works.pages.dev/gov/#membership)，或对照[转人工策略](https://flynn-works.pages.dev/product/?baseline=handoff#tradeoff)、[首周激活后的持续运行与新增配置](https://flynn-works.pages.dev/product/#metrics-repeat)。
 
+点首页图形中央的「拆开」，选择一片查看对应能力。[七个代表项目](https://flynn-works.pages.dev/#projects)各自点亮用到的部分。展开项目，切换能力可以对照判断依据与实际案例。
+
 ## 运行
 
 使用 Python 3.10 以上版本，无需安装前端依赖。
@@ -26,6 +28,7 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory public
 - `src/build.py` 生成首页、四个专题、完整经历和三组精选。每个专题聚焦自己的内容。
 - `src/studio.py`、`public/studio.js`、`public/studio.css` 管理个人首页。minip 使用本站原创的虚构文本演示栏目切换。
 - `public/reader.js` 保留当前章节的分享入口，`public/app.js` 将旧的跨页锚点引导到对应专题。
+- `src/composition.py` 与 `src/emblem.py` 生成能力和项目的关联、图标与页眉标志。`public/composition.js` 绘制六片曲面，`src/skill_evidence.py` 维护能力和行业实例。
 - `src/cover.py`、`public/cover.js` 和 `public/cover.css` 管理首页项目切换，以及独立开发和政企项目的首屏。
 - `src/career.py` 维护项目正文。 `src/results.py` 保存逐项审核过的公开量级、约数、样本说明与复盘，`public/cv.js` 与 `public/archive.css` 处理逐项展开、分享和打印，`src/scorebook.py` 从同一份数据生成产品页的阶段对照。
 - `src/links.json`、`src/player.html`、`src/accounts.html` 分别维护项目参考、无边框竖屏播放器和个人账号。

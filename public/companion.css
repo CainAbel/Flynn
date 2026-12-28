@@ -1,35 +1,3 @@
-/* Same footprint as the original .signature img, including the narrowest screens. */
-.signature .desk-pet{
-  display:block;position:relative;background:none;border-radius:15%;
-  width:36%;aspect-ratio:1;margin:-15px 2% -15px 0;
-  transform:rotate(4deg);-webkit-tap-highlight-color:transparent;
-}
-@media(max-width:1080px){.signature .desk-pet{width:32%;margin-right:0}}
-@media(max-width:900px){.signature .desk-pet{width:30%}}
-@media(max-width:760px){.signature .desk-pet{width:33%}}
-@media(max-width:370px){.signature .desk-pet{width:30%}}
-.signature .desk-pet :is(img,svg){
-  display:block;position:absolute;inset:0;width:100%;height:100%;margin:0;
-  transform:none;transition:none;pointer-events:none;stroke:none;
-}
-.desk-pet :is(.pet-love,.pet-laugh),.desk-pet[data-mood] .pet-eyes{display:none}
-.desk-pet[data-mood="love"] .pet-love,.desk-pet[data-mood="laugh"] .pet-laugh{display:inline}
-@keyframes crt-blink{
-  0%,56%,59%,100%{transform:scaleY(1)}
-  57%,58%{transform:scaleY(.17)}
-}
-@media(prefers-reduced-motion:no-preference){
-  .signature .desk-pet{transition:transform .32s var(--slide)}
-  .signature .desk-pet:focus-visible{transform:rotate(-3deg) translateY(-4px)}
-  .desk-pet .pet-eyes{transform-box:fill-box;transform-origin:center}
-  .desk-pet.awake .pet-eyes{animation:crt-blink 5.6s linear infinite}
-  .desk-pet :is(.pet-gaze,.pet-smile){transition:transform .15s var(--slide)}
-  .signature .desk-pet[data-mood]{transform:translateY(-5px) rotate(-4deg) scale(1.045)}
-}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
-  .signature .desk-pet:hover{transform:rotate(-3deg) translateY(-4px)}
-}
-
 /* Rotate only the two hubs, with the original hatch marks. Keep the tripod still. */
 :where(.reel-camera){display:block;position:relative;pointer-events:none}
 .reel-camera img{display:block;width:100%;height:auto}

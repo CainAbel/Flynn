@@ -39,7 +39,10 @@
     current=i;
     clearTimeout(reset);
     share.textContent='复制链接';
-    find('.sheet-trace').replaceChildren(entry.querySelector('svg').cloneNode(true));
+    const glyph=entry.querySelector('.case-mark');
+    const thumb=glyph.cloneNode(false);
+    thumb.getContext('2d').drawImage(glyph,0,0);
+    find('.sheet-trace').replaceChildren(thumb);
     find('#sheet-name').textContent=entry.querySelector('strong').textContent;
     find('.sheet-top small').textContent=(i+1)+' / '+entries.length;
     content.replaceChildren(...[...entry.querySelector('.work-detail').children].map(el=>el.cloneNode(true)));

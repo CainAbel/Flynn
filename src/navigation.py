@@ -1,6 +1,7 @@
 """One site index and one navigation depth model, shared by all entry pages."""
 import career
 import abilities
+import emblem
 
 groups = [
     ('ability','能力地图','通用能力与行业经验',
@@ -27,6 +28,7 @@ def header(view):
     home = '#home' if view=='studio' else base
     context = '<a href="#directory" title="打开履历目录">职业经历</a>' if view=='resume' else f'<span>{labels[view]}</span>'
     place = '<span class="at-home">杭州 <time id="local-time"></time></span>' if view=='studio' else ''
+    stamp=emblem.stamp.replace('<svg ', '<svg class="tracked-mark" aria-hidden="true" ') if view=='studio' else f'<img src="{base}mark.svg" width="26" height="26" alt=""/>'
     groups_html=''
     for key,title,desc,path,rows in groups:
         links=''.join(f'<a href="{base}{target}">{name}</a>' for name,target in rows)
@@ -35,7 +37,7 @@ def header(view):
           <strong>{title}</strong><small>{desc}</small><i aria-hidden="true"></i></button>
         <div class="library-list" id="nav-{key}">{links}</div></div>"""
     return f"""<header class="reader" aria-label="全站导航"><div class="station">
-       <a class="reader-brand" href="{home}" aria-label="Flynn 个人主页"><img src="{base}mark.svg" width="26" height="26" alt=""/>Flynn</a>
+       <a class="reader-brand" href="{home}" aria-label="Flynn 个人主页">{stamp}Flynn</a>
        <div class="place">{context}</div>{place}
        <button disabled class="open-search find-shortcut" aria-label="搜索案例、能力与短片" title="搜索">
         <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><kbd>⌘ K</kbd></button>

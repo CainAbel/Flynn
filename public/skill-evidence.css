@@ -1,0 +1,81 @@
+/* The proof column and the existing six-axis browser form one spread. */
+.evidence-stage {
+  --evi-accent:#afe1ff;
+  --evi-secondary:#abb4c4;
+  --copper:var(--evi-accent);
+  --ice:var(--evi-accent);
+  --blue:var(--evi-accent);
+  --font:"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+  display:grid;
+  grid-template-columns:minmax(0,48fr) minmax(0,44fr);
+  gap:8%;
+  align-items:center;
+  padding:clamp(42px,5vw,80px) 0;
+  border-top:1px solid #ffffff20;
+  font:16px/1.65 var(--font);
+  color:#fff;
+}
+.evidence-stage #skills {width:100%;margin:0;min-width:0}
+.evidence-stage #skills:before {inset:0;background:radial-gradient(ellipse at center,#6f9ac512,transparent 73%)}
+.evidence-stage #skills .mode {background:#0a0b0f;border-color:#ffffff22}
+.evidence-stage #skills .mode a {min-height:40px;font-size:14px;letter-spacing:0}
+.evidence-stage #skills .mode a[aria-current] {background:#afe1ff12;box-shadow:0 0 0 1px #afe1ff26 inset}
+.evidence-stage #skills .optics-line {border-color:#ffffff24}
+.evidence-stage #skills .optics-line span {font:13px/1.6 var(--font)}
+.evidence-stage #skills .jacket.selected .legend {transform:translateX(-2px)}
+.evidence-stage #skills .trace-view {filter:hue-rotate(167deg) saturate(.64)}
+.evidence-stage #skills .rim,.evidence-stage #skills .signal,.evidence-stage #skills .halo {stroke:var(--evi-accent)}
+.evidence-stage #skills .pin {fill:#0a0b0f;stroke:var(--evi-accent)}
+.evidence-stage #skills .spoke.selected .pin {fill:var(--evi-accent);stroke:#e9f7ff}
+.evidence-stage #skills .dot {fill:white}
+.evidence-stage #skills .focus-proof {color:white;background:radial-gradient(ellipse 22% 22%,#0a0b0f 35%,#0a0b0fcc 55%,transparent 100%)}
+.evidence-stage #skills .focus-proof span {color:#dae0e8}
+.evidence-stage #skills .dial input::-webkit-slider-thumb {background:var(--evi-accent);border:0;box-shadow:none;width:12px;height:20px;border-radius:8px}
+.evidence-stage #skills .dial input::-moz-range-thumb {background:var(--evi-accent);width:12px;height:20px;border-radius:8px}
+.evidence-stage .evidence-reader {display:grid;min-width:0;align-items:start}
+/* Overlap the twelve texts so scrolling the dial never moves the next section. */
+.evidence-reader .evidence-page {grid-area:1/1;visibility:hidden;min-width:0;pointer-events:none}
+.evidence-reader .evidence-page[data-active=true] {visibility:visible;pointer-events:auto}
+.evidence-stage .evidence-credit {display:flex;align-items:center;gap:14px;min-height:72px}
+.evidence-stage .evidence-credit canvas {display:block;flex:none;width:72px;height:72px}
+.evidence-stage .evidence-credit b {font:550 16px/1.5 var(--font);color:var(--evi-accent)}
+.evidence-stage .evidence-credit b small {margin-right:.7em;font:500 13px/1 var(--font);font-variant-numeric:tabular-nums}
+.evidence-stage .evidence-credit span {display:block;margin-top:3px;font:14px/1.5 var(--font);color:var(--evi-secondary)}
+.evidence-stage .evidence-page h2 {margin:23px 0 14px;font:550 clamp(22px,2.15vw,31px)/1.38 var(--font);letter-spacing:-.028em;color:#fff;text-wrap:balance}
+.evidence-stage .evidence-page p {margin:0;color:var(--evi-secondary);font:400 16px/1.86 var(--font);letter-spacing:.005em;text-wrap:pretty}
+.evidence-stage .evidence-links {display:flex;gap:0 24px;flex-wrap:wrap;margin-top:17px}
+.evidence-stage .evidence-links a {display:inline-flex;align-items:center;min-height:44px;font:500 15px/1.4 var(--font);color:var(--evi-accent)}
+.evidence-stage .evidence-links a:first-child {color:white;text-decoration:underline;text-decoration-color:#fff5;text-underline-offset:6px}
+.evidence-stage .evidence-links a:is(:hover,:focus-visible) {text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:6px}
+@media(prefers-reduced-motion:no-preference){
+  .evidence-page[data-active=true] :is(h2,.evidence-credit) {animation:unfoldEvidence .32s cubic-bezier(.17,.7,.21,1)}
+  @keyframes unfoldEvidence {from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:none}}
+}
+@media(max-width:1000px) {
+  .evidence-stage {gap:5%;grid-template-columns:minmax(0,51fr) minmax(0,44fr)}
+  .evidence-stage #skills .mode a {font-size:13px;padding-inline:7px}
+  .evidence-stage #skills .optics-line span {font-size:12px}
+  .evidence-stage .evidence-credit {min-height:56px}
+  .evidence-stage .evidence-credit canvas {width:56px;height:56px}
+  .evidence-stage .evidence-page h2 {margin:16px 0 10px}
+}
+@media(max-width:760px) {
+  .evidence-stage {grid-template-columns:minmax(0,1fr);gap:20px;padding:32px 0}
+  .evidence-stage #skills {max-width:500px;justify-self:center}
+  .evidence-stage #skills .capline {border:0;padding-top:0}
+  .evidence-stage #skills .mode a {min-height:44px}
+  .evidence-stage .evidence-reader {border-top:1px solid #ffffff20;padding-top:19px}
+  .evidence-stage .evidence-credit {gap:10px}
+  .evidence-stage .evidence-page h2 {margin:13px 0 10px;font-size:21px}
+  .evidence-stage .evidence-page p {line-height:1.76}
+  .evidence-stage .evidence-links {margin-top:10px}
+  .evidence-stage #skills .rack .layers {padding-block:4%;min-height:264px}
+  .evidence-stage #skills .rack {width:100%;min-height:264px}
+}
+@media(max-width:365px) {
+  .evidence-stage #skills .mode a {font-size:12px;padding-inline:6px}
+  .evidence-stage #skills .mode svg {display:none}
+  .evidence-stage #skills .optics-line span {font-size:11px}
+  .evidence-stage .evidence-credit span {font-size:13px}
+  .evidence-stage .evidence-links {gap:0 16px}
+}

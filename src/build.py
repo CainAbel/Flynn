@@ -3,6 +3,7 @@ from pathlib import Path
 import sys
 sys.dont_write_bytecode = True
 import career
+import emblem
 import navigation
 import abilities
 import cover
@@ -11,6 +12,7 @@ import trails
 import json
 src = Path(__file__).resolve().parent
 out = src.parent / "public"
+(out/'mark.svg').write_text(emblem.stamp)
 links = json.loads((src/'links.json').read_text())
 host='https://flynn-works.pages.dev/'
 def ext(key,label):
@@ -201,6 +203,7 @@ def asset_url(match):
 for rendered in [out/'index.html',*(out/k/'index.html' for k in (*routes,'resume',*trails.routes))]:
     markup=rendered.read_text()
     markup=re.sub(r'(?P<start>(?:src|href)="\.\.?/)(?P<path>[\w./-]+\.(?:js|css))"', asset_url, markup)
+    markup=markup.replace('/mark.svg"', '/'+versioned('mark.svg')+'"')
     markup=markup.replace('<body ', f'<body data-index="{versioned("find.json")}" ',1)
     markup=markup.replace(host+'media/flynn.jpg"',host+versioned('media/flynn.jpg')+'"')
     markup=markup.replace(host+'media/reel.jpg"',host+versioned('media/reel.jpg')+'"')

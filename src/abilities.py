@@ -230,7 +230,7 @@ def sheet(r,i):
     steps=''.join(f'<a href="./resume/#cv-{key}"><b>{name} </b><span>{text}</span></a>' for key,name,text in r.history)
     others=''.join(f'<a href="./resume/#cv-{key}">{label}</a>' for key,label in r.links)
     return f"""<article class="spread tint-{i}" id="skill-{r.key}" data-skill="{r.key}" hidden>
-      <div class="spread-title"><span>0{i+1}</span><h2>{r.title}</h2>{motif(r.key)}</div>
+      <div class="spread-title"><span>0{i+1}</span><h2>{r.title}</h2><canvas width="250" height="250" data-pieces="{r.key}" aria-hidden="true"></canvas></div>
       <div class="spread-body">
       <div class="judgment"><small>{r.context}</small><h3>{r.question}</h3><p>{r.decision}</p>
       <div class="card-comparison"><div class="switch-data" role="group" aria-label="选择对照项">{charts}</div>
