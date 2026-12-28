@@ -5,7 +5,6 @@
  .work-row:active,.highlights a:active{background:#ff9b5414}
  .open-work em,.open-work span{min-width:0}
  .work-item summary .reveal-work i{transform:rotate(0)}
- .mode a{min-height:40px}
  .oh-tabs button,.oh-links :is(a,button),.angle button,.casefile button,.years a,.work-head a{min-height:44px}
  .oh-links :is(a,button){display:inline-flex;align-items:center}
  .folio-tools .leave{min-width:42px;height:44px}
@@ -91,7 +90,7 @@
 }
 .sheet-peek{position:absolute;z-index:2;inset:auto auto max(74px,calc(env(safe-area-inset-bottom) + 68px)) 50%;transform:translateX(-50%);border-radius:20px;pointer-events:none;color:#ffba85;font:500 13px/1.35 var(--font);letter-spacing:.01em;background:#101115f2;border:1px solid #72523b;padding:9px 16px;white-space:nowrap}
 @media(max-width:760px){
- .cabinet .mode a,.casefile .simulation :is(.sequence,.go-step,.back-step),.casefile .file-links a,
+ .casefile .simulation :is(.sequence,.go-step,.back-step),.casefile .file-links a,
  .offhours button,.enter a,.frame.colophon a{min-height:44px;min-width:44px}
  .casefile .file-links a,.frame.colophon a{display:inline-flex;align-items:center}
  .sheet-scroll{padding-bottom:max(12px,env(safe-area-inset-bottom))}

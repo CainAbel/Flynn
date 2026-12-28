@@ -12,7 +12,7 @@
   const sections=[...document.querySelectorAll('main section[id],main article[id],#skills,#walkthrough,#supervision,#union,#membership')];
   const small=matchMedia('(max-width:760px)');
   const chapters=[...library.querySelectorAll('.library-chapter')];
-  const context={path:'我的八年',letters:'产品随笔',skills:'能力地图',industries:'业务领域',projects:'代表项目',films:'短片放映室',notes:'决策手记',channel:'个人账号',minip:'minip',about:'职业经历'};
+  const context={path:'我的八年',letters:'产品随笔',skills:'通用能力',industries:'业务领域',projects:'代表项目',films:'短片放映室',notes:'决策手记',channel:'个人账号',minip:'minip',about:'职业经历'};
   function locationKey(){
     if(view==='writing')return document.querySelector('.essay:not([hidden])')?.id||'';
     if(document.body.classList.contains('trail')){
@@ -56,7 +56,6 @@
         return location.hash==='#agent'?'agent':document.querySelector('.module-picks [aria-current]')?.hash.slice(1);
     }
     if(!current)return '';
-    if(home && current.id==='skills' && document.querySelector('.mode a[href="#industries"][aria-current]'))return 'industries';
     if(home && current.id==='channel')return 'channel-'+document.querySelector('.oh-tabs [aria-pressed=true]').getAttribute('aria-controls').slice(3);
     if(home && current.id==='notes')return current.querySelector('article:not([hidden])').id;
     return current.id;

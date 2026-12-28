@@ -1,20 +1,18 @@
-// Read the same selected link as the radar dial, including restored deep links.
+// Keep the visible preview aligned with the selected industry.
 (() => {
-  const stage = document.querySelector('.evidence-stage');
+  const stage = document.querySelector('#industries');
   if (!stage) return;
-  const skills = stage.querySelector('#skills');
   const panels = new Map([...stage.querySelectorAll('[data-proof-for]')].map(p => [p.dataset.proofFor, p]));
   let active = stage.querySelector('[data-active="true"]');
   function sync() {
-    const axis = skills.querySelector('.optics:not([hidden]) .layers a.selected');
+    const axis = stage.querySelector('.jacket.selected');
     const page = axis && panels.get(axis.hash.slice(1));
     if (!page || page === active) return;
     active.dataset.active = 'false';
     page.dataset.active = 'true';
     active = page;
   }
-  skills.addEventListener('axischange', sync);
-  skills.addEventListener('modechange', sync);
+  stage.addEventListener('axischange', sync);
   window.addEventListener('pageshow', sync);
   sync();
 })();

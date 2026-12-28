@@ -370,14 +370,13 @@
     });
     signal.classList.toggle('listening',caption);
   }
-  const connections=document.querySelectorAll('.work-item,.years a,[data-axis],.part,.evidence-stage');
+  const connections=document.querySelectorAll('.work-item,.years a,[data-axis],.part');
   let over=null;
   function light(el){
     over=el;
     if(!el){compose();return}
     const chosen=el.dataset.axis || el.dataset.part || el.dataset.career ||
-       el.querySelector('.case-mark')?.dataset.pieces ||
-       el.querySelector('[data-active="true"] [data-pieces]')?.dataset.pieces;
+       el.querySelector('.case-mark')?.dataset.pieces;
     compose(chosen?.split(' '),el.matches('.work-item,.years a'));
   }
   connections.forEach(item=>{
@@ -385,10 +384,6 @@
     item.addEventListener('pointerleave',()=>{if(item===over)light(null)});
     item.addEventListener('focusin',()=>light(item));
     item.addEventListener('focusout',e=>{if(!item.contains(e.relatedTarget))light(null)});
-  });
-  const skills=document.getElementById('skills');
-  for(const name of ['axischange','modechange'])skills.addEventListener(name,()=>{
-    if(over?.classList.contains('evidence-stage'))light(over);
   });
   const rise=new IntersectionObserver(events=>{
     events.forEach(({target,isIntersecting})=>{

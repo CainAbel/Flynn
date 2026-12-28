@@ -1,36 +1,8 @@
-"""A short decision alongside the capability and industry projections."""
+"""One question per domain, tied to a specific work sample."""
 from html import escape
 
 import abilities
 
-
-# Key by topic so a change in radar order cannot relabel a decision.
-skills = {
-    'insight': (
-        '有赞教育与 Dealism', '卖出了课，教务为什么没用起来？',
-        '我沿着一笔线下课订单回访机构，找到售课到履约之间的断点。迭代后，美育机构的教务激活率相对提高约 12%。后来做 Agent，我也把试聊和首次接待真实顾客分开统计。',
-        'product/#module-agent', '看首次接待'),
-    'business': (
-        'Dealism 商业化', '试用额度耗尽，商家未必见过产品的价值',
-        '导入历史消息也会扣量。我拆出不同任务的成本，设计积分明细与旧权益迁移。约 5 万个历史账号完成迁移，新客两周首订率在前后两组均约为 0.5%。',
-        'product/#metrics-paid', '对照付费数据'),
-    'ai': (
-        'Dealism 销售 Agent', '有价目表，还要转人工吗？',
-        '我用约 200 条多轮用例重测了三个版本。资料齐全就报价，缺少规格先追问。客服专项离线通过率从约 60% 升至 78%，但和强化转接版相比，仍有更多该转人工的请求被漏掉。',
-        'product/#tradeoff', '比较三个版本'),
-    'build': (
-        'Dealism Team', '一套接待规则，交给多个达人使用',
-        '我独立完成设计、前后端开发、演示推广和维护。机构批量分发，达人各自核对后启用。观察满两周的接收账号中，约 56% 两周都跑通了同一条规则，含代建和测试。',
-        'build/#walkthrough', '试一次活动交付'),
-    'collab': (
-        '浙江与鄂州数字工会', '同一笔会员申请，谁能看、谁能批？',
-        '我组织业务处室和项目经理共同评审原型，逐步确认申请权限，再按角色录制教程、主持培训。浙江省与鄂州市两套工会系统均已移交投用。',
-        'gov/#membership', '推演入会流程'),
-    'growth': (
-        'Instagram 评论自动化', '跑通第一条规则后，商家还会再建吗？',
-        '11 月外部新客首周激活率较 9 月提高约 14 个百分点。我再看 11 月组的首周激活账号，约 35% 连续四周运行老规则，约 17% 在第 2 至 4 周另建并跑通新规则。两组可能重叠。',
-        'product/#new-rules', '看四周使用记录')
-}
 
 fields = {
     'sales': (
@@ -60,33 +32,21 @@ fields = {
 }
 
 
-def _panel(row, field, index):
-    if field:
-        context = row.context
-        headline, body, link, action = fields[row.key]
-        glyph = ''
-        topic = 'field-' + row.key
-        label = '看领域案例'
-    else:
-        context, headline, body, link, action = skills[row.key]
-        glyph = f'<canvas width="164" height="164" data-pieces="{row.key}" aria-hidden="true"></canvas>'
-        topic = 'skill-' + row.key
-        label = '看决策与复盘'
+def _panel(row):
+    headline, body, link, action = fields[row.key]
     href = link if link.startswith('#') else './' + link
-    serial = '' if field else f'<small aria-hidden="true">{index+1:02d}</small>'
-    active = 'true' if topic == 'skill-ai' else 'false'
-    return f"""<div class="evidence-page" data-proof-for="{topic}" data-active="{active}">
-      <div class="evidence-credit">{glyph}<div><b>{serial}{escape(row.title)}</b><span>{escape(context)}</span></div></div>
+    active = str(row == abilities.sectors[0]).lower()
+    return f"""<div class="evidence-page" data-proof-for="field-{row.key}" data-active="{active}">
+      <div class="evidence-credit"><div><b>{escape(row.title)}</b><span>{escape(row.context)}</span></div></div>
       <h2>{escape(headline)}</h2><p>{escape(body)}</p>
-      <div class="evidence-links"><a href="#{topic}" aria-haspopup="dialog">{label}</a>
+      <div class="evidence-links"><a href="#field-{row.key}" aria-haspopup="dialog">看领域案例</a>
       <a href="{escape(href)}">{action}</a></div>
     </div>"""
 
 
 def render():
-    pages = ''.join(_panel(p, False, i) for i, p in enumerate(abilities.paths))
-    pages += ''.join(_panel(s, True, i) for i, s in enumerate(abilities.sectors))
-    return f"""<section class="frame evidence-stage" aria-label="能力与行业经验">
+    pages = ''.join(_panel(s) for s in abilities.sectors)
+    return f"""<section class="frame evidence-stage" id="industries" aria-labelledby="industry-title">
        {abilities.index()}
        <div class="evidence-reader">{pages}</div>
     </section>"""

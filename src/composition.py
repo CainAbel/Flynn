@@ -1,4 +1,4 @@
-"""The six leaves of the mark have the same order as the six radar axes."""
+"""The six leaves of the mark represent the six transferable skills."""
 from html import escape
 import abilities
 

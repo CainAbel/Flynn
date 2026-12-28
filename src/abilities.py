@@ -143,81 +143,18 @@ sectors = [
 def field_for(key):
     return next(s for s in sectors if key in s.cases)
 
-# The radius is a count, the centre is a case result. Never score a person.
-proofs = {
-    'insight': ('+12%', '教务激活率相对提升', '有赞教育 · 线下课履约'),
-    'business': ('5 万', '迁移历史账号', 'Dealism · 积分计费改造'),
-    'ai': ('78%', '客服离线通过率', 'Dealism · 销售 Agent 评测'),
-    'build': ('56%', '同一规则两周均跑通', 'Dealism Team · 接收账号'),
-    'collab': ('2 套', '工会系统移交投用', '工福科技 · 浙江与鄂州'),
-    'growth': ('+14', '首周激活提高的百分点', 'Instagram · 9 月与 11 月注册组')
-}
-
-# Tie the visible figure to the actual case it describes, including career examples.
-examples = {'insight':'schools', 'business':'credits', 'ai':'benchmark',
-            'build':'agency', 'collab':'delivery', 'growth':'instagram'}
-
-def radar():
-    from math import pi, sin, cos, ceil
-    def xy(i,r):
-        return f'{300+sin(i*pi/3)*r:.2f},{270-cos(i*pi/3)*r:.2f}'
-    def hexagon(r):
-        return ' '.join(xy(i,r) for i in range(6))
-
-    labels,spokes,ticks = [],[],[]
-    max_cases = max(len(p.cases) for p in paths)
-    scale = 190 / (5 * ceil(max_cases/5))
-    coords = [xy(i,len(p.cases)*scale) for i,p in enumerate(paths)]
-    profile = ' '.join(coords)
-    pos = [(50,5.7),(90,32.4),(90,67.6),(50,94.3),(10,67.6),(10,32.4)]
-    for i,row in enumerate(paths):
-        value,unit,project = proofs[row.key]
-        selected = ' selected' if i==2 else ''
-        n = len(row.cases)
-        lx,ly = pos[i]
-        labels.append(f"""<a class="axis{selected}" style="left:{lx}%;top:{ly}%" href="#skill-{row.key}" aria-haspopup="dialog"
-            data-i="{i}" data-label="{project}" data-proof="{examples[row.key]}" data-count="{n}" data-result="{value}" data-unit="{unit}"
-            aria-label="{row.title}，{n} 个关联案例，{project}，{unit}{value}">
-            <strong>{row.title}</strong><small>{n} <span>个案例</span></small></a>""")
-        # A four-sided hit area connects both edge midpoints with the axis and centre.
-        area = ' '.join([xy(i,0),xy(i-.5,176),xy(i,214),xy(i+.5,176)])
-        spokes.append(f"""<g class="spoke{selected}" data-beam="{i}">
-           <path class="ray" d="M300,270 L{xy(i,190)}"/>
-           <path class="signal" d="M300,270 L{coords[i]}" pathLength="1"/>
-           <g transform="translate({coords[i]})"><circle class="halo" r="14"/><circle class="pin" r="6.2"/><circle class="dot" r="2.8"/></g>
-           <polygon class="slice" points="{area}"/></g>""")
-        for j in range(21):
-            width = 10 if j==0 else 6 if j%5==0 else 3
-            ticks.append(f'M{xy(i+j/21,204)}L{xy(i+j/21,204+width)}')
-    mesh = ''.join(f'<polygon points="{hexagon(scale*level)}"/>' for level in range(2,round(190/scale)+1,2))
-    v,u,_ = proofs[paths[2].key]
-    return f"""<div id="skill-map" class="optics radar" data-scale="{scale}">
-        <canvas class="trace-view" aria-hidden="true"></canvas>
-        <svg viewBox="0 0 600 540" class="optical-chart" aria-hidden="true">
-          <path d="{''.join(ticks)}" class="calibration"/>
-          <g class="chart-grid">{mesh}</g>
-          <polygon class="rim" points="{profile}"/>
-          {''.join(spokes)}
-          <ellipse class="radar-core" cx="300" cy="270" rx="77" ry="50"/>
-        </svg>
-        <div class="focus-proof" aria-hidden="true"><b>{v}</b><span>{u}</span></div>
-        <div class="layers radar-labels">{''.join(labels)}</div>
-        </div>"""
-
 def index():
     plates=''
     for i,row in enumerate(sectors):
-        plates+=f"""<a class="jacket facet{' selected' if i==2 else ''}" data-i="{i}" href="#field-{row.key}" aria-haspopup="dialog"
-             style="--i:{i}" data-label="{row.context}" data-proof="{row.cases[0]}" data-count="{len(row.cases)}">
+        plates+=f"""<a class="jacket facet{' selected' if i==0 else ''}" data-i="{i}" href="#field-{row.key}" aria-haspopup="dialog"
+             style="--i:{i}" data-label="{row.context}" data-count="{len(row.cases)}">
              <span class="legend"><strong>{row.title}</strong><small>{len(row.cases)} 个案例</small></span></a>"""
-    return f"""<div class="cabinet" id="skills">
-      <div class="capline"><div class="mode"><a href="#skills" aria-controls="skill-map" aria-current="true"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 1 18 5.5V14.5L10 19 2 14.5V5.5Z M10 5 14 7.5V12.5L10 15 6 12.5V7.5Z"/></svg>通用能力</a><a href="#industries" aria-controls="field-map"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M1 6 10 1 19 6 10 11Z M1 10 10 15 19 10 M1 14 10 19 19 14"/></svg>业务能力</a></div><span id="mode-note">轴长代表关联案例数</span></div>
-      {radar()}
-      <div id="field-map" class="optics rack" hidden><canvas class="trace-view" aria-hidden="true"></canvas><div class="layers">{plates}</div></div>
-      <div class="optics-line"><b>03 / 06</b><span>{proofs[paths[2].key][2]}</span><small>{len(paths[2].cases)} 个案例</small></div>
+    return f"""<div class="cabinet">
+      <div class="capline"><h2 id="industry-title">行业与领域</h2><span>按业务场景看项目</span></div>
+      <div id="field-map" class="optics rack"><canvas class="trace-view" aria-hidden="true"></canvas><div class="layers">{plates}</div></div>
       <div class="dial"><label><span>滑动预览</span>
-        <input type="range" min="0" max="5" step="1" value="2" aria-label="切换能力或业务案例" aria-valuetext="AI 落地"/></label>
-        <a href="./resume/#cv-benchmark"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5q4-2 8 1 4-3 8-1v12q-4-1-8 1-4-2-8-1zM11 6v12"/></svg>读对应案例</a>
+        <input type="range" min="0" max="5" step="1" value="0" aria-label="按行业预览案例" aria-valuetext="{sectors[0].title}"/></label>
+        <output aria-hidden="true">01 / 06</output>
       </div>
       </div>"""
 

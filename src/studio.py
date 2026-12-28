@@ -62,7 +62,7 @@ def render(host, icon, deck, gallery, films, card, cases):
 <body data-view="studio" data-base="./" data-url="{host}" id="home">{icon}
 {navigation.header('studio')}
 <main>
-<section class="frame opening"><div class="hello">
+<section id="skills" class="frame opening"><div class="hello">
 <div class="signature"><h1>Flynn</h1>
 <h2>AI 产品经理 <i>/</i> 独立开发者</h2></div>
 <div class="intro-copy">

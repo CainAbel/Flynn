@@ -6,7 +6,7 @@ import emblem
 groups = [
     ('ability','能力地图','通用能力与行业经验',
      'M12 2 21 7 21 17 12 22 3 17 3 7Z M12 6 17 9 17 15 12 18 7 15 7 9Z M12 12 21 7',
-     [('通用能力雷达','#skills'),('业务领域','#industries')]+[(p.title,'#skill-'+p.key) for p in abilities.paths]),
+     [('六项通用能力','#skills'),('业务领域','#industries')]+[(p.title,'#skill-'+p.key) for p in abilities.paths]),
     ('project','产品项目','AI 销售、开发与交付',
      'M3 6Q3 4 5 4H10L13 7H21V20H3Z M3 10H21 M8 15H14',
      [('代表项目','#projects'),('产品随笔','writing/'),('Dealism 产品演示','product/'),('AI 产品精选','ai/'),('独立开发精选','indie/'),('销售 Agent','#work-agent'),('Inbox 接管','#work-inbox'),('Instagram 自动化','#work-automation'),('商业化复盘','#work-billing'),('三版离线评测','product/#tradeoff'),('激活与留存','product/#metrics'),
