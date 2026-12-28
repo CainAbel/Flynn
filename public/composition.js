@@ -75,12 +75,14 @@
     const button=e.target.closest('[data-facet]');
     if(!button)return;
     const host=button.closest('.formed-by'), key=button.dataset.facet;
-    host.querySelectorAll('[data-facet]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-    host.querySelectorAll('[data-reading]').forEach(p=>p.hidden=p.dataset.reading!==key);
+    const active=button.getAttribute('aria-pressed')!=='true';
+    host.querySelectorAll('[data-facet]').forEach(b=>b.setAttribute('aria-pressed',String(active&&b===button)));
+    host.querySelectorAll('[data-reading]').forEach(p=>p.hidden=!active||p.dataset.reading!==key);
     const mark=button.closest('.work-item,#project-sheet').querySelector('.case-mark');
     if(mark){
-      mark.dataset.focused=key;
-      glyph(mark,key);
+      if(active)mark.dataset.focused=key;
+      else delete mark.dataset.focused;
+      glyph(mark,active?key:undefined);
       if(!reduced.matches && e.detail){
         mark.getAnimations().forEach(a=>{ if(a.id==='facet-pulse')a.cancel() });
         mark.animate([{scale:'.91'},{scale:'1.08'},{scale:'1'}],
@@ -88,7 +90,7 @@
       }
     }
   });
-  document.querySelectorAll('.work-item details').forEach(d=>d.addEventListener('toggle',()=>{
+  document.querySelectorAll('.work-item > details').forEach(d=>d.addEventListener('toggle',()=>{
     const mark=d.querySelector('.case-mark');
     glyph(mark,d.open?mark.dataset.focused:'');
   }));

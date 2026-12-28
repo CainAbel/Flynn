@@ -37,9 +37,6 @@
  .sheet-top button:focus-visible{outline-offset:-6px;border-radius:12px;outline:1px solid #7b818b}
  .sheet-scroll{flex:1;scroll-padding-block:10px 24px;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;scrollbar-width:thin}
  .sheet-scroll:focus{outline:0}
- .sheet-scroll .brief{padding:16px var(--edge) 0}
- .sheet-scroll .brief strong{display:block;font:600 17px/1.5 var(--font);margin-bottom:5px;text-wrap:balance}
- .sheet-scroll .brief span{color:var(--ice);font:500 14px/1.6 var(--font)}
  #project-sheet .work-detail{display:flex;flex-direction:column;gap:14px;padding:15px var(--edge) 14px}
  #project-sheet h3{font:560 15px/1.55 var(--font);color:var(--ink);text-wrap:pretty}
  #project-sheet p{font:15px/1.74 var(--font);color:#c8cbd0;margin:5px 0 0}
@@ -63,15 +60,12 @@
 }
 @media(max-height:745px), (max-width:365px){
  #project-sheet{--edge:15px;height:93dvh}
- .sheet-scroll .brief{padding-top:11px}
- .sheet-scroll .brief strong{font-size:16px;margin-bottom:3px}
  #project-sheet .work-detail{padding-block:11px;gap:12px}
  #project-sheet p{font-size:14px;line-height:1.62;margin-top:4px}
  #project-sheet h3{font-size:14.5px;line-height:1.5}
 }
 @media(max-height:620px) and (orientation:portrait){
  #project-sheet{height:96dvh}
- .sheet-scroll .brief strong{font-size:15px;margin-bottom:1px}
  .sheet-top{padding-block:12px 4px}
  #project-sheet .work-detail{padding-top:7px}
  .sheet-actions{padding-block:5px max(6px,env(safe-area-inset-bottom))}
@@ -82,8 +76,6 @@
  #project-sheet .sheet-actions{padding-block:3px max(4px,env(safe-area-inset-bottom))}
  #project-sheet .work-detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
  #project-sheet .case-trail{grid-column:1/-1}
- .sheet-scroll .brief{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 16px}
- .sheet-scroll .brief strong{font-size:15px;margin:0}
 }
 @media(prefers-reduced-motion:no-preference){
  @keyframes present-page{from{transform:translateY(60px);opacity:.65}to{transform:translateY(0);opacity:1}}

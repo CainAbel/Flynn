@@ -48,3 +48,90 @@
   @keyframes peek-on{from{opacity:.15;translate:0 5px}to{opacity:1;translate:none}}
 }
 #project-sheet .case-trail a[hidden]{display:none}
+
+/* The result links to the source table. Details stay in the same reading flow. */
+.work-detail .case-summary,.work-detail .case-outcome{grid-column:1/-1;width:100%}
+.work-detail .case-summary{border-bottom:1px solid var(--line);padding-bottom:12px}
+.work-detail .case-result,.work-detail .case-role{display:flex;align-items:baseline;gap:11px}
+.work-detail .case-result{min-height:44px;align-items:center;text-decoration:none}
+.work-detail .case-result strong{
+  font:600 21px/1.4 var(--font);font-variant-numeric:tabular-nums;color:#acdfce;white-space:nowrap
+}
+.work-detail .case-result span,.work-detail .case-role span{font:14px/1.5 var(--font);color:#dce0e6;margin:0;text-wrap:pretty}
+.work-detail .case-result em,.vs em{font:500 13px/1.5 var(--font);color:var(--ice);text-decoration:underline;
+  text-decoration-color:#6e8fb3;text-underline-offset:4px;margin-left:auto;white-space:nowrap}
+.work-detail .case-role span:first-child{flex:none;color:#a6afbd;font-size:12px}
+.work-detail .case-role span:last-child{color:#bdc6d4}
+.work-detail .case-call{grid-column:1/-1}
+#projects .work-detail h3,#project-sheet .work-detail h3{text-wrap:balance}
+.work-detail .case-result:hover em,.vs:hover em{color:#fff;text-decoration-color:currentColor}
+#project-sheet .work-detail p{text-wrap:pretty}
+.work-detail :is(.case-outcome,.case-library)>summary{
+  font:500 14px/1.55 var(--font);color:var(--ice);cursor:pointer;min-height:44px;
+  padding:0;display:flex;align-items:center;gap:10px;list-style:none;text-align:left
+}
+.work-detail :is(.case-outcome,.case-library)>summary::-webkit-details-marker{display:none}
+.work-detail :is(.case-outcome,.case-library)>summary:after{content:"+";font:19px var(--mono);margin-left:auto}
+.work-detail :is(.case-outcome,.case-library)[open]>summary:after{content:"−"}
+.work-detail :is(.case-outcome,.case-library)>summary:hover{color:#fff}
+.work-detail :is(.case-outcome,.case-library){border:0}
+.work-detail .case-library>div{display:flex;align-items:center;flex-wrap:wrap;gap:0 16px}
+.work-detail .case-library[open]{flex:1 0 100%}
+.work-detail .case-trail .case-library a:first-child:before{display:none}
+#projects .case-trail .case-library a,#project-sheet .case-trail .case-library a{color:var(--ice)}
+.work-detail .case-outcome[open] p{margin-top:0}
+#project-sheet .case-outcome{margin-block:-7px}
+@media(min-width:901px){
+  #projects .work-detail{row-gap:13px}
+  #projects .case-summary{display:flex;align-items:center;justify-content:space-between;gap:18px}
+  #projects .case-role{max-width:48%}
+  #projects .case-call p{max-width:58em}
+  #projects .case-outcome{margin-block:-8px}
+}
+@media(max-width:480px){
+  .work-detail .case-result{gap:9px}
+  .work-detail .case-result strong{font-size:18px}
+  .work-detail .case-result span{font-size:13px}
+  #project-sheet .case-summary{padding-bottom:10px}
+  #project-sheet .case-role{gap:8px;margin-top:4px}
+  #project-sheet .case-role span:last-child{font-size:13px}
+  #project-sheet .work-detail{padding-top:7px}
+}
+@media(max-width:365px){
+  .work-detail .case-result strong{font-size:16px}
+  .work-detail .case-result{gap:7px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .case-outcome[open] p,.case-library[open]>div{animation:uncover .22s var(--slide) both}
+}
+
+.work-detail .formed-by{width:100%}
+.work-detail .formed-by:not(:has([aria-pressed=true])){display:block;padding-block:0}
+.work-detail .facet-copy:not(:has([data-reading]:not([hidden]))){display:none}
+.work-detail .formed-by button b{font-size:0;width:6px;height:6px;border-radius:50%;background:var(--tint)}
+.work-detail .formed-by button:not([aria-pressed=true]){color:#c2c9d5}
+.work-detail .formed-by [role=group]{column-gap:19px}
+#project-sheet .formed-by{border:0;padding-top:0}
+#project-sheet .case-library:not([open]){margin-left:auto}
+#project-sheet .case-trail .case-library summary{color:#c4cdd9}
+#project-sheet .case-outcome[open] p{font-size:14px;color:#bac2cf;margin:0 0 8px}
+#project-sheet .work-detail .case-result span{font-size:13px}
+@media(max-width:470px){
+  .work-detail .formed-by [role=group]{column-gap:12px}
+  .work-detail .formed-by [role=group]:has(button:nth-child(4)){display:flex;justify-content:space-between;gap:0}
+}
+@media(max-width:360px){
+  .work-detail .formed-by [role=group]:has(button:nth-child(4)){display:grid;grid-template-columns:1fr 1fr}
+}
+@media(min-width:901px){
+  .work-detail .formed-by:not(:has([aria-pressed=true])) [role=group]{gap:0 30px}
+}
+
+#folio .vs{color:var(--ink);text-decoration:none}
+.pair-bars{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.pair-bars i{height:4px;display:block;background:linear-gradient(to right,var(--ice) var(--amount),#343942 var(--amount))}
+.pair-bars i+i{background:linear-gradient(to right,var(--copper) var(--amount),#343942 var(--amount))}
+#folio .skill-take{border-bottom:1px solid var(--line)}
+#folio .skill-take summary{display:flex;align-items:center;min-height:44px;padding:0;font:500 14px/1.5 var(--font);color:var(--ice)}
+#folio .skill-take summary:after{margin-left:auto;font:18px var(--mono)}
+#folio .skill-take p{font:14px/1.75 var(--font);color:#c5cbd4;padding-bottom:12px}

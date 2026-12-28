@@ -1,6 +1,7 @@
 """Index the same portfolio by transferable skills and business domain."""
 from typing import NamedTuple
 from results import results
+import re
 
 class Path(NamedTuple):
     key: str
@@ -162,7 +163,15 @@ def index():
 
 def sheet(r,i):
     charts=''.join(f'<button type="button" aria-pressed="{str(j==0).lower()}" data-chart="{j}">{row[0]}</button>' for j,row in enumerate(r.comparison))
-    stats=''.join(f"""<div class="vs"{' hidden' if j else ''}><div><small>{a}</small><b>{x}</b></div><div><small>{b}</small><b>{y}</b></div><p>{caption}</p></div>"""
+    def source(j):
+        return 'knowledge' if r.key=='insight' and j==1 else r.case
+    def comparison_bars(x,y):
+        # Only plot known percentages on the same scale. Descriptive ranges stay as text.
+        pair=[re.fullmatch(r'约 (\d+)%',v) for v in (x,y)]
+        if not all(pair):
+            return ''
+        return f'<span class="pair-bars" aria-hidden="true"><i style="--amount:{pair[0][1]}%"></i><i style="--amount:{pair[1][1]}%"></i></span>'
+    stats=''.join(f"""<a class="vs" href="./resume/#result-{source(j)}"{' hidden' if j else ''}><div><small>{a}</small><b>{x}</b></div><div><small>{b}</small><b>{y}</b></div>{comparison_bars(x,y)}<p>{caption} <em>看明细</em></p></a>"""
                   for j,(_,a,b,x,y,caption) in enumerate(r.comparison))
     steps=''.join(f'<a href="./resume/#cv-{key}"><b>{name} </b><span>{text}</span></a>' for key,name,text in r.history)
     others=''.join(f'<a href="./resume/#cv-{key}">{label}</a>' for key,label in r.links)
@@ -172,7 +181,7 @@ def sheet(r,i):
       <div class="judgment"><small>{r.context}</small><h3>{r.question}</h3><p>{r.decision}</p>
       <div class="card-comparison"><div class="switch-data" role="group" aria-label="选择对照项">{charts}</div>
       <div aria-live="polite">{stats}</div></div>
-      <p>{r.take}</p><div class="read-work"><a href="./resume/#cv-{r.case}">完整案例与数据</a><a href="./{r.work[0]}">{r.work[1]}</a></div></div>
+      <details class="skill-take"><summary>复盘与下一步</summary><p>{r.take}</p></details><div class="read-work"><a href="./resume/#cv-{r.case}">完整案例与数据</a><a href="./{r.work[0]}">{r.work[1]}</a></div></div>
       <div class="origins"><h3>这项能力是怎么练出来的</h3><div class="through">{steps}</div>
       <div class="related">{others}</div></div>
       </div></article>"""

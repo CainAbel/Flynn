@@ -27,12 +27,14 @@
       }));
       return;
     }
-    const record = document.getElementById(location.hash.slice(1));
-    if (!record?.matches('.record')) return;
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target?.matches('.record,.scope-line')) return;
+    const record = target.closest('.record');
     record.querySelector("details").open = true;
     requestAnimationFrame(() => {
-      if (compact.matches && event) record.querySelector('summary').focus({preventScroll:true});
-      record.scrollIntoView({block:'start',behavior:'instant'});
+      if (target!==record) target.focus({preventScroll:true});
+      else if (compact.matches && event) record.querySelector('summary').focus({preventScroll:true});
+      target.scrollIntoView({block:'start',behavior:'instant'});
     });
   }
   for (const item of all) {
@@ -51,7 +53,7 @@
         if (!reduced.matches) item.querySelector('.detail-body').animate(
           [{opacity:.2,transform:'translateY(-5px)'},{opacity:1,transform:'none'}],
           {duration:230,easing:'ease-out'});
-      } else if (location.hash === '#' + article.id) history.replaceState(null,'',location.pathname);
+      } else if (article.contains(document.getElementById(location.hash.slice(1)))) history.replaceState(null,'',location.pathname);
     });
   }
   toggle.onclick = () => {
@@ -63,7 +65,7 @@
   window.addEventListener('hashchange',openLink);
   document.addEventListener('click', e => {
     const a = e.target.closest('a');
-    if (a?.hash && a.href === location.href && a.hash.startsWith('#cv-')) {
+    if (a?.hash && a.href === location.href && /^#(?:cv|result)-/.test(a.hash)) {
       e.preventDefault(); openLink();
     }
   });
@@ -180,11 +182,12 @@
       history.replaceState({...history.state,cvSpot},'');
     });
   });
+  const printSections = [...all, ...document.querySelectorAll('.measure-note')];
   let previous = [];
   addEventListener('beforeprint', () => {
-    previous = all.map(node => node.open);
-    all.forEach(node => node.open = true);
+    previous = printSections.map(node => node.open);
+    printSections.forEach(node => node.open = true);
   });
-  addEventListener('afterprint', () => all.forEach((node,i) => node.open = previous[i]));
+  addEventListener('afterprint', () => printSections.forEach((node,i) => node.open = previous[i]));
   document.getElementById("print-cv").onclick = () => window.print();
 })();

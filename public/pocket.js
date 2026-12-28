@@ -14,7 +14,7 @@
      <button type="button" class="sheet-copy" aria-live="polite">复制链接</button>
      <button type="button" class="sheet-close" aria-label="关闭项目" autofocus>×</button>
     </div>
-    <div class="sheet-scroll" tabindex="0"><div class="brief"><strong></strong><span></span></div><div class="work-detail"></div></div>
+    <div class="sheet-scroll" tabindex="0"><div class="work-detail"></div></div>
     <div class="sheet-actions"><button type="button" class="previous">上个项目</button>
      <a class="sheet-read" href="./resume/">阅读详版</a>
      <button type="button" class="following">下个项目</button></div>`;
@@ -28,14 +28,19 @@
     'work-agent':['Dealism','看三版评测'],
     'work-inbox':['Dealism','看接管设计'],
     'work-automation':['Dealism','看激活漏斗'],
-    'work-team':['Dealism','看采用数据'],
-    'work-billing':['Dealism','看经营复盘'],
+    'work-team':['Dealism','看完整案例'],
+    'work-billing':['Dealism','看完整案例'],
     'work-aiugc':['交易哲学','看工具开发'],
     'work-gov':['数字浙江','看验收结果']
   };
   let current=-1,invoker,reset,gesture,origin,exiting;
   const positions=new Map();
   const readings=new Map();
+  const folds=new Map();
+  // Mirror only the two native disclosures, including when the browser evicts this page.
+  function rememberFolds(){
+    folds.set(current,[...content.querySelectorAll('details')].map(el=>el.open));
+  }
   const byline=find('.sheet-byline');
   const action=find('.sheet-read');
   const ease='cubic-bezier(.23,1,.32,1)';
@@ -66,10 +71,11 @@
   // Save reading positions on this entry only. Shared links still start clean.
   function remember(){
     positions.set(current,scroller.scrollTop);
+    rememberFolds();
     const visit={project:entries[current].id,origin,rows:entries.map((entry,i)=>({
-      id:entry.id,top:positions.get(i),choice:readings.get(i),
+      id:entry.id,top:positions.get(i),choice:readings.get(i),folds:folds.get(i),
       compare:!!entry.querySelector('.trace [aria-checked="true"]')
-    })).filter(row=>row.top || row.choice || row.compare)};
+    })).filter(row=>row.top || row.choice || row.compare || row.folds?.some(Boolean))};
     history.replaceState({...history.state,visit},'');
   }
   function resume(i){
@@ -81,6 +87,7 @@
       if(n<0)continue;
       if(row.top)positions.set(n,row.top);
       if(row.choice)readings.set(n,row.choice);
+      if(row.folds)folds.set(n,row.folds);
       if(row.compare)entries[n].querySelector('.trace [aria-checked="false"]')?.click();
     }
   }
@@ -95,6 +102,13 @@
   sheet.addEventListener('click',e=>{
     const button=e.target.closest('[data-facet]');
     if(!button)return;
+    if(button.getAttribute('aria-pressed')==='true'){
+      readings.delete(current);
+      action.href=find('.case-trail a[href*="resume/#cv-"]').href;
+      action.textContent=prompts[entries[current].id][1];
+      alternatives();
+      return;
+    }
     const key=button.dataset.facet;
     const evidence=find('[data-reading="'+key+'"] a');
     if(!evidence)return;
@@ -116,7 +130,7 @@
   });
   const change=(i,direction=0)=>{
     const entry=entries[i];
-    if(sheet.open)positions.set(current,scroller.scrollTop);
+    if(sheet.open){positions.set(current,scroller.scrollTop);rememberFolds();}
     current=i;
     clearTimeout(reset);
     share.textContent='复制链接';
@@ -128,10 +142,9 @@
     find('.sheet-top small').textContent=(i+1)+' / '+entries.length;
     content.replaceChildren(...[...entry.querySelector('.work-detail').children].map(el=>el.cloneNode(true)));
     find('[data-share]')?.remove();
+    content.querySelectorAll('details').forEach((el,j)=>el.open=!!folds.get(i)?.[j]);
     const [subject,label]=prompts[entry.id]||['作品','阅读详版'];
     find('#sheet-owner').textContent='Flynn / '+subject;
-    find('.brief strong').textContent=entry.querySelector('.open-work em').textContent;
-    find('.brief span').textContent=entry.querySelector('.open-work span').textContent;
     const more=find('.case-trail a[href*="resume/#cv-"]');
     action.href=more?.href||'./resume/';
     action.textContent=label;
@@ -144,6 +157,8 @@
       sheet.showModal();
       sync();
     }
+    content.querySelectorAll('[data-facet]').forEach(el=>el.setAttribute('aria-pressed','false'));
+    content.querySelectorAll('[data-reading]').forEach(el=>el.hidden=true);
     if(readings.has(i)) find('[data-facet="'+readings.get(i)+'"]')?.click();
     scroller.scrollTo({top:positions.get(i)||0,behavior:'instant'});
     position();
@@ -158,6 +173,7 @@
     exiting=null;
     positions.clear();
     readings.clear();
+    folds.clear();
     sheet.classList.remove('exiting');
     sheet.close();
     document.documentElement.classList.remove('has-project');
@@ -209,7 +225,7 @@
   }
   document.addEventListener('click',e=>{
     if(!small.matches||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.defaultPrevented)return;
-    const target=e.target.closest('.work-item summary, a[href]');
+    const target=e.target.closest('.work-row, a[href]');
     if(!target)return;
     if(sheet.contains(target)){
       if(target.origin!==location.origin || target.target==='_blank')return;
@@ -268,7 +284,7 @@
     resetDrag();
     const t=e.touches[0];
     if(e.touches.length!==1 || t.clientX<28 || t.clientX>innerWidth-28 ||
-       e.target.closest('a,button,input')|| !window.getSelection().isCollapsed)return;
+       e.target.closest('a,button,input,summary')|| !window.getSelection().isCollapsed)return;
     gesture={x:t.clientX,y:t.clientY,grip:!!e.target.closest('.sheet-top'),axis:''};
   },{passive:true});
   sheet.addEventListener('touchmove',e=>{

@@ -57,6 +57,11 @@
         return location.hash==='#agent'?'agent':document.querySelector('.module-picks [aria-current]')?.hash.slice(1);
     }
     if(!current)return '';
+    if(cv && wanted.startsWith('result-')){
+      const section=document.getElementById(wanted);
+      const area=section?.getBoundingClientRect();
+      if(area?.height && area.top<line && area.bottom>line)return wanted;
+    }
     if(home && current.id==='channel')return 'channel-'+document.querySelector('.oh-tabs [aria-pressed=true]').getAttribute('aria-controls').slice(3);
     if(home && current.id==='notes')return current.querySelector('article:not([hidden])')?.id||'notes';
     return current.id;

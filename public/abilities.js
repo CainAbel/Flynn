@@ -103,6 +103,14 @@
      if(n===i && !reduced.matches)row.animate([{transform:'translateY(5px)',opacity:.15},{transform:'none',opacity:1}],{duration:230,easing:ease});
    });
  });
+ // Returning from a case must restore the chart the visitor actually tapped.
+ panel.addEventListener('click',e=>{
+   const link=e.target.closest('a[href]');
+   if(index<0 || !link || link.origin!==location.origin || link.pathname===location.pathname || e.defaultPrevented)return;
+   const spread=spreads[index];
+   const chart=spread.querySelector('[data-chart][aria-pressed=true]')?.dataset.chart;
+   history.replaceState({...history.state,reading:{id:spread.id,chart,top:panel.scrollTop}},'');
+ });
  panel.querySelectorAll('a[href="#channel"]').forEach(a=>a.onclick=()=>display(-1));
  function sibling(delta){
     return Math.floor(index/length)*length+(index+delta+length)%length;
@@ -135,12 +143,19 @@
     if(location.hash==='#skill-creative')history.replaceState(null,'','#field-creators');
     const n=keyOf(location.hash);
     if(n!==index)display(n);
+    const reading=history.state?.reading;
+    if(n>=0 && reading?.id===spreads[n].id){
+      inside=!!history.state?.folio;
+      const active=[...spreads[n].querySelectorAll('[data-chart]')].find(b=>b.dataset.chart===reading.chart);
+      if(active?.getAttribute('aria-pressed')==='false')active.click();
+      panel.scrollTop=reading.top;
+    }
  };
  addEventListener('hashchange',restore);
  addEventListener('pageshow',restore);
  restore();
  const shareChart=new URLSearchParams(location.search).get('chart');
- if(index>=0 && shareChart){
+ if(index>=0 && shareChart && history.state?.reading?.id!==spreads[index].id){
    const button=[...spreads[index].querySelectorAll('[data-chart]')].find(b=>shareChart===spreads[index].id.slice(6)+'-'+b.dataset.chart);
    button?.click();
  }

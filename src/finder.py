@@ -8,7 +8,7 @@ starting_points = (
     ('#work-billing', '产品判断', '读决策', '为什么保留订阅周期，改用积分计量？', '商业化 · 从试用额度到首次续费'),
     ('product/#metrics-repeat', '产品判断', '查留存', '首周激活后，多少商家继续用？', 'Automation · 原规则复用与新增规则'),
     ('#work-team', '交付与作品', '看项目', 'Team 版哪些部分由我独立开发？', '机构协作 · 从原型、开发到推广维护'),
-    ('#films', '交付与作品', '看短片', '看我为 MakMok 做的样片', 'Code to Video · 按画风和语言选片'),
+    ('#films', '交付与作品', '看短片', '看我为 MakMok 做的样片', 'Code to Video · 11 支样片与工作流'),
     ('resume/', '交付与作品', '读履历', '按工作经历查案例', '从科大讯飞到交易哲学 · 七段经历'),
 )
 
@@ -26,7 +26,7 @@ def build(out, career, abilities, films):
         ('product/', 'AI 产品', 'Dealism 的五项产品决策', '产品经理'),
         ('build/', '独立开发', 'Dealism Team · 从达人接入到品牌复盘', '独立完成 独立负责 前后端 独立交付 独立开发者 一个人 0到1 OPC Agency'),
         ('resume/', '完整履历与作品', '按工作经历浏览项目和结果', '简历 履历 七段经历 工作经验 公司 resume cv'),
-        ('video/', '内容创作', 'Code to Video 样片与个人账号', 'MakMok'),
+        ('video/', '内容创作', '按画风筛选 11 支 MakMok 样片', 'MakMok'),
         ('journey/', '过往五段工作', '政务 AI、数字工会、教育 SaaS、商家增长与订购', '过往经历 过往工作 历史项目 历史经历 行业 职业路径'),
         ('gov/#membership', '浙江数字工会', '按四种组织匹配情况推演入会与转会', '会员 权限 审批 小程序'),
         ('product/#tradeoff', '销售 Agent 三版评测', '对照原版、强化转接版和调整版的表现', '离线评测 误转 漏转 商品问答 人工转接 转人工 产品决策 AI 产品'),
@@ -65,7 +65,7 @@ def build(out, career, abilities, films):
         add('#'+key, '首页', title, subtitle, home_tags.get(key,''))
     from spotlight import stories
     for s in stories:
-        tags = ' '.join((s.owner, s.signal, s.slug, s.decision, s.evidence))
+        tags = ' '.join((s.role, s.question, s.signal, s.slug, s.decision, s.check, s.evidence))
         add('#work-'+s.slug, '代表项目', s.title, s.choice, tags, s.signal)
     terms = {
         'metrics':'首周激活 新用户 新客 转化漏斗 IG Instagram Automation 自动化',

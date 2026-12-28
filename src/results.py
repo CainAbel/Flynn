@@ -30,13 +30,13 @@ results = {
  'outreach':Result('约一成', '筛查后符合条件的重点商家占比',
     '每日流程累计筛查数千个去重账号，约一成入选。另有百余个邮箱留下成功发送记录，包含人工和自动批次。两份记录的时间范围与统计单位不同，不能把邮箱数除以入选账号数当作转化率。','2026 年 10 月至 12 月 · 筛选与发送记录分别去重'),
  'agency':Result('约 56%', '接收账号连续两周跑通同一条规则',
-    '下发成功且观察满两周的接收账号中，约 69% 至少执行成功一次，约 56% 两周都跑通同一条规则。累计接近 5 万次执行，已计入主产品。只看两端均为外部账号的项目，比例更高，但样本集中在少数项目。','2026 年 12 月复核 · 全样本含代建和测试账号。第二行仅保留项目负责人和接收账号均为外部的记录，按接收账号去重。'),
+    '下发成功且观察满两周的接收账号中，约 69% 至少执行成功一次，约 56% 两周都跑通同一条规则。累计接近 5 万次执行，已计入主产品。只看两端均为外部账号的项目，比例更高，但样本集中在少数项目。','2026 年 12 月复核 · 全样本含代建和测试账号。外部样本仅保留项目负责人和接收账号均为外部的记录，按接收账号去重。'),
  'attribution':Result('按帖去重', '品牌可以直接查看只读效果报告',
     '我核对了项目负责人、获权账号和接收规则的账号。部分获权个人账号在开通后付过款，但订单没有明确关联机构项目，无法单独计算 Team 收入。要确认多人协作，还需要同一项目里不同成员连续操作的记录。','项目报告、成员操作与付款记录交叉核对'),
  'studio':Result('数十项', 'AIUGC 前端代码变更合入',
     '数字人素材管理、音色复用、批量上传、模板剪辑、发布与数据看板已串起来。运营可按版本回查音轨和成片。代码变更能核实开发范围，节省了多少人时还需要同类制作任务的前后对照。','内部创作工具 · 功能交付与合并记录'),
  'makmok':Result('11 支样片', '5 种画风，3 种语言',
-    '我为 MakMok 提供了样片和配套制作工作流。收录作品覆盖动态漫画、二维卡通、低多边形、三维模拟与三维叙事，语言包括英语、西班牙语和葡萄牙语。下方可直接播放。','作品站片库 · 按独立成片统计'),
+    '我为 MakMok 提供了样片和配套制作工作流。收录作品覆盖动态漫画、二维卡通、低多边形、三维模拟与三维叙事，语言包括英语、西班牙语和葡萄牙语。','作品站片库 · 按独立成片统计'),
  'reception':Result('两条接待流程', '商家企微售前与内部 SDR',
     '企微助手接入了 AI 销售能力，内部销售开发代表也可以让 Agent 完成线索的第一轮接待，再接手沟通。这里记录实际交付，历史响应时长和转化率已无法复核。','2025 年 1 月至 7 月 · 有赞 ZanAI'),
  'review-ai':Result('约 70%', '一期达标事项范围内的审查精准率',
@@ -73,6 +73,9 @@ repeat_proof="""<table class="follow-rules" aria-label="首周激活账号在第
 
 # Compare only within a row. The benchmark deliberately has two different baselines.
 comparisons = {
+    'inbox': (
+        ('外部新账号', '9 月', '11 月'),
+        [('当日激活率', '约 14%', '约 20%')]),
     'benchmark': (
         ('测试任务', '对照版本', '调整版'),
         [('客服专项', '原版 60%', '78%'), ('四类任务合计', '原版 65%', '72%'),
@@ -91,14 +94,25 @@ comparisons = {
         [('全部符合条件', '约 69%', '约 56%'), ('两端均为外部', '约 91%', '约 83%')])
 }
 
-def evidence(key):
+def supporting_notes(markup):
+    # Each existing subheading labels one optional explanation, including its sources.
+    if not markup:
+        return ''
+    prefix,*sections=markup.split('<h4>')
+    for section in sections:
+        label,body=section.split('</h4>',1)
+        prefix+=f'<details class="measure-note"><summary>{label}</summary>{body}</details>'
+    return prefix
+
+def evidence(key, title):
     result=results[key]
-    data=''
+    table=''
     if key in comparisons:
         header,rows=comparisons[key]
         cols=''.join(f'<th scope="col">{escape(c)}</th>' for c in header)
         content=''.join(f'<tr><th scope="row">{escape(name)}</th><td>{escape(before)}</td><td>{escape(after)}</td></tr>' for name,before,after in rows)
-        data=f'<table aria-label="{escape(result.metric)}等指标对照"><thead><tr>{cols}</tr></thead><tbody>{content}</tbody></table>'
+        table=f'<table aria-label="{escape(result.metric)}等指标对照"><thead><tr>{cols}</tr></thead><tbody>{content}</tbody></table>'
+    data=''
     context=""
     if key=='review-ai':
         context="""<h4>省人大座谈会 · 2024 年 12 月</h4><p>浙江在线报道，当时省级文件库已收录超过 3 万件现行有效文件。文件库提供审查依据，我负责把审查指引转成可检验的任务，验收按事项统计。入库文件数不能用作模型审查量。</p>"""
@@ -120,7 +134,18 @@ def evidence(key):
         <p>11 月触发后多数任务能执行完成。下一轮我会优先检验开场文案是否讲清了点按钮能得到什么，再用有效询价和预约检验线索质量。</p>"""
     if key=='agency':
         data+="""<h4>规则能持续使用多久？</h4><p>我把发送批次、接收账号和新生成的规则逐条关联。约 68% 的接收账号首周跑通过规则。以全部符合条件的接收账号为分母，约 48% 在两周内至少有 7 天跑通同一规则，只有约 3% 在观察窗内跑通过多条下发规则。现有证据更能说明单条规则持续执行，尚不足以判断机构是否反复发起新活动。</p><small>2026 年 12 月 7 日前成功送达的生产批次，按接收账号去重，包含代建与测试。每条规则从送达起分为 14 个 24 小时时段，仅统计成功的评论执行，7 天无需连续。</small><h4>机构下发的规则，顾客有回应吗？</h4><p>我只统计下发后两周内成功发出、带跟进按钮的评论开场私信。约 22% 在七天内记录到按钮回调，其中约 97% 成功发出后续消息，合计超万次。</p><small>同一接收账号与同一条下发规则匹配。以上按执行记录计，含代建与测试，属于主产品执行量的一部分。按钮回调只说明发生过互动，无法据此判断成交。</small>"""
-    return f'<div class="scope-line"><b>结果与数据</b>{data}<p>{escape(result.finding)}</p><small>{escape(result.source)}</small>{context}</div>'
+    # The rows already contain the primary results. Keep the interpretation beside them.
+    finding={
+        'agency':'我把接收账号与每条规则的执行记录匹配。外部样本集中在少数项目，比例更高也不能证明机构采购。近 5 万次执行已计入主产品。',
+        'credits':'8 月分批迁移约 5 万个历史账号。整体续扣上升，但首次续扣变化很小。外部账号订阅净收款按雷亚尔计约增 9%，按美元计约降 50%。',
+        'instagram':'11 月比 9 月少了约四分之一的外部注册账号，首周激活率却提高约 14 个百分点，跑通的账号数约翻倍。改善集中在授权后建规则，获客来源也在变。两周首次实付未同步改善。',
+        'benchmark':'我复盘了数百家付费商家的近两万段会话，另建约 200 条多轮用例。前两行对比原版，后两行对比强化转接版。调整版多答对了商品题，也漏转了更多需要人工接待的对话。'
+    }.get(key,result.finding)
+    if key=='credits':
+        data='<h4>全部生产订单与外部账号有何差异？</h4><p>把范围扩大到全部生产订单，雷亚尔订阅净收款约降 3%。比较前要先固定账号范围，分币种核对退款。</p>'+data
+    if key=='instagram':
+        data+='<h4>评论私信和按钮跟进有多大规模？</h4><p>9 月至 12 月中旬，评论自动化成功执行超百万次，其中约 13 万次完成按钮跟进。按事件计，同一顾客可重复出现。</p>'
+    return f'<div class="scope-line" id="result-{key}" tabindex="-1"><div class="scope-title"><b>结果与数据</b><a href="#cv-{key}">看完整案例</a></div><div class="scope-context">{escape(title)}</div>{table}<p>{escape(finding)}</p><small>{escape(result.source)}</small>{supporting_notes(data+context)}</div>'
 
 
 
