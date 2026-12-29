@@ -5,7 +5,7 @@
  .work-row:active,.highlights a:active{background:#ff9b5414}
  .open-work em,.open-work span{min-width:0}
  .work-item summary .reveal-work i{transform:rotate(0)}
- .oh-tabs button,.oh-links :is(a,button),.angle button,.casefile button,.years a,.work-head a{min-height:44px}
+ .oh-links :is(a,button),.angle button,.casefile button,.years a,.work-head a{min-height:44px}
  .oh-links :is(a,button){display:inline-flex;align-items:center}
  .folio-tools .leave{min-width:42px;height:44px}
  .folio-tools{padding-top:env(safe-area-inset-top)}

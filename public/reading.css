@@ -45,7 +45,6 @@
 #notes .argument a{display:block;margin-top:18px;font:460 14px/1.7 var(--font);color:#bfddff}
 #notes .argument small{display:block;font-size:12px;color:var(--sub)}
 #notes .argument a:hover,.more-work a:hover,#letters a:hover,.toolkit a:hover{color:white;text-decoration:underline;text-underline-offset:4px}
-#channel .oh-title{font:530 clamp(21px,2vw,28px)/1.4 var(--font);letter-spacing:0;margin:10px 0 5px;-webkit-text-stroke:0}
 @media(prefers-reduced-motion:no-preference){
  #notes .file-tabs button:after{transition:transform .38s var(--slide)}
  .file-tabs button:is(:hover,:focus-visible) polyline{stroke-dasharray:250;animation:thread-in .76s cubic-bezier(.2,.63,.33,1)}
@@ -108,9 +107,6 @@
 #path .thread-story h3{font:480 clamp(17px,1.38vw,20px)/1.62 var(--font);text-wrap:pretty;letter-spacing:0;max-width:26em}
 #path .thread-pages{align-items:center}
 #path .thread-links{margin-top:6px}
-#channel .oh-title{font-size:20px}
-#channel .oh-profiles p{margin:6px 0}
-#channel .oh-profiles div>small{font-size:12px}
 .offhours #minip .mp-lead{font-size:14px;line-height:1.8;margin:12px 0 15px}
 #minip .oh-design{margin-top:4px}
 #industries .evidence-page h2{font-size:clamp(18px,1.7vw,24px);margin:4px 0 6px}

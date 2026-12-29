@@ -86,12 +86,11 @@ html[data-shelf=films] .colophon{border:0}
 #minip .oh-design{margin:0}
 #minip .oh-title{flex-wrap:wrap;gap:4px 12px}
 #minip .oh-title small{font-size:14px}
-#minip .mp-panel p,#channel .oh-profiles p{font-size:16px}
+#minip .mp-panel p{font-size:16px}
 #minip .mp-panel p.mp-state{font-size:14px}
 #minip .mp-panel .mp-file{font-size:15px}
-#minip .oh-links,#channel .oh-links{gap:4px 16px;flex-wrap:wrap}
-#minip .oh-links :is(a,button),#channel .oh-links :is(a,button){font-size:14px;min-height:44px;display:inline-flex;align-items:center}
-#channel .oh-print:first-child{background:#1c2736}
+#minip .oh-links{gap:4px 16px;flex-wrap:wrap}
+#minip .oh-links :is(a,button){font-size:14px;min-height:44px;display:inline-flex;align-items:center}
 #films.arc-on .phone .phone-head button{min-width:44px;min-height:44px;justify-content:center}
 @media (max-width:760px){
   #notes .file-body article{padding-top:10px}

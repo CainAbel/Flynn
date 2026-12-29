@@ -238,15 +238,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ice);outline-offset
 .oh-tag span{font-size:13px}
 .oh-tag i{width:6px;height:6px}
 .offhours .oh-title{color:var(--ink);font:580 34px/1.15 var(--mono);letter-spacing:-.06em;-webkit-text-stroke:0;margin:16px 0 8px}
-.oh-tabs,.offhours .oh-line{color:#dddfe5;font-size:15px;font-weight:520;gap:27px;min-height:45px}
-.oh-tabs button{border-width:1px}
-.oh-stack{margin:18px auto 29px;width:100%;max-width:500px}
-.oh-stack{min-height:310px}
-.oh-print{background:#dedacd;box-shadow:2px 12px 25px #000b;border-radius:3px}
-.oh-print:after{color:#332e2d}
-.oh-profiles h3{font-size:21px;color:var(--ink);letter-spacing:-.02em}
-.offhours :is(.oh-profiles,.oh-design) p,.bio p{font-size:14px;color:#b5b9c3;line-height:1.9}
-.oh-profiles div>small,.offhours .oh-design p,.bio small{color:#999fa9;font-size:13px}
+.offhours .oh-line{color:#dddfe5;font-size:15px;font-weight:520;gap:27px;min-height:45px}
+.offhours .oh-design p,.bio p{font-size:14px;color:#b5b9c3;line-height:1.9}
+.offhours .oh-design p,.bio small{color:#999fa9;font-size:13px}
 .oh-links :is(a,button){color:var(--ice);font-size:13px}
 .bio{margin-top:14px;gap:9%;grid-template-columns:34fr 57fr}
 .bio h2{font:600 33px/1.2 var(--mono);letter-spacing:-.06em}
@@ -265,8 +259,7 @@ footer.colophon{border-color:var(--rule);min-height:72px;font-size:13px;gap:23px
  .screening .cut-info{padding:10px 0 13px}
  .screening .film-copy{padding-left:8px}
  .screening .reel-credits{padding-top:10px}
- .offhours{gap:5%}.oh-stack{min-height:270px;display:flex;align-items:center}
- .oh-print{top:12px}
+ .offhours{gap:5%}
  .bio{gap:6%}
 }
 @media(max-width:760px){
@@ -312,8 +305,6 @@ footer.colophon{border-color:var(--rule);min-height:72px;font-size:13px;gap:23px
  .screening .reel-credits{margin-top:20px;padding-top:16px}
  .offhours #channel,.offhours #minip{border-color:var(--rule);padding:35px 0}
  .offhours .oh-title{font-size:28px;margin:8px 0 4px}
- .oh-stack{min-height:0}.oh-print{top:0}
- .oh-profiles h3{font-size:19px}
  .offhours .oh-links{gap:0 14px}
  .offhours .oh-links a{font-size:13px}
  .oh-links{margin-top:5px}

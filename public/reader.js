@@ -13,6 +13,9 @@
   const small=matchMedia('(max-width:760px)');
   const chapters=[...library.querySelectorAll('.library-chapter')];
   const context={path:'我的八年',letters:'产品随笔',skills:'通用能力',industries:'业务领域',projects:'代表项目',films:'短片放映室',notes:'交互演示',channel:'个人账号',minip:'minip',about:'职业经历'};
+  function channelKey(){
+    return /^#channel-(bili|red|wx)$/.test(location.hash) ? location.hash.slice(1) : 'channel';
+  }
   function locationKey(){
     if(view==='writing')return document.querySelector('.essay:not([hidden])')?.id||'';
     if(document.body.classList.contains('trail')){
@@ -25,7 +28,7 @@
     }
     if(home && document.documentElement.dataset.shelf){
       const wanted=location.hash.slice(1),section=document.documentElement.dataset.shelf;
-      if(section==='channel')return 'channel-'+document.querySelector('.oh-tabs [aria-pressed=true]').getAttribute('aria-controls').slice(3);
+      if(section==='channel')return channelKey();
       if(section==='path')return document.getElementById('about').hidden?'path':'about';
       if(section==='projects'){
         if(/^(file-|notes$|letters$)/.test(wanted))return document.querySelector('#notes article:not([hidden])')?.id||'notes';
@@ -51,7 +54,7 @@
       const rect=document.getElementById(wanted)?.getBoundingClientRect();
       if(rect && rect.top<innerHeight-25 && rect.bottom>64)return wanted;
     }
-    // The creator stack and minip sit side by side on a wide screen.
+    // Preserve links to individual profiles in the archive.
     const current=visible.find(el=>el.id===wanted&&['channel','minip'].includes(wanted))||visible.at(-1);
     if(view==='product'){
       const rules=document.querySelector('#new-rules[open]')?.getBoundingClientRect();
@@ -72,7 +75,7 @@
       const area=section?.getBoundingClientRect();
       if(area?.height && area.top<line && area.bottom>line)return wanted;
     }
-    if(home && current.id==='channel')return 'channel-'+document.querySelector('.oh-tabs [aria-pressed=true]').getAttribute('aria-controls').slice(3);
+    if(home && current.id==='channel')return channelKey();
     if(home && current.id==='notes')return current.querySelector('article:not([hidden])')?.id||'notes';
     return current.id;
   }

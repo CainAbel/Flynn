@@ -59,4 +59,4 @@ python3 src/serve.py
 - `public/scope.js` 绘制对应六个业务领域的电路板，`public/terminal.css` 管理作品浏览页的深色主题与手绘元素。所有能力与行业都可以点击、用键盘操作和独立分享。
 - `src/finder.py` 构建公开搜索索引 `public/find.json`。点击放大镜或按 ⌘ K、Ctrl K、/ 即可搜索专题、案例、能力和短片。搜索词只在浏览器内处理。
 - `src/screening.py` 读取统一的样片清单，`screening.js` 负责选片、说明和单片分享。播放器位于 `src/player.html` 和 `phone.js`。
-- `src/offhours.html`、`offhours.css` 和 `offhours.js` 管理个人账号印样。`minip.js` 和 `minip.css` 演示虚构品牌从主号到矩阵分工、制作、素材管理、人工签审和本地排期。演示不连接发布平台。内页统一使用 `edition.css` 和 `edition.js`。
+- `src/offhours.html`、`offhours.css` 和 `offhours.js` 管理个人账号、作品链接和折叠笔记。可通过 `#channel-bili`、`#channel-red`、`#channel-wx` 单独分享。`minip.js` 和 `minip.css` 演示虚构品牌从主号到矩阵分工、制作、素材管理、人工签审和本地排期。演示不连接发布平台。内页统一使用 `edition.css` 和 `edition.js`。
