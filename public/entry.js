@@ -2,7 +2,7 @@
 (() => {
   const routes = [
     [/^film-/, 'video/'],
-    [/^(?:work-|file-|skill-|field-|channel(?:-|$)|(?:films|projects|skills|industries|path|about|notes|letters|minip)$)/, 'explore.html'],
+    [/^(?:work-|file-|skill-|field-|channel(?:-|$)|(?:films|projects|skills|industries|path|about|notes|letters|minip)$)/, 'explore'],
     [/^(?:job-|cv-|result-|creative$|journey$)/, 'resume/'],
     [/^(?:case[0-6]$|module-|metrics|tradeoff$|agent$|new-rules$)/, 'product/'],
     [/^build$/, 'build/'], [/^gov$/, 'gov/']

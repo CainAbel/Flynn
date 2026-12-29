@@ -20,7 +20,7 @@
 
 ```sh
 python3 src/build.py
-python3 -m http.server 8080 --bind 127.0.0.1 --directory public
+python3 src/serve.py
 ```
 
 打开 [本地站点](http://127.0.0.1:8080/)。内页有独立的路径、标题和分享摘要。单片链接形如 [那把钥匙](https://flynn-works.pages.dev/video/#film-key)。

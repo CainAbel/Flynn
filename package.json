@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build": "python3 src/build.py",
-    "dev": "python3 -m http.server 8080 --bind 127.0.0.1 --directory public",
+    "dev": "python3 src/serve.py",
     "deploy": "npm run build && npx wrangler@4.176.0 pages deploy public --project-name flynn-works --branch main"
   }
 }

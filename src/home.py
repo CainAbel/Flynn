@@ -3,11 +3,11 @@ from html import escape
 
 # Links work before the artwork loads or when scripts are disabled.
 pieces = [
-    ('talk', 'Dealism', '试试 AI 怎么接待问价的顾客。', './explore.html#file-agent',
+    ('talk', 'Dealism', '试试 AI 怎么接待问价的顾客。', './explore#file-agent',
      'M9 22 4 26l1-8a11 11 0 1 1 4 4Z'),
-    ('stack', 'minip', '从一个主号规划多个账号的内容。', './explore.html#minip',
+    ('stack', 'minip', '从一个主号规划多个账号的内容。', './explore#minip',
      'M2 10 14 4 26 10 14 16Z M2 15 14 21 26 15 M2 20 14 26 26 20'),
-    ('film', '代码短片', '看我为 MakMok 做的动画样片。', './explore.html#films',
+    ('film', '代码短片', '看我为 MakMok 做的动画样片。', './explore#films',
      'M7 6Q7 2 11 4L25 12Q28 14 25 16L11 24Q7 26 7 22Z'),
 ]
 
@@ -34,7 +34,7 @@ def render(host):
 <header>
   <a class="identity" href="./" aria-label="Flynn 左逸飞"><img width="27" height="27" src="./mark.svg" alt=""/>左逸飞</a>
   <nav aria-label="主页导航">
-    <a href="./explore.html#projects">项目</a><a href="./writing/">随笔</a><a href="./resume/">经历</a>
+    <a href="./explore#projects">项目</a><a href="./writing/">随笔</a><a href="./resume/">经历</a>
     <button class="open-search" type="button" title="搜索作品与经历" aria-label="搜索作品与经历" disabled>
       <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.4" cy="10.4" r="7.1"/><path d="m16 16 5 5"/></svg>
     </button>
@@ -50,9 +50,9 @@ def render(host):
   <nav class="pieces" aria-label="我的作品">{works}</nav>
 </main>
 <footer>
-  <a href="./explore.html#channel">个人账号</a>
+  <a href="./explore#channel">个人账号</a>
   <a href="https://github.com/CainAbel/Flynn" rel="noopener noreferrer" target="_blank">GitHub</a>
-  <a href="./explore.html#skills">能力地图</a>
+  <a href="./explore#skills">能力地图</a>
   <span>杭州 <time id="local-time"></time></span>
 </footer>
 </body></html>'''
