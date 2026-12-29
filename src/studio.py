@@ -31,34 +31,26 @@ def about():
     <a class="earlier" href="./journey/">早期五段工作怎样影响了我做 AI 产品</a></div></section>"""
 
 def render(host, icon, deck, gallery, films, cases):
-    bio = '我是 Flynn，做海外 AI 销售产品，独立设计、开发和推广 Dealism Team。这里有产品决策、使用结果、独立项目和短片作品。'
+    bio = 'Flynn 的产品项目、创作和实践记录。'
     cinema=gallery[gallery.index('<dialog'):]
     side=(Path(__file__).parent/'offhours.html').read_text()
-    css=''.join(f'<link rel="stylesheet" href="./{f}.css"/>' for f in ['style','portfolio','cover','abilities','phone','studio','screening','offhours','terminal','finder','pocket','lens','navigation','skill-evidence','composition','case-flow','biography','minip','personal','thread','film-arc','reading'])
+    css=''.join(f'<link rel="stylesheet" href="./{f}.css"/>' for f in ['style','portfolio','cover','abilities','phone','studio','screening','offhours','terminal','finder','pocket','lens','navigation','skill-evidence','composition','case-flow','biography','minip','personal','thread','film-arc','reading','explore'])
     js=''.join(f'<script defer src="./{f}.js"></script>' for f in ['reader','vendor/anime.min','app','studio','abilities','phone','screening','offhours','cover','scope','finder','lens','pocket','skill-evidence','composition','minip','personal','thread','film-arc'])
     return f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<title>Flynn 左逸飞 · AI 产品经理与独立开发者</title>
+<title>Flynn · 作品与经历</title>
 <meta name="description" content="{bio}"/><meta name="theme-color" content="#0c0d0f"/>
-<meta property="og:title" content="Flynn 左逸飞 · AI 产品经理与独立开发者"/><meta property="og:description" content="{bio}"/>
-<meta property="og:image" content="{host}media/flynn.jpg"/><meta property="og:url" content="{host}"/>
-<link rel="icon" href="./mark.svg"/>{css}{js}</head>
+<meta property="og:title" content="Flynn · 作品与经历"/><meta property="og:description" content="{bio}"/>
+<meta property="og:image" content="{host}media/home.jpg"/><meta property="og:url" content="{host}"/>
+<link rel="icon" href="./mark.svg"/><script src="./explore.js"></script>{css}{js}</head>
 <body data-view="studio" data-base="./" data-url="{host}" id="home">{icon}
 {navigation.header('studio')}
 <main>
 <section id="skills" class="frame opening"><div class="hello">
-<div class="signature"><h1>Flynn</h1>
-<h2>AI 产品经理 <i>/</i> 独立开发者</h2></div>
-<div class="intro-copy">
-<p><a href="#path">8 年产品经验</a>。我负责 Dealism 的销售 Agent 和<a data-axis="business" href="#work-billing">商业化</a>，独立开发并推广机构版 <a data-axis="build" href="#work-team">Team</a>。</p>
-</div>
-<div class="highlights" role="group" aria-label="Dealism 三项结果，数据取整，点开可查看对照">
-<a href="#work-agent" data-axis="ai"><strong>78%</strong><span>客服离线通过率<small>原版约 60%</small></span></a>
-<a href="#work-automation" data-axis="growth"><strong>+14<em>个百分点</em></strong><span>新客首周激活<small>IG · 11 月比 9 月</small></span></a>
-<a href="#work-team" data-axis="build"><strong>{career.results['agency'].value.removeprefix('约 ')}</strong><span>Team 跨周运行<small>含代建及测试</small></span></a>
-</div>
-<div class="enter"><a href="#projects">代表项目</a><a href="./resume/">完整履历</a><a href="#films">短片</a><a class="building" href="#minip"><i aria-hidden="true"></i>minip</a></div>
+<div class="signature"><h1>能力地图</h1></div>
+<div class="intro-copy"><p>选一片，看看我在哪个项目里用过这项能力。</p></div>
+<div class="enter"><a href="#industries">按行业看</a><a href="#projects">看产品项目</a><a href="./resume/">完整经历</a></div>
 </div>{composition.figure()}</section>
 {abilities.reader(career.work)}
 {thread.render()}{about()}
@@ -67,5 +59,5 @@ def render(host, icon, deck, gallery, films, cases):
 {side}
 {skill_evidence.render()}
 </main>
-<footer class="frame colophon"><a href="#home">Flynn</a><a href="https://github.com/CainAbel/Flynn" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#home">回到顶部</a></footer>
+<footer class="frame colophon"><a href="./">Flynn</a><a href="https://github.com/CainAbel/Flynn" target="_blank" rel="noopener noreferrer">GitHub</a><a href="./">回到主页</a></footer>
 <div id="announce" role="status" hidden></div></body></html>"""

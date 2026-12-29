@@ -48,7 +48,7 @@
     nodes.forEach(el=>{el.style.transform='';el.style.opacity=''});
     if (!window.anime || reduced.matches || document.hidden)return;
     stepAnim=anime.timeline({easing:'easeOutQuart'})
-      .add({targets:nodes,opacity:[.28,1],translateY:[10,0],duration:390,delay:anime.stagger(115)});
+      .add({targets:nodes,opacity:[.76,1],translateY:[6,0],duration:260,delay:anime.stagger(65)});
     const icon=frame.querySelector('.story-icon');
     if(icon)stepAnim.add({targets:icon,rotate:[-16,0],scale:[.65,1.08,1],duration:520},125);
   }
@@ -72,12 +72,12 @@
     });
     if(index<0)return;
     const panel=panels[index];
-    panel.querySelector('.collapse-demo').textContent=history.state?.fromStory?'返回项目':'收起演示';
+    panel.querySelector('.collapse-demo').textContent=history.state?.fromStory?'返回项目':'全部项目';
     document.querySelector('.casefile').style.setProperty('--file',index);
-    if (window.anime && !reduced.matches && !document.hidden) {
+    if (was>=0 && window.anime && !reduced.matches && !document.hidden) {
       entryAnim=anime({targets:panel.querySelectorAll('.file-byline,.argument,.simulation,.file-links'),
         opacity:[.4,1],translateX:[was>index?-14:14,0],duration:360,delay:anime.stagger(30),easing:'easeOutQuart'});
-    } else panel.querySelectorAll('[style]').forEach(el=>{el.style.opacity='';el.style.transform='';});
+    } else panel.querySelectorAll('.file-byline,.argument,.simulation,.file-links').forEach(el=>{el.style.opacity='';el.style.transform='';});
     choose(index,0);
   }
   // Only offer Back if a reader actually followed an in-page project link.
@@ -92,47 +92,40 @@
     if(/^#(?:module-(agent|inbox|billing|team|automation)|agent)$/.test(location.hash)){
       location.replace('./product/'+location.hash);return;
     }
-    const index=panels.findIndex(el=>location.hash==='#'+el.id);
     const overview=['#notes','#letters'].includes(location.hash);
-    if(index<0 && !overview){
+    const target=overview?'#file-agent':location.hash;
+    const index=panels.findIndex(el=>target==='#'+el.id);
+    if(index<0){
       if(active>=0)show(-1);
       notes.hidden=true;
       return;
     }
     notes.hidden=false;
-    if(index>=0){
-      if(pending && event?.oldURL===pending.from && event.newURL===pending.to){
-        history.replaceState({...history.state,fromStory:true},'');
-      }
-      pending=null;
-      if(index!==active)show(index);
-      align();
-    }else{
-      if(active>=0)show(-1);
-      requestAnimationFrame(()=>{if(!notes.hidden)notes.scrollIntoView({block:'start',behavior:'instant'})});
+    if(pending && event?.oldURL===pending.from && event.newURL===pending.to){
+      history.replaceState({...history.state,fromStory:true},'');
     }
+    pending=null;
+    if(index!==active)show(index);
+    align();
   }
   function align(slide=false){
     requestAnimationFrame(()=>{
       if(active<0)return;
-      const controls=document.querySelector('.file-tabs');
+      const controls=document.getElementById('letters');
       controls.scrollIntoView({block:'start',behavior:slide && !reduced.matches?'smooth':'instant'});
     });
   }
   function select(index){
-    const closing=index===active;
-    if(closing && history.state?.fromStory){history.back();return}
-    show(closing?-1:index);
-    history.replaceState(history.state,'',closing?'#notes':'#'+panels[index].id);
-    if(!closing)align(true);
-    else tabs[index].focus({preventScroll:true});
+    if(index===active)return;
+    show(index);
+    history.replaceState(history.state,'','#'+panels[index].id);
+    align(true);
   }
   tabs.forEach((tab,i)=>{
     tab.onclick=()=>select(i);
     panels[i].querySelector('.collapse-demo').onclick=()=>{
-      select(i);
-      if(history.state?.fromStory)return;
-      tab.scrollIntoView({block:'center',behavior:'instant'});
+      if(history.state?.fromStory)history.back();
+      else location.hash='projects';
     };
     tab.onkeydown=e=>{
       if(!['ArrowLeft','ArrowRight'].includes(e.key)) return;

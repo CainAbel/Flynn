@@ -1,0 +1,38 @@
+html[data-shelf] main > section,
+html[data-shelf] main > .offhours{display:none!important}
+html[data-shelf=skills] main > #skills{display:grid!important}
+html[data-shelf=industries] main > #industries,
+html[data-shelf=path] main > #path,
+html[data-shelf=path] main > #about:not([hidden]),
+html[data-shelf=projects] main > #projects,
+html[data-shelf=films] main > #films,
+html:is([data-shelf=minip],[data-shelf=channel]) main > .offhours{display:block!important}
+html[data-shelf=channel] #minip,html[data-shelf=minip] #channel{display:none!important}
+html[data-shelf] .offhours.frame{width:min(88%,670px);margin:0 auto;border:0}
+html[data-shelf] .offhours #minip{border:0;padding-top:clamp(22px,5vh,42px)}
+html[data-shelf] main{min-height:calc(100svh - 166px)}
+html[data-shelf] #projects.frame{padding-top:clamp(16px,4vh,40px)}
+html[data-shelf] #skills h1{font-size:clamp(26px,3.5vw,42px);letter-spacing:normal}
+html[data-shelf] #skills .intro-copy{max-width:28em}
+html[data-shelf] .colophon{margin-top:12px}
+html[data-shelf] .colophon a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:760px){
+ html[data-shelf] .offhours.frame{width:90%}
+ html[data-shelf] .offhours #minip .mp-lead{font-size:16px}
+ html[data-shelf=skills] main > #skills{display:flex!important;flex-direction:column;align-items:stretch}
+}
+
+/* A shared demo link should show the demo, without the rest of the catalogue. */
+html[data-shelf=projects] #projects:has(#notes:not([hidden])) > :not(#notes){display:none}
+html[data-shelf=projects] #projects:has(#notes:not([hidden])){padding-top:12px;border-top:0}
+html[data-shelf=projects] #projects #notes{border:0;margin:0;padding-top:0}
+html[data-shelf=projects] #projects #letters{padding:0 0 6px}
+html[data-shelf=projects] #projects #letters a{color:var(--ice)}
+html[data-shelf] #skills .enter{display:flex;flex-wrap:wrap}
+html[data-shelf] #skills .hello :is(h1,p,.enter),html[data-shelf] #projects .open-work strong{opacity:1!important;transform:none!important}
+@media(max-width:760px){
+ html[data-shelf=skills] #skills .enter{order:4;gap:20px}
+ html[data-shelf=skills] main #skills .hello .enter a{display:inline-flex;min-height:44px;align-items:center}
+ html[data-shelf=skills] #skills .composition{margin-bottom:14px}
+ html[data-shelf] #projects .work-head a,html[data-shelf] #projects .more-work a{display:inline-flex;align-items:center;min-height:44px}
+}

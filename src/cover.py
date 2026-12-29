@@ -1,16 +1,16 @@
-"""Interactive examples on the home page. All people, shops and messages are fictional."""
+"""Interactive examples in the project collection. All people, shops and messages are fictional."""
 import writing
 
 studies=[
     ('team','机构版 Team','Dealism Team','一次配置多个达人账号，按帖看效果',
-     'UGC 营销机构不用再逐个账号搭建接待流程、手工拼报表。品牌能直接看到每位达人的哪篇帖子带来了私信和商品链接点击。',
+     '我独立开发了机构版。运营一次下发规则，达人各自选帖、改话术。品牌能按帖查看私信和点击。',
      'agency','看分发与归因设计','manual','官方使用指南',
      [('机构运营 · 选定已授权账号','同一场露营活动，两种内容','亲子达人发搭帐教程，户外达人发装备测评。品牌希望两边都能接住问价，引导顾客访问商品页。','分发品牌接待方案'),
       ('达人核对 · 两份独立配置','共用品牌知识，各自选帖和话术','亲子号绑定搭帐教程，户外号绑定测评。各自改开场白，核对后再启用。','查看内容表现'),
       ('机构复盘 · 同一场活动','评论多的帖子，链接点击也多吗？','搭帐教程评论更多，装备测评的链接点击更多。','生成品牌只读报告'),
       ('品牌方 · 只读报告','下次活动，哪类内容值得再做？','下次优先测试装备测评。品牌能直接查看报告。要判断哪篇带来更多订单，还需关联成交记录。','重新体验')]),
-    ('agent','销售 Agent','Dealism Sales Agent','把一句「多少钱」变成可跟进的商机',
-     '顾客在社媒上问价，AI 依据店铺资料追问需求、推荐商品，引导预约或留资。销售接手时，已经知道顾客要什么、何时要。',
+    ('agent','销售 Agent','Dealism Sales Agent','顾客只问了价格，AI 该怎么回？',
+     '我让 AI 先问清人数和日期，再按店里的价目表推荐帐篷。要预留库存时，由店员确认。',
      'agent','看对话设计与评测','agent','官方产品页',
      [('识别需求 · 先问影响报价的条件','租一顶帐篷多少钱？','我按人数帮您选。几个人用，哪天来取呢？','顾客补充需求'),
       ('推荐方案 · 依据店铺价目表','两个人，周六取，就租一天。','双人帐适合你们，租一天 99 元。需要帮您查周六的库存吗？','顾客要求预留'),
@@ -60,7 +60,7 @@ def render(ext):
           <div class="scenes" aria-live="polite">{frames}</div>
           <div class="scene-controls"><button type="button" class="back-step" disabled>上一步</button><button type="button" class="go-step"><span>{steps[0][3]}</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
         </div>
-        <div class="file-links"><a href="./resume/#cv-{slug}">{more}</a>{ext(ref,evidence)}<button type="button" class="collapse-demo">收起演示</button></div></article>"""
+        <div class="file-links"><a href="./resume/#cv-{slug}">{more}</a>{ext(ref,evidence)}<button type="button" class="collapse-demo">全部项目</button></div></article>"""
     symbols="""<svg class="story-icons" aria-hidden="true"><defs>
      <g id="scene-mountain"><path d="m2 19 7-13 4 7 3-5 6 11zM7 10l2 2 2-2"/></g>
      <g id="scene-mail"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></g>
@@ -70,7 +70,7 @@ def render(ext):
      <g id="scene-clock"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>
      <g id="scene-locked"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></g>
     </defs></svg>"""
-    return f"""<div class="casefile">{symbols}<div id="letters"><h2>交互演示</h2><a href="./writing/">产品随笔</a></div><div class="file-tabs" role="group" aria-label="选择演示">{selector}</div><div class="file-body" aria-live="polite">{panels}</div></div>"""
+    return f"""<div class="casefile">{symbols}<div id="letters"><h2>Dealism</h2><a href="#projects">全部项目</a></div><div class="file-tabs" role="group" aria-label="选择演示">{selector}</div><div class="file-body" aria-live="polite">{panels}</div></div>"""
 
 def featured_work(view, ext):
     if view == 'gov':

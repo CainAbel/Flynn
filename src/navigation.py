@@ -25,13 +25,15 @@ labels = dict(writing='产品随笔',journey='过往经历',ai='AI 产品精选'
 
 def header(view):
     base = './' if view=='studio' else '../'
-    home = '#home' if view=='studio' else base
+    home = base
     context = '<a href="#directory" title="打开履历目录">职业经历</a>' if view=='resume' else f'<span>{labels[view]}</span>'
     place = '<span class="at-home">杭州 <time id="local-time"></time></span>' if view=='studio' else ''
     stamp=emblem.stamp.replace('<svg ', '<svg class="tracked-mark" aria-hidden="true" ') if view=='studio' else f'<img src="{base}mark.svg" width="26" height="26" alt=""/>'
     groups_html=''
     for key,title,desc,path,rows in groups:
-        links=''.join(f'<a href="{base}{target}">{name}</a>' for name,target in rows)
+        def href(target):
+            return target if view=='studio' and target.startswith('#') else base+target
+        links=''.join(f'<a href="{href(target)}">{name}</a>' for name,target in rows)
         groups_html+=f"""<div class="library-chapter" data-section="{key}">
         <button type="button" aria-expanded="true" aria-controls="nav-{key}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="{path}"/></svg>
           <strong>{title}</strong><small>{desc}</small><i aria-hidden="true"></i></button>

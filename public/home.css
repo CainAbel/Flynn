@@ -1,0 +1,116 @@
+/* A compact front page. The illustration and its three keys are one object. */
+:root{
+  color-scheme:dark;
+  --paper:#0b0c10;--white:#f3f3f6;--gray:#acafb9;
+  --talk:#9ad9ff;--stack:#cdb5ff;--film:#ffc694;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  background:var(--paper);color:var(--white);
+  font:16px/1.5 'Helvetica Neue',Arial,'PingFang SC','Microsoft YaHei',sans-serif;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;
+}
+*{box-sizing:border-box}
+body,h1,p{margin:0}
+a,button{color:inherit;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{background:none;border:0;font:inherit;padding:0;cursor:pointer}
+svg{stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;fill:none}
+:focus-visible{outline:2px solid var(--talk);outline-offset:4px;border-radius:4px}
+body{
+  margin:auto;width:min(84%,1110px);
+  min-height:100vh;min-height:100svh;
+  padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);
+  display:grid;grid-template-rows:auto 1fr auto;
+}
+header,header nav,.identity,header nav>*,footer,footer a{display:flex;align-items:center}
+header,footer{font-size:15px}
+header{height:clamp(72px,11svh,112px);justify-content:space-between}
+.identity{gap:11px;font-weight:550;letter-spacing:.04em}
+header nav{gap:clamp(14px,2.3vw,34px);color:#d2d4de;margin-right:-10px}
+header nav>*,.identity,footer a{min-height:44px;min-width:44px;justify-content:center}
+.open-search svg{width:20px;height:20px}
+.open-search:disabled{visibility:hidden}
+header nav a:hover,footer a:hover,.open-search:hover{color:var(--talk)}
+main{
+  display:grid;align-self:center;align-items:center;
+  grid-template-columns:44% 56%;grid-template-rows:auto auto;
+  padding-block:32px 48px;
+}
+h1{font:600 clamp(56px,5.4vw,78px)/1.08 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.073em;margin-left:-.055em}
+.intro p{font-size:clamp(17px,1.5vw,21px);letter-spacing:.005em;line-height:1.7;margin-top:16px;color:#e1e2e8;text-wrap:balance}
+.intro{align-self:end}
+.pieces{display:grid;margin-top:clamp(30px,5svh,52px);gap:8px;align-self:start}
+.pieces a{display:flex;align-items:flex-start;position:relative;gap:20px;padding-block:12px;max-width:max-content}
+[data-form=talk]{--key:var(--talk)}
+[data-form=stack]{--key:var(--stack)}
+[data-form=film]{--key:var(--film)}
+.pieces svg{color:var(--key);width:25px;height:25px;flex:none;margin-top:1px;stroke-width:1.55}
+.pieces em{display:inline-block;vertical-align:2px;margin-left:10px;font-style:normal;font-size:12px;color:var(--stack)}
+.pieces em:before{content:'';display:inline-block;vertical-align:3px;width:4px;height:4px;border-radius:50%;margin-right:6px;background:currentColor}
+.pieces strong{font-size:19px;line-height:1.4;font-weight:570;letter-spacing:-.02em}
+.pieces small{display:block;font-size:15px;color:var(--gray);line-height:1.6;margin-top:3px;text-wrap:pretty}
+.pieces a:is(:hover,:focus-visible,:active,.preview) strong{color:var(--key)}
+.pieces a:is(:hover,:focus-visible,:active,.preview) small{color:#e0e1e8}
+.surface{grid-column:2;grid-row:1/3;position:relative;width:100%;height:100%;isolation:isolate}
+.silk{display:block;width:100%;aspect-ratio:1;position:absolute;top:50%;transform:translateY(-50%);right:-4%;cursor:pointer;user-select:none}
+.silk:disabled{cursor:default}
+.silk canvas,.silk img{width:100%;height:100%;display:block;position:absolute;inset:0;pointer-events:none}
+.silk img{width:65%;height:65%;margin:auto}
+.silk:enabled img{visibility:hidden}
+footer{min-height:clamp(74px,10svh,98px);gap:clamp(20px,2.4vw,34px);color:#979aa7;font-size:14px}
+footer span{margin-left:auto;white-space:nowrap}
+footer time{font:13px var(--mono);letter-spacing:-.02em;margin-left:5px}
+@media (max-width:1090px){
+  body{width:88%}
+  main{grid-template-columns:48% 52%}
+  .pieces a{gap:16px}
+}
+@media (max-width:800px) and (min-height:520px),(max-width:660px){
+  body{width:min(87%,490px)}
+  header{height:72px}
+  header nav{gap:9px}
+  main{grid-template-columns:100%;grid-template-rows:auto auto auto;padding:clamp(12px,2.5svh,32px) 0}
+  h1{font-size:clamp(46px,11.7vw,60px)}
+  .intro p{margin-top:10px;font-size:clamp(16px,4.5vw,19px);letter-spacing:0}
+  .surface{grid-column:1;grid-row:2;height:clamp(130px,min(35svh,87vw,100svh - 502px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),334px)}
+  .silk{inset:0;height:100%;width:auto;max-width:100%;margin:auto;transform:none;cursor:pointer}
+  .pieces{margin:0;gap:8px}
+  .pieces a{padding:9px 0;gap:15px;max-width:100%}
+  .pieces strong{font-size:18px}
+  .pieces small{font-size:16px;margin-top:3px}
+  .pieces svg{width:23px;height:23px}
+  footer{font-size:13px;min-height:68px;gap:18px}
+  footer time{font-size:12px;margin-left:2px}
+}
+@media(max-width:370px),(max-width:660px) and (max-height:690px){
+  body{width:89%}
+  header nav{gap:5px}
+  header{height:60px}
+  main{padding-block:9px}
+  .pieces a{gap:12px;padding:6px 0}
+  .surface{height:min(34svh,225px)}
+  .pieces small{line-height:1.5}
+  .intro p{font-size:16px}
+  footer{gap:14px;min-height:54px}
+}
+@media(max-width:370px){footer span{font-size:0}}
+@media (max-height:690px) and (max-width:660px){
+  .surface{height:clamp(115px,calc(100svh - 450px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),210px)}
+  .pieces{gap:4px}
+}
+@media (max-height:520px) and (min-width:661px){
+  body{width:88%;padding-inline:max(0px,calc(env(safe-area-inset-left) - 4vw)) max(0px,calc(env(safe-area-inset-right) - 4vw))}
+  header,footer{min-height:50px;height:50px}
+  main{padding:12px 0;grid-template-columns:56% 44%}
+  h1{font-size:38px}
+  .intro p{margin-top:5px;font-size:16px}
+  .pieces{margin-top:12px}
+  .pieces a{padding:3px 0}
+  .pieces strong{font-size:16px}
+  .pieces small{font-size:14px;margin-top:0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .pieces a>span,.pieces strong,.pieces small,header a,footer a{transition:color .23s,transform .36s cubic-bezier(.2,.8,.18,1)}
+  .pieces a:is(:hover,:focus-visible) span{transform:translateX(5px)}
+  .pieces a:active span{transform:translateX(2px)}
+  .silk:enabled canvas{animation:arrive .66s ease-out both}
+  @keyframes arrive{from{opacity:0;scale:.94}}
+}

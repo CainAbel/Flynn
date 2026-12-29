@@ -8,6 +8,7 @@ import navigation
 import abilities
 import cover
 import studio
+import home
 import trails
 import json
 src = Path(__file__).resolve().parent
@@ -92,7 +93,8 @@ routes={
 'build':('独立开发','独立产品负责人','从达人接入到品牌复盘','我独立设计、开发并推广 Dealism Team。UGC 营销机构可以一次配置多个达人账号，保留各自的话术，再用内容表现向品牌解释下次该投什么。','体验活动交付','build'),
 'video':('短片放映室','Code to Video','MakMok 样片','我为 MakMok 提供 Code to Video 样片和制作工作流。按画风挑选短片，观看英语、西班牙语和葡萄牙语版本。','','films'),
 'gov':('政企项目','政企产品经理','从文件审查到省级交付','在数字浙江和工福科技，我把一线人员使用的审查指引、组织权限和审批规则做进系统，负责业务汇报、试用反馈和培训交付。','看政企案例','gov')}
-(out/'index.html').write_text(studio.render(host, icon, player, gallery, films, cover.render(ext)))
+(out/'index.html').write_text(home.render(host))
+(out/'explore.html').write_text(studio.render(host, icon, player, gallery, films, cover.render(ext)))
 for route,(label,role,tagline,about,cta,order) in routes.items():
     view=route
     seq=order.split()
@@ -202,11 +204,12 @@ def versioned(relative):
 def asset_url(match):
     return match['start'] + versioned(match['path']) + '"'
 
-for rendered in [out/'index.html',*(out/k/'index.html' for k in (*routes,'resume','writing',*trails.routes))]:
+for rendered in [out/'index.html',out/'explore.html',*(out/k/'index.html' for k in (*routes,'resume','writing',*trails.routes))]:
     markup=rendered.read_text()
     markup=re.sub(r'(?P<start>(?:src|href)="\.\.?/)(?P<path>[\w./-]+\.(?:js|css))"', asset_url, markup)
     markup=markup.replace('/mark.svg"', '/'+versioned('mark.svg')+'"')
     markup=markup.replace('<body ', f'<body data-index="{versioned("find.json")}" ',1)
     markup=markup.replace(host+'media/flynn.jpg"',host+versioned('media/flynn.jpg')+'"')
+    markup=markup.replace(host+'media/home.jpg"',host+versioned('media/home.jpg')+'"')
     markup=markup.replace(host+'media/reel.jpg"',host+versioned('media/reel.jpg')+'"')
     rendered.write_text(markup)

@@ -23,6 +23,16 @@
       if(selected?.matches('.trail-case') && selected.querySelector('details[open]') &&
          box.top<innerHeight-50 && box.bottom>70)return selected.id;
     }
+    if(home && document.documentElement.dataset.shelf){
+      const wanted=location.hash.slice(1),section=document.documentElement.dataset.shelf;
+      if(section==='channel')return 'channel-'+document.querySelector('.oh-tabs [aria-pressed=true]').getAttribute('aria-controls').slice(3);
+      if(section==='path')return document.getElementById('about').hidden?'path':'about';
+      if(section==='projects'){
+        if(/^(file-|notes$|letters$)/.test(wanted))return document.querySelector('#notes article:not([hidden])')?.id||'notes';
+        return wanted.startsWith('work-')?wanted:'projects';
+      }
+      return section;
+    }
     if(home && scrollY>32 && scrollY+innerHeight>=document.documentElement.scrollHeight-2 && document.getElementById('industries').getBoundingClientRect().top<innerHeight*.72)return 'industries';
     if(home&&scrollY<32&&!['#skills','#industries'].includes(location.hash))return '';
     const line=Math.min(240,innerHeight*.38);
