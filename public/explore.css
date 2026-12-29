@@ -36,3 +36,4 @@ html[data-shelf] #skills .hello :is(h1,p,.enter),html[data-shelf] #projects .ope
  html[data-shelf=skills] #skills .composition{margin-bottom:14px}
  html[data-shelf] #projects .work-head a,html[data-shelf] #projects .more-work a{display:inline-flex;align-items:center;min-height:44px}
 }
+html[data-shelf=films] .strip [data-print]:disabled{visibility:hidden}

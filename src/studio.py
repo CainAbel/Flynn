@@ -35,7 +35,7 @@ def render(host, icon, deck, gallery, films, cases):
     cinema=gallery[gallery.index('<dialog'):]
     side=(Path(__file__).parent/'offhours.html').read_text()
     css=''.join(f'<link rel="stylesheet" href="./{f}.css"/>' for f in ['style','portfolio','cover','abilities','phone','studio','screening','offhours','terminal','finder','pocket','lens','navigation','skill-evidence','composition','case-flow','biography','minip','personal','thread','film-arc','reading','explore'])
-    js=''.join(f'<script defer src="./{f}.js"></script>' for f in ['reader','vendor/anime.min','app','studio','abilities','phone','screening','offhours','cover','scope','finder','lens','pocket','skill-evidence','composition','minip','personal','thread','film-arc'])
+    js=''.join(f'<script defer src="./{f}.js"></script>' for f in ['reader','vendor/anime.min','app','phone','screening','film-arc','studio','abilities','offhours','cover','scope','finder','lens','pocket','skill-evidence','composition','minip','personal','thread'])
     return f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>

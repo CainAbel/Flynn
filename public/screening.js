@@ -73,4 +73,6 @@
   const observer = new MutationObserver(render);
   for (const film of films) observer.observe(film, {attributes:true,attributeFilter:['hidden']});
   render();
+  // A poster can arrive before the deferred player on a cold mobile connection.
+  picks.forEach(button => {button.disabled = false});
 })();

@@ -18,7 +18,7 @@ def home(films, deck):
             f'src="{path}.mp4" aria-label="{escape(title)}"></video>'
         )
         frames.append(
-            f'<button type="button" data-print="{key}" data-lang="{escape(lang)}" '
+            f'<button type="button" disabled data-print="{key}" data-lang="{escape(lang)}" '
             f'aria-pressed="{str(i == 0).lower()}" title="{escape(title)}" '
             f'aria-label="选片 {i+1} · {escape(title)}">'
             f'<img src="{path}.jpg" loading="lazy" alt="" width="90" height="128">'
