@@ -81,7 +81,7 @@
   }
   // The share URL contains only public case identifiers and selected, predefined views.
   window.portfolioLink=(key)=>{
-    const dest=new URL(url);
+    const dest=home && /^channel(?:-|$)/.test(key) ? new URL('explore',url) : new URL(url);
     if(key)dest.hash=key;
     if(view==='product')window.decorateStudyLink?.(dest,key);
     if(key==='tradeoff' && document.querySelector('#tradeoff [data-baseline="handoff"][aria-pressed=true]'))dest.searchParams.set('baseline','handoff');

@@ -167,7 +167,9 @@
         list.append(group);
       }
       link.id='find-option-'+i;
-      link.href=new URL(row.path,base).href;
+      // Open creator profiles directly, including from the archive itself.
+      const path = /^#channel(?:-|$)/.test(row.path) ? 'explore' + row.path : row.path;
+      link.href=new URL(path,base).href;
       link.tabIndex=-1;
       link.setAttribute('role','option');
       link.setAttribute('aria-selected','false');
