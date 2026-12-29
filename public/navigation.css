@@ -6,7 +6,7 @@
   backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
  body>.reader:after{position:absolute;content:"";inset:auto 0 -1px;height:1px;background:#ff9b54;transform:scaleX(var(--read,0));transform-origin:left}
  body>.reader .station{position:static;width:min(90%,1140px);display:flex;align-items:center;gap:15px;height:var(--station);margin:auto}
- body>.reader .reader-brand{display:inline-flex;align-items:center;gap:8px;color:#f4f2ec;margin:0;font:630 17px var(--mono);letter-spacing:-.055em}
+ body>.reader .reader-brand{display:inline-flex;min-height:44px;align-items:center;gap:8px;color:#f4f2ec;margin:0;font:630 17px var(--mono);letter-spacing:-.055em}
  .reader .station .place{display:flex;align-items:center;gap:15px;font-size:14px;margin-right:auto;min-width:0;white-space:nowrap}
  .reader .station .place:before{content:'/';color:#767981;font:15px var(--mono)}
  .reader .place span,.reader .place a{font-weight:520;overflow:hidden;text-overflow:ellipsis;color:#d5d7de}

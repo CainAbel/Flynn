@@ -6,7 +6,7 @@
   const matrix=body.innerHTML;
   const calm=matchMedia('(prefers-reduced-motion: reduce)');
   const stages=['matrix','workflow','review','plan','scheduled'];
-  const labels=['矩阵分工','选择工作流','素材与成品','代发布排期','等待回执'];
+  const labels=['账号分工','选做法','素材与成品','代发排期','等待回执'];
   const device=root.querySelector('.mp-device');
   const count=root.querySelector('.mp-step');
   const task=document.createElement('span');
@@ -25,7 +25,7 @@
     trail:{
       name:'户外实测',title:'走同一段山路，防抖差多少？',type:'短片',
       question:'「边走边拍，开防抖真的有用吗？」',
-      match:'徒步者想看走动时的画面有多稳。我选了分屏短片，同一段路、同样的步速才容易看出差别。',
+      match:'徒步者想看走动时的画面有多稳。我选了分屏短片，让两边的脚步对齐，防抖效果一眼就能看出来。',
       steps:['核对两组原片','对齐落脚时刻','合成分屏短片'],
       source:'山脊步道原片、防抖开关记录',cut:'用同一块路标对齐两段画面，左侧关闭防抖，右侧开启。',
       post:'先看远处的山脊线，再看近处的路标。脚落地的那一刻，哪一边的画面跳得更明显？'
@@ -44,7 +44,7 @@
     if(slot && ['plan','scheduled'].includes(stage))dest.searchParams.set('slot','sat');
   };
   function controls(label,next,back='matrix'){
-    return '<div class="mp-actions"><button type="button" data-back="'+back+'">'+(back==='matrix'?'换个账号':'上一步')+'</button><button type="button" data-next="'+next+'">'+label+'</button></div>';
+    return '<div class="mp-actions"><button type="button" data-back="'+back+'">'+(back==='matrix'?'换个号':'上一步')+'</button><button type="button" data-next="'+next+'">'+label+'</button></div>';
   }
   function view(s){
     if(s==='matrix')return matrix;
@@ -73,8 +73,8 @@
     return cover+`
       <div class="mp-panel"><small>本地代发布日历</small>
       <h4>${slots[slot]} · 已排期</h4>
-      <p>${a.name}的${a.type}已进入队列。代发人还需在平台手动发布，回填链接或发布记录后，才能核实上线。</p>
-      <p class="mp-state">待发布 · 尚无回执</p></div>`+controls('重看账号矩阵','matrix','plan');
+      <p>${a.name}的${a.type}已排好时间。我把排期和上线分开记录，等代发人手动发帖、交回链接后，才算发出。</p>
+      <p class="mp-state">待发布 · 尚无回执</p></div>`+controls('再选一个号','matrix','plan');
   }
   // Read the current frame before interrupting a transition so reversing a
   // choice starts with the same picture at exactly its visible position.
@@ -134,7 +134,7 @@
     stage=s;
     root.dataset.stage=s;
     root.dataset.account=idx>0?account:'';
-    device.textContent=idx<2?'Plugin':'Web 看板';
+    device.textContent=idx<2?'插件':'网页看板';
     task.textContent=labels[idx];
     count.textContent='0'+(idx+1)+' / 05';
     root.querySelectorAll('.mp-foot i').forEach((el,i)=>el.classList.toggle('on',i<=idx));

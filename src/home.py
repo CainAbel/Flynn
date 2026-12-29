@@ -3,26 +3,26 @@ from html import escape
 
 # Links work before the artwork loads or when scripts are disabled.
 pieces = [
-    ('talk', 'Dealism', '试试 AI 怎么接待问价的顾客。', './explore#file-agent',
+    ('talk', 'Dealism 销售助手', '顾客想留货，AI 能替店员答应吗？', './explore#file-agent',
      'M9 22 4 26l1-8a11 11 0 1 1 4 4Z'),
-    ('stack', 'minip', '从一个主号规划多个账号的内容。', './explore#minip',
+    ('stack', 'minip 创作工具', '一个相机品牌，两个号各发什么？', './explore#minip',
      'M2 10 14 4 26 10 14 16Z M2 15 14 21 26 15 M2 20 14 26 26 20'),
-    ('film', '代码短片', '看我为 MakMok 做的动画样片。', './explore#films',
+    ('film', '代码短片', '先看 34 秒的《雨夜公交站》。', './explore#films',
      'M7 6Q7 2 11 4L25 12Q28 14 25 16L11 24Q7 26 7 22Z'),
 ]
 
 def render(host):
     title='Flynn 左逸飞'
-    bio='我做 AI 产品，也用代码拍短片。'
+    bio='我是 AI 产品经理，也用代码拍短片。'
     works=''.join(f'''<a href="{link}" data-form="{key}">
         <svg aria-hidden="true" viewBox="0 0 28 28"><path d="{path}"/></svg>
-        <span><strong>{escape(name)}</strong>{'<em>开发中</em>' if key=='stack' else ''}<small>{escape(sentence)}</small></span></a>''' for key,name,sentence,link,path in pieces)
+        <span><strong>{escape(name)}</strong>{'<em>独立开发中</em>' if key=='stack' else ''}<small>{escape(sentence)}</small></span></a>''' for key,name,sentence,link,path in pieces)
     return f'''<!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <title>{title} · 产品与创作</title>
-<meta name="description" content="我是 Flynn。{bio}"/>
+<meta name="description" content="Flynn 左逸飞。{bio}"/>
 <meta name="theme-color" content="#0b0c10"/>
 <meta property="og:title" content="{title}"/><meta property="og:description" content="{bio}"/>
 <meta property="og:image" content="{host}media/home.jpg"/><meta property="og:url" content="{host}"/>

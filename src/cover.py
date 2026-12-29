@@ -2,40 +2,58 @@
 import writing
 
 studies=[
-    ('team','机构版 Team','Dealism Team','一次配置多个达人账号，按帖看效果',
-     '我独立开发了机构版。运营一次下发规则，达人各自选帖、改话术。品牌能按帖查看私信和点击。',
-     'agency','看分发与归因设计','manual','官方使用指南',
-     [('机构运营 · 选定已授权账号','同一场露营活动，两种内容','亲子达人发搭帐教程，户外达人发装备测评。品牌希望两边都能接住问价，引导顾客访问商品页。','分发品牌接待方案'),
+    ('agent','销售 Agent','Dealism 销售助手','租帐篷，哪一步该交给店员？',
+     '我为商家设计了 AI 接待流程。你来租帐篷，最后替 AI 选一句回复。',
+     '看对话设计与评测','agent','官方产品页',
+     [('先问清需求','租一顶帐篷多少钱？','我按人数帮您选。几个人用，哪天来取呢？','两个人，周六取'),
+      ('按店里的价目表报价','两个人，周六取，就租一天。','双人帐适合你们，租一天 99 元。需要帮您查周六的库存吗？','请它帮我留一顶'),
+      ('你会让 AI 怎么回？','周六下午四点，能给我留一顶吗？','周六下午四点取双人帐，租一天。我现在查库存，有货再跟您确认预留。','重新体验')]),
+    ('team','机构版 Team','Dealism Team','同一场推广，开场白能各自改吗？',
+     '我为营销机构独立设计并开发了 Team。机构一次分发模板，达人各自选帖、改话术。',
+     '看分发与归因设计','manual','官方使用指南',
+     [('机构运营 · 选定已授权账号','同一场露营活动，两种内容','亲子达人发搭帐教程，户外达人发装备测评。品牌希望两边都能接住问价，引导顾客访问商品页。','发给两位达人'),
       ('达人核对 · 两份独立配置','共用品牌知识，各自选帖和话术','亲子号绑定搭帐教程，户外号绑定测评。各自改开场白，核对后再启用。','查看内容表现'),
       ('机构复盘 · 同一场活动','评论多的帖子，链接点击也多吗？','搭帐教程评论更多，装备测评的链接点击更多。','生成品牌只读报告'),
       ('品牌方 · 只读报告','下次活动，哪类内容值得再做？','下次优先测试装备测评。品牌能直接查看报告。要判断哪篇带来更多订单，还需关联成交记录。','重新体验')]),
-    ('agent','销售 Agent','Dealism Sales Agent','顾客只问了价格，AI 该怎么回？',
-     '我让 AI 先问清人数和日期，再按店里的价目表推荐帐篷。要预留库存时，由店员确认。',
-     'agent','看对话设计与评测','agent','官方产品页',
-     [('识别需求 · 先问影响报价的条件','租一顶帐篷多少钱？','我按人数帮您选。几个人用，哪天来取呢？','顾客补充需求'),
-      ('推荐方案 · 依据店铺价目表','两个人，周六取，就租一天。','双人帐适合你们，租一天 99 元。需要帮您查周六的库存吗？','顾客要求预留'),
-      ('销售接手 · 先查库存再承诺','好，下午四点能给我留一顶吗？','周六下午四点取双人帐，租一天。我现在查库存，有货再跟您确认预留。','重新体验')]),
     ('billing','商业化','Dealism · 商业化复盘','涨价后付费回落，应该降价吗？',
-     '我复盘试用漏斗，发现用完额度却没看过付费页的商家，平均用量反而更高。AI 开始做批量分析后，按回复条数也难以反映成本。',
-     'credits','读改造决策与复盘','credits','官方积分说明',
+     '我接手计费改造时发现，有的店还没等到顾客，就把试用额度花光了。我得先弄清额度花在了哪儿。',
+     '读改造决策与复盘','credits','官方积分说明',
      [('业务问题 · 试用到付费','用完额度，商家得到了什么？','一家店把额度花在导入资料上，另一家用它接待了顾客。两家都用完了额度，续用的理由却不同。','比较两种方案'),
       ('我的取舍 · 成本与购买意愿','只需要自动接待的商家，该怎么买？','降低门槛能吸引价格敏感的商家。但对还没接到顾客的人，降价也没有回答“为什么值得买”。','看实际落地'),
-      ('实际交付 · 计量与迁移','保留订阅，重做任务计量','我设计用量明细和旧权益迁移，参与改写回复扣费公式并测试上下限。把基础接待单独售卖，是我提出的方案。','核对经营结果'),
+      ('实际交付 · 计量与迁移','保留订阅，重做任务计量','我保留订阅，把扣费改为按任务扣积分。上传知识只记账，接待顾客才扣分。我还设计了旧余额的迁移方案。','核对经营结果'),
       ('结果复盘 · 迁移前后','商家更愿意付费了吗？','7 月和 9 月外部注册账号的两周首订实付率均约 0.5%。试用消耗增加，首订率基本持平。','重新体验')])
 ]
 
+notes={
+    'agent':('我怎么测试 AI 有没有答错？',
+        '我把「有依据却不答」和「没把握却答应了」分开查。用同一批多轮对话复测，客服专项通过率从原版约 60% 到调整版约 78%。这是离线测试，真正接待时我还会看哪些对话漏转了人工。'),
+    'team':('我怎么知道模板还在用？',
+        '我追踪每个账号收到的那份模板。约六成接收账号在第一周和第二周都成功运行了同一条规则。样本含代建和测试账号，一个人也能管多个号，还得另查机构是否付费。'),
+    'billing':('改完以后，商家更愿意买了吗？',
+        '对比 7 月和 9 月的外部新账号，两周内首次订阅并付款的比例都约为 0.5%。我把老订阅和第一次续费分开看，发现后者变化也很小。只看整体续费率，会把结果想得太好。')
+}
+
 def render(ext):
     selector,panels='',''
-    for n,(key,tab,product,title,text,slug,more,ref,evidence,steps) in enumerate(studies):
+    for key,tab,product,title,text,more,ref,evidence,steps in studies:
         # One button pairs a live example with its decision essay.
-        index,caption={'team':(2,'分发达人规则'),'agent':(0,'模拟一次问价'),'billing':(1,'比较定价方案')}[key]
+        index,caption={'team':(2,'达人协作'),'agent':(0,'AI 接待'),'billing':(1,'试用计费')}[key]
         article=writing.essays[index]
         selector+=f'<button type="button" aria-expanded="false" aria-controls="file-{key}" aria-label="{tab} · {caption}">{writing.sketch(index)}<span>{caption}</span></button>'
         frames=''
         for i,(role,event,why,action) in enumerate(steps):
             icon=['mountain','mail','check','inbox'][i] if key=='team' else ['inbox','clock','check','locked'][i]
             if key=='agent':
-                body=f'<div class="conversation"><div class="visitor"><small>顾客</small><span>{event}</span></div><div class="clerk"><small>{"销售" if i==2 else "AI"}</small><span>{why}</span></div></div>'
+                body=f'<div class="conversation"><div class="visitor"><small>顾客</small><span>{event}</span></div><div class="clerk"><small>AI</small><span>{why}</span></div></div>'
+                if i==2:
+                    body=f"""<div class="conversation"><div class="visitor"><small>顾客</small><span>{event}</span></div>
+                      </div>
+                      <div class="reply-choice" role="group" aria-label="选择回复方式">
+                        <button type="button" data-reply="promise">直接答应</button>
+                        <button type="button" data-reply="check">请店员查库存</button>
+                      </div>
+                      <div class="conversation"><div class="clerk" hidden><small>店员</small><span>{why}</span></div></div>
+                      <p class="reply-note" role="status"></p>"""
             else:
                 body=f'<div class="event"><span class="story-icon {icon}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#scene-{icon}"/></svg></span><div><strong>{event}</strong><p>{why}</p></div></div>'
             if key=='team' and i in (1,2):
@@ -43,24 +61,26 @@ def render(ext):
                 detail=''.join(f'<div><b>{a}</b><span>{b}</span><em>{c}</em></div>' for a,b,c in pairs)
                 body=f'<div class="compare-list"><strong>{event}</strong>{detail}</div>'
             if key=='billing' and i in (1,3):
-                options=[('全面降价',why),('按需求拆分','我测算了各项任务的成本。基础接待有降价空间，分析和跟进成本较高。我建议让只需接待的商家单独买。')] if i==1 else [
+                options=[('全面降价',why),('拆分服务','我测算了各项任务的成本。基础接待有降价空间，分析和跟进成本较高。我建议让只需接待的商家单独买。')] if i==1 else [
                     ('付费转化',why),
                     ('首次续费','单渠道月付整体续扣约 44% 至 58%，但老订阅占比也升高了。首次续扣约 50% 至 52%。'),
                     ('净收款','9 月对比 7 月，外部账号两种货币的订阅净收款走势相反。雷亚尔上升，美元下降。扩大到全部生产订单后，雷亚尔基本持平。') ]
                 switches=''.join(f'<button type="button" aria-pressed="{str(j==0).lower()}" data-reading="{note}">{label}</button>' for j,(label,note) in enumerate(options))
                 body=f'<div class="use-case"><strong>{event}</strong><div role="group" aria-label="{role}">{switches}</div><p aria-live="polite">{why}</p></div>'
             frames+=f'<section data-frame="{i}" data-go="{action}"{" hidden" if i else ""}><div class="role-line"><b>{role}</b><small>{i+1} / {len(steps)}</small></div>{body}</section>'
-        identity={'team':'山野露营 · 达人推广','agent':'山野露营 · 顾客私信','billing':'从试用到首次订阅'}[key]
-        panels+=f"""<article id="file-{key}" hidden>
-        <div class="file-byline"><b>{product}</b><button type="button" class="sequence" aria-pressed="false">自动演示</button></div>
-        <div class="argument"><h3>{title}</h3><p>{text}</p>
-          <a href="./writing/#{article[0]}"><small>决策随笔</small>{article[2]}</a></div>
+        identity={'team':'达人推广 · 模拟活动','agent':'露营店 · 模拟私信','billing':'计费改造 · 脱敏复盘'}[key]
+        prompt,proof=notes[key]
+        panels+=f"""<article id="file-{key}" data-name="{product}" hidden>
+        <div class="argument"><h3>{title}</h3><p>{text}</p></div>
         <div class="simulation" data-topic="{key}">
-          <div class="scenery"><span>{identity}</span><small>{"脱敏复盘 · 场景示意" if key=="billing" else "模拟体验"}</small></div>
+          <div class="scenery"><span>{identity}</span><button type="button" class="sequence" aria-pressed="false">自动演示</button></div>
           <div class="scenes" aria-live="polite">{frames}</div>
           <div class="scene-controls"><button type="button" class="back-step" disabled>上一步</button><button type="button" class="go-step"><span>{steps[0][3]}</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
         </div>
-        <div class="file-links"><a href="./resume/#cv-{slug}">{more}</a>{ext(ref,evidence)}<button type="button" class="collapse-demo">全部项目</button></div></article>"""
+        <details class="maker-note">
+          <summary>{prompt}</summary><p>{proof}</p>
+          <div class="file-links"><a href="#work-{key}">{more}</a><a href="./writing/#{article[0]}">读我的随笔</a>{ext(ref,evidence)}</div>
+        </details></article>"""
     symbols="""<svg class="story-icons" aria-hidden="true"><defs>
      <g id="scene-mountain"><path d="m2 19 7-13 4 7 3-5 6 11zM7 10l2 2 2-2"/></g>
      <g id="scene-mail"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></g>
@@ -70,7 +90,7 @@ def render(ext):
      <g id="scene-clock"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>
      <g id="scene-locked"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></g>
     </defs></svg>"""
-    return f"""<div class="casefile">{symbols}<div id="letters"><h2>Dealism</h2><a href="#projects">全部项目</a></div><div class="file-tabs" role="group" aria-label="选择演示">{selector}</div><div class="file-body" aria-live="polite">{panels}</div></div>"""
+    return f"""<div class="casefile">{symbols}<div id="letters"><h2>Dealism</h2><a href="#projects">全部项目</a><button class="collapse-demo" type="button" hidden>返回项目</button></div><div class="file-body">{panels}</div><div class="file-tabs" role="group" aria-label="选择其他演示">{selector}</div></div>"""
 
 def featured_work(view, ext):
     if view == 'gov':

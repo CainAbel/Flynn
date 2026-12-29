@@ -126,5 +126,5 @@ def listing(cases):
          <div class="case-trail"><a href="{link}">{label}</a><details class="case-library"><summary>相关资料</summary><div>{refs}</div></details><button type="button" data-share="work-{s.slug}">复制本案链接</button></div>
         </div></details></article>"""
     return f"""<section id="projects" class="frame block">
-    <div class="work-head"><h2>Dealism</h2><a href="#notes" aria-controls="notes">体验演示</a><a href="./resume/">28 个案例</a></div>
+    <div class="work-head"><h2>Dealism</h2><a href="#notes" aria-controls="notes">体验演示</a><a href="./resume/">完整履历</a></div>
     <div class="work-rail">{rows}</div></section>"""

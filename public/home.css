@@ -38,7 +38,7 @@ h1{font:600 clamp(56px,5.4vw,78px)/1.08 'Helvetica Neue',Arial,sans-serif;letter
 .intro p{font-size:clamp(17px,1.5vw,21px);letter-spacing:.005em;line-height:1.7;margin-top:16px;color:#e1e2e8;text-wrap:balance}
 .intro{align-self:end}
 .pieces{display:grid;margin-top:clamp(30px,5svh,52px);gap:8px;align-self:start}
-.pieces a{display:flex;align-items:flex-start;position:relative;gap:20px;padding-block:12px;max-width:max-content}
+.pieces a{display:flex;align-items:flex-start;position:relative;gap:20px;padding-block:12px;width:100%;max-width:390px}
 [data-form=talk]{--key:var(--talk)}
 [data-form=stack]{--key:var(--stack)}
 [data-form=film]{--key:var(--film)}
@@ -73,7 +73,7 @@ footer time{font:13px var(--mono);letter-spacing:-.02em;margin-left:5px}
   .surface{grid-column:1;grid-row:2;height:clamp(130px,min(35svh,87vw,100svh - 502px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),334px)}
   .silk{inset:0;height:100%;width:auto;max-width:100%;margin:auto;transform:none;cursor:pointer}
   .pieces{margin:0;gap:8px}
-  .pieces a{padding:9px 0;gap:15px;max-width:100%}
+  .pieces a{padding:9px 0;gap:13px;max-width:100%}
   .pieces strong{font-size:18px}
   .pieces small{font-size:16px;margin-top:3px}
   .pieces svg{width:23px;height:23px}
@@ -85,7 +85,7 @@ footer time{font:13px var(--mono);letter-spacing:-.02em;margin-left:5px}
   header nav{gap:5px}
   header{height:60px}
   main{padding-block:9px}
-  .pieces a{gap:12px;padding:6px 0}
+  .pieces a{gap:10px;padding:6px 0}
   .surface{height:min(34svh,225px)}
   .pieces small{line-height:1.5}
   .intro p{font-size:16px}

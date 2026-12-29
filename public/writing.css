@@ -36,7 +36,7 @@ body>.reader{background:var(--paper)}
 @media(max-width:850px){
  .desk{display:block;max-width:654px;margin-top:10px}
  .desk aside{position:static;display:flex;align-items:center;gap:12px 22px;border-bottom:1px solid var(--rule);margin:0 0 23px;padding-bottom:6px}
- .desk aside a{font-size:14px;gap:6px}
+ .desk aside a{font-size:14px;gap:6px;min-width:44px}
  .desk aside a:last-child{display:none}
  .essay .by{margin-bottom:14px}
  .essay>p{font-size:16px;line-height:1.84}

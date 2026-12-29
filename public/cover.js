@@ -5,6 +5,29 @@
   const panels = tabs.map(btn => document.getElementById(btn.getAttribute('aria-controls')));
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   let active=-1, current=0, timer, playing, entryAnim, stepAnim;
+  const billing=document.getElementById('file-billing');
+  const agent=document.querySelector('#file-agent');
+  const handoff=agent.querySelector('[data-frame="2"]');
+  const responses=handoff.querySelectorAll('[data-reply]');
+  const explanation=handoff.querySelector('.reply-note');
+  const clerk=handoff.querySelector('.clerk');
+  const close=notes.querySelector('.collapse-demo');
+  close.onclick=()=>history.back();
+  function answer(value){
+    for(const button of responses)button.setAttribute('aria-pressed',String(button.dataset.reply===value));
+    clerk.hidden=value!=='check';
+    explanation.textContent=value==='promise'
+      ? '价目表只能确认价格，周六还有没有货得另查。试试把对话交给店员。'
+      : value==='check'?'我让 AI 在这里停下，把型号、日期和取货时间交给店员，顾客就不用再讲一遍。':'';
+    agent.querySelector('.go-step').hidden=current===2&&!value;
+  }
+  responses.forEach(button=>button.onclick=()=>{
+    halt();
+    answer(button.dataset.reply);
+    if(explanation.getBoundingClientRect().bottom>innerHeight-12){
+      explanation.scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'});
+    }
+  });
   function halt(){
     if(!playing)return;
     clearTimeout(timer);
@@ -22,7 +45,7 @@
     function reveal(){
       if(!playing || document.hidden || active!==i){halt();return}
       choose(i,n++);
-      if(i===2 && n===2) readChoice(readings[0].querySelector('button:last-child'));
+      if(panels[i]===billing && n===2) readChoice(readings[0].querySelector('button:last-child'));
       if(n===count)halt();
       else timer=setTimeout(reveal,3800);
     }
@@ -38,7 +61,8 @@
   function choose(i,n){
     const panel=panels[i], frames=[...panel.querySelectorAll('[data-frame]')];
     current=(n+frames.length)%frames.length;
-    if(i===2 && current===0) readings.forEach(group=>readChoice(group.querySelector('button')));
+    if(panel===billing && current===0) readings.forEach(group=>readChoice(group.querySelector('button')));
+    if(panel===agent)answer(current===2&&playing?"check":null);
     const frame=frames[current];
     frames.forEach(el=>{el.hidden=el!==frame});
     panel.querySelector('.back-step').disabled=current===0;
@@ -53,7 +77,7 @@
     if(icon)stepAnim.add({targets:icon,rotate:[-16,0],scale:[.65,1.08,1],duration:520},125);
   }
   // Each comparison has independent state and can be revisited with Back.
-  const readings=[...panels[2].querySelectorAll('.use-case')];
+  const readings=[...billing.querySelectorAll('.use-case')];
   function readChoice(btn){
     const group=btn.closest('.use-case');
     group.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
@@ -72,12 +96,14 @@
     });
     if(index<0)return;
     const panel=panels[index];
-    panel.querySelector('.collapse-demo').textContent=history.state?.fromStory?'返回项目':'全部项目';
+    notes.querySelector('#letters h2').textContent=panel.dataset.name;
+    close.hidden=!history.state?.fromStory;
+    notes.querySelector('#letters a').hidden=!close.hidden;
     document.querySelector('.casefile').style.setProperty('--file',index);
     if (was>=0 && window.anime && !reduced.matches && !document.hidden) {
-      entryAnim=anime({targets:panel.querySelectorAll('.file-byline,.argument,.simulation,.file-links'),
+      entryAnim=anime({targets:panel.querySelectorAll('.argument,.simulation,.maker-note'),
         opacity:[.4,1],translateX:[was>index?-14:14,0],duration:360,delay:anime.stagger(30),easing:'easeOutQuart'});
-    } else panel.querySelectorAll('.file-byline,.argument,.simulation,.file-links').forEach(el=>{el.style.opacity='';el.style.transform='';});
+    } else panel.querySelectorAll('.argument,.simulation,.maker-note').forEach(el=>{el.style.opacity='';el.style.transform='';});
     choose(index,0);
   }
   // Only offer Back if a reader actually followed an in-page project link.
@@ -111,8 +137,7 @@
   function align(slide=false){
     requestAnimationFrame(()=>{
       if(active<0)return;
-      const controls=document.getElementById('letters');
-      controls.scrollIntoView({block:'start',behavior:slide && !reduced.matches?'smooth':'instant'});
+      window.scrollTo({top:0,behavior:slide && !reduced.matches?'smooth':'instant'});
     });
   }
   function select(index){
@@ -123,10 +148,6 @@
   }
   tabs.forEach((tab,i)=>{
     tab.onclick=()=>select(i);
-    panels[i].querySelector('.collapse-demo').onclick=()=>{
-      if(history.state?.fromStory)history.back();
-      else location.hash='projects';
-    };
     tab.onkeydown=e=>{
       if(!['ArrowLeft','ArrowRight'].includes(e.key)) return;
       e.preventDefault();

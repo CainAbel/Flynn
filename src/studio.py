@@ -59,5 +59,5 @@ def render(host, icon, deck, gallery, films, cases):
 {side}
 {skill_evidence.render()}
 </main>
-<footer class="frame colophon"><a href="./">Flynn</a><a href="https://github.com/CainAbel/Flynn" target="_blank" rel="noopener noreferrer">GitHub</a><a href="./">回到主页</a></footer>
+<footer class="frame colophon"><a href="./">回到主页</a><a class="also" href="#file-agent">接着看　Dealism</a><a class="also" href="#minip">接着看　minip</a><a class="also" href="#films">接着看　代码短片</a></footer>
 <div id="announce" role="status" hidden></div></body></html>"""

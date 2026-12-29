@@ -37,3 +37,117 @@ html[data-shelf] #skills .hello :is(h1,p,.enter),html[data-shelf] #projects .ope
  html[data-shelf] #projects .work-head a,html[data-shelf] #projects .more-work a{display:inline-flex;align-items:center;min-height:44px}
 }
 html[data-shelf=films] .strip [data-print]:disabled{visibility:hidden}
+
+/* Keep the playable example in sight. A single fold holds the author's reasoning. */
+html[data-shelf] .colophon{justify-content:space-between;gap:12px}
+html[data-shelf] .colophon a.also{display:none;color:var(--ice);margin:0}
+html[data-shelf=projects] .colophon a[href="#minip"],
+html[data-shelf=minip] .colophon a[href="#films"],
+html[data-shelf]:not([data-shelf=projects],[data-shelf=minip]) .colophon a[href="#file-agent"]{display:inline-flex}
+#notes .maker-note,#minip .maker-note,#films .maker-note,#channel .maker-note{color:#dbe4f0;border-top:1px solid #303642;margin:16px 0 0;grid-column:1/-1;min-width:0}
+.maker-note summary{font:500 16px/1.55 var(--font);display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer;padding:11px 0;min-height:48px}
+.maker-note summary::-webkit-details-marker{display:none}
+.maker-note summary::after{content:'+';margin-left:auto;font:20px/1 var(--mono);color:#abcde9;transition:transform .2s}
+.maker-note[open] summary::after{transform:rotate(45deg)}
+.maker-note summary:is(:hover,:focus-visible){color:var(--ice)}
+#notes .maker-note p,#minip .maker-note p,#films .maker-note p,#channel .maker-note p{font:400 16px/1.72 var(--font);color:#c6cdda;max-width:44em;margin:0 0 12px}
+#notes .maker-note .file-links{margin:0;min-height:48px;border:0;gap:4px 16px;justify-content:flex-start;flex-wrap:wrap}
+#notes .maker-note .file-links a{font-size:14px;color:#b2d9fe;margin:0}
+#notes .file-tabs{margin-top:15px}
+#notes .file-body:has(article:not([hidden])){margin-top:3px}
+#notes .argument p{font-size:16px;line-height:1.65}
+#notes .conversation span,#notes .event p,#notes .use-case p{font:400 16px/1.55 var(--font)}
+#notes .conversation small{white-space:nowrap}
+#notes .reply-choice{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+#notes .reply-choice button,#notes .use-case button{border:1px solid #414c5e;border-radius:7px;min-height:44px;font-size:14px;padding:5px 12px;color:#dfeaf6}
+#notes .reply-choice button:is(:hover,:focus-visible,[aria-pressed=true]),#notes .use-case button[aria-pressed=true]{background:#bcdfff;color:#0a1524;border-color:#bcdfff}
+#notes .reply-note{scroll-margin-bottom:28px;font:400 16px/1.58 var(--font);color:#b4e6e1;margin:12px 0}
+#notes .reply-note:empty{display:none}
+#notes .scene-controls{padding-top:10px}
+#notes .scene-controls button{min-height:44px;font-size:14px}
+#notes .scenes section{min-height:0}
+#notes .conversation{padding:0}
+#notes .scenes{min-height:162px}
+#notes .scenery{display:flex;align-items:center;flex-direction:row;justify-content:space-between;height:46px}
+#notes .scenery span{color:#dbe3ec;font:500 14px/1.5 var(--font)}
+#notes .scenery .sequence{min-height:44px;font-size:14px;color:#c8e6ff;z-index:1}
+#notes .scenery .sequence:before{border-left-color:currentColor}
+#notes .scenery .sequence[aria-pressed=true]:before{background:currentColor}
+#notes .scene-controls .back-step{min-width:46px}
+#notes .file-body article{padding-top:22px}
+#notes #letters h2{font-size:17px}
+#notes .argument p,#notes .argument h3,#notes .conversation span{text-wrap:pretty}
+#notes .reply-choice+div:has([hidden]){display:none}
+#films.arc-on .phone .phone-head #channelName{min-width:44px}
+#films.arc-on .reel-credits{border-top:0}
+html[data-shelf=films] .colophon{border:0}
+#notes .maker-note p{margin:0 0 5px}
+#notes .maker-note[open] .file-links{padding-top:0}
+#minip .oh-design{margin:0}
+#minip .oh-title{flex-wrap:wrap;gap:4px 12px}
+#minip .oh-title small{font-size:14px}
+#minip .mp-panel p,#channel .oh-profiles p{font-size:16px}
+#minip .mp-panel p.mp-state{font-size:14px}
+#minip .mp-panel .mp-file{font-size:15px}
+#minip .oh-links,#channel .oh-links{gap:4px 16px;flex-wrap:wrap}
+#minip .oh-links :is(a,button),#channel .oh-links :is(a,button){font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+#channel .oh-print:first-child{background:#1c2736}
+#films.arc-on .phone .phone-head button{min-width:44px;min-height:44px;justify-content:center}
+@media (max-width:760px){
+  #notes .file-body article{padding-top:10px}
+  #notes .argument h3{font-size:19px;line-height:1.45}
+  #notes .file-tabs button{font-size:14px}
+  #notes .scenes{min-height:0}
+  #notes .file-body .scenes section{min-height:0}
+  #notes .scene-controls{padding:12px 0}
+  #notes .file-tabs{margin-top:10px}
+  #notes .argument p{margin-bottom:10px}
+  #notes .maker-note{margin-top:8px}
+  #notes .file-body article{padding-inline:12px}
+  #notes .story-icon{width:32px;height:32px;flex:none}
+  #notes .event{gap:9px}
+  #notes .use-case button,#notes .reply-choice button{padding:5px 9px}
+  #notes .scenes,#notes .scene-controls{margin-inline:10px}
+  html[data-shelf] #projects:has(#notes:not([hidden])){padding-top:3px;padding-bottom:5px}
+  html[data-shelf] #projects #letters{padding:0}
+  html[data-shelf] .offhours #minip{padding-top:20px}
+  html[data-shelf] .offhours #minip .mp-lead{line-height:1.6}
+  #minip .mp-choices b{font-size:14px}
+  #minip .mp button{font-size:15px}
+}
+@media(max-width:365px){
+ #notes .file-body article{padding-inline:9px}
+ #notes .maker-note summary{font-size:15px}
+ #notes .use-case button{padding-inline:6px;font-size:13px}
+ #notes .reply-choice button{padding-inline:7px}
+ #notes .story-icon{display:none}
+}
+
+#films.arc-on .projection-line span{font-size:14px;color:#c3cad7}
+#films.arc-on .cut-info{align-items:center;gap:2px 12px}
+#films.arc-on .cut-info p{font-size:16px;line-height:1.65}
+#films.arc-on .see-shot{font:500 14px/1.4 var(--font);display:flex;align-items:center;gap:7px;min-height:44px;color:#ffd3ad;margin-left:auto;padding:0}
+#films.arc-on .see-shot time{font:13px var(--mono)}
+#films.arc-on .see-shot::before{content:'';width:0;height:0;border-left:8px solid;border-block:5px solid transparent}
+#films.arc-on .see-shot:is(:hover,:focus-visible){color:white}
+#films.arc-on .maker-note{flex-basis:100%;margin:0;border-bottom:1px solid var(--line)}
+#films.arc-on .maker-note .show-example{color:var(--ice);padding:0}
+#films.arc-on .reel-credits{justify-content:space-between}
+#films.arc-on .reel-credits :is(a,button){font-size:14px}
+#films.arc-on .projection-line h2::before{display:none}
+@media(max-width:760px){
+ #films.arc-on .cut-info{padding:6px 0;column-gap:10px}
+ #films.arc-on .take span+span{display:none}
+ #films.arc-on .projection-line span{font-size:13px}
+}
+@media(max-width:370px){
+ #films.arc-on .take{display:none}
+}
+@media(max-height:520px) and (min-width:761px){
+ html[data-shelf=projects] #projects.frame:has(#notes:not([hidden])){padding-top:0}
+ #notes .file-body article{padding-top:10px}
+ #notes .scenes{min-height:0}
+ #notes .conversation span{padding:6px 10px}
+ #notes .scene-controls{padding:8px 0}
+ #notes .role-line{padding:8px 0}
+}

@@ -8,7 +8,7 @@
     </div>
     <div class="oh-stack" aria-label="个人创作印样，点击前面的印样切换账号" role="group">
       <button type="button" class="oh-print" data-depth="0" aria-label="日常解剖室，点击切换到小红书">
-        <img src="./media/timeline.jpg" width="960" height="540" alt="B 站个人推演作品地图画面" loading="lazy"/>
+        <img src="./media/timeline.jpg" width="960" height="540" alt="B 站个人推演作品地图画面"/>
         <span>日常解剖室　/　推演片段</span>
       </button>
       <button type="button" class="oh-print" data-depth="1" aria-label="查看小红看综艺">
@@ -60,37 +60,41 @@
     <div class="oh-profiles" aria-live="polite">
       <div id="oh-bili">
         <h3>日常解剖室</h3>
-        <p>历史推演 40 余条，单条播放超 6 万。</p>
-        <div class="oh-links"><a href="https://www.bilibili.com/video/BV1KkC9zxEcV/" target="_blank" rel="noopener noreferrer">看代表作</a><a href="https://space.bilibili.com/18729120" target="_blank" rel="noopener noreferrer">B 站主页</a><a href="./resume/#cv-bilibili">选题复盘</a></div>
-        <small>2026.12</small>
+        <p>我用代码让地图、旁白和字幕跟着同一条时间线走。</p>
+        <div class="oh-links"><a href="https://www.bilibili.com/video/BV1KkC9zxEcV/" target="_blank" rel="noopener noreferrer">看代表作</a><a href="https://space.bilibili.com/18729120" target="_blank" rel="noopener noreferrer">B 站主页</a></div>
+        <details class="maker-note"><summary>我怎么做一期推演？</summary>
+          <p>《假如 1945 年日本拒绝投降》只改了一个前提。从哪一步开始假设、哪些事在同一年发生，我先排好时间线，再让地图跟着旁白变化。</p>
+          <p>截至 2026 年 12 月，我在这个号发布了 40 余条视频，这一期播放超过 6 万。</p></details>
       </div>
       <div id="oh-red" hidden>
         <h3>小红看综艺</h3>
-        <p>30 天曝光超 70 万，封面点击率约 14%。</p>
-        <div class="oh-links"><a href="https://xhslink.com/o/AQJWA6J5LSS" target="_blank" rel="noopener noreferrer">小红书主页</a><a href="./resume/#cv-social">数据复盘</a></div>
-        <small>2026.11.20 – 12.19 · 栏目概念图</small>
+        <p>我剪综艺片段，先看封面能不能吸引人点开，再看开场有没有接住那份好奇。</p>
+        <div class="oh-links"><a href="https://xhslink.com/o/AQJWA6J5LSS" target="_blank" rel="noopener noreferrer">小红书主页</a></div>
+        <small>栏目概念图</small>
+        <details class="maker-note"><summary>什么时候该换封面？</summary>
+          <p>比如用人物反应做封面，点进来却要等很久才知道发生了什么。我会先重剪开头，再拿相似的题材对照。</p>
+          <p>2026 年 11 月 20 日至 12 月 19 日，这个号曝光超 70 万，观看约 10 万，封面点击率约 14%。</p></details>
       </div>
       <div id="oh-wx" hidden>
         <h3>梦梦茶话会</h3>
-        <p>我写选题和脚本，用工作流自动制作。</p>
-        <div class="oh-links"><button id="copy-name" type="button">复制视频号名称</button><a href="./resume/#cv-social">看创作过程</a></div>
+        <p>我拆解热门视频的开头和转折，自己写脚本，再让工作流自动制作视频。</p>
+        <div class="oh-links"><button id="copy-name" type="button">复制视频号名称</button></div>
         <small>栏目概念图</small>
       </div>
     </div>
   </section>
   <section id="minip" aria-labelledby="oh-minip">
-    <div class="oh-tag"><i aria-hidden="true"></i>独立开发中</div>
-    <h2 id="oh-minip" class="oh-title" lang="en">minip <small>Plugin + Web 看板</small></h2>
-    <p class="mp-lead">从 IP 主号拆出矩阵账号，匹配制作流程，管理素材和代发布排期。</p>
+    <h2 id="oh-minip" class="oh-title" lang="en">minip <small lang="zh-CN">我在独立开发的创作工具</small></h2>
+    <p class="mp-lead">插件按观众兴趣，从主号拆出不同的创作方向。选一个新号，试试从选题做到排期。</p>
     <div class="mp" data-stage="matrix" aria-label="光屿相机的账号矩阵，虚构交互示例" role="group">
-      <div class="mp-bar"><span class="mp-device">Plugin</span><span>虚构演示</span><span class="mp-step">01 / 05</span></div>
+      <div class="mp-bar"><span class="mp-device">插件</span><span>虚构演示</span><span class="mp-step">01 / 05</span></div>
       <div class="mp-stage">
         <div class="mp-source">
           <img src="./media/minip-camera.svg" width="116" height="87" alt="光屿相机"/>
-          <div><small>IP 主号</small><h3>光屿相机</h3></div>
+          <div><small>品牌主号</small><h3>光屿相机</h3></div>
         </div>
         <div class="mp-fork" aria-hidden="true"><i></i></div>
-        <p class="mp-prompt">选一个矩阵账号</p>
+        <p class="mp-prompt">你想为谁做内容？</p>
         <div class="mp-choices">
           <button type="button" data-account="night">
             <img src="./media/minip-night.svg" width="144" height="108" alt=""/>
@@ -104,8 +108,13 @@
       </div>
       <div class="mp-foot" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     </div>
+    <details class="maker-note" id="minip-notes">
+      <summary>为什么值得单独开一个号？</summary>
+      <p>新品消息留在主号就够了。想学摄影的人会回来找下一篇教程，想挑器材的人会追下一次实测。我把这两种需求分开，给每个号配一套制作流程。</p>
+      <p>我还做了一个网页看板，按账号收好素材和成片。改派账号时，旧稿可以回看，但要重新审核才能排期。这样代发的人就不会把上个号的稿子照搬过去。</p>
+    </details>
     <div class="oh-design">
-      <div class="oh-links"><a href="./resume/#cv-minip">设计取舍与验证</a><button type="button" data-share="minip">复制演示链接</button></div>
+      <div class="oh-links"><a href="#channel">看我自己运营的账号</a><button type="button" data-share="minip">复制演示链接</button></div>
     </div>
   </section>
 </div>
